@@ -3,6 +3,7 @@ import {
   buildOfficeStats,
   clarityBand,
   clarityScore,
+  countByBand,
   summarizeOffices,
 } from "./clarity";
 import type { StatRow } from "./schema";
@@ -122,5 +123,34 @@ describe("summarizeOffices", () => {
 
   it("mengembalikan null bila tidak ada kantor", () => {
     expect(summarizeOffices([])).toBeNull();
+  });
+});
+
+describe("countByBand", () => {
+  const officeNames = { [OFFICE_A]: "Kantor A", [OFFICE_B]: "Kantor B" };
+  const serviceNames = { skck: "SKCK" };
+
+  it("menghitung kantor per pita dengan urutan tetap", () => {
+    const offices = buildOfficeStats({
+      rows: [
+        row({ office_id: OFFICE_A, report_count: 10, over_official_count: 0 }),
+        row({ office_id: OFFICE_B, report_count: 10, over_official_count: 5 }),
+      ],
+      officeNames,
+      serviceNames,
+    });
+    expect(countByBand(offices)).toEqual([
+      { band: "jernih", count: 1 },
+      { band: "agak-keruh", count: 1 },
+      { band: "keruh", count: 0 },
+    ]);
+  });
+
+  it("mengembalikan semua pita bernilai 0 bila tidak ada kantor", () => {
+    expect(countByBand([])).toEqual([
+      { band: "jernih", count: 0 },
+      { band: "agak-keruh", count: 0 },
+      { band: "keruh", count: 0 },
+    ]);
   });
 });
