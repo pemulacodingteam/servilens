@@ -105,7 +105,10 @@ export async function fetchReportPage(
     .order("id", { ascending: false })
     .range(from, from + PAGE_SIZE - 1);
 
-  const [reports, offices] = await Promise.all([query, fetchOfficeRows(client)]);
+  const [reports, offices] = await Promise.all([
+    query,
+    fetchOfficeRows(client),
+  ]);
   if (reports.error) fail("laporan", reports.error.code);
 
   return {

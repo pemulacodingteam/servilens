@@ -34,11 +34,11 @@ describe("getSectionTitle", () => {
   it("memakai judul bagian aktif", () => {
     expect(getSectionTitle("/layanan")).toBe("Layanan");
     expect(getSectionTitle("/layanan/skck")).toBe("Layanan");
-    expect(getSectionTitle("/")).toBe("Beranda");
   });
 
   it("jatuh ke nama situs bila tidak ada yang cocok", () => {
     expect(getSectionTitle("/tidak-ada")).toBe("Servilens");
+    expect(getSectionTitle("/")).toBe("Servilens");
   });
 });
 
@@ -50,11 +50,13 @@ describe("getBackTarget", () => {
     });
   });
 
-  it("dari halaman bagian atau beranda kembali ke beranda", () => {
-    expect(getBackTarget("/layanan")).toEqual({
-      href: "/",
-      label: "Beranda",
-    });
-    expect(getBackTarget("/")).toEqual({ href: "/", label: "Beranda" });
+  it("tidak memberi tombol kembali di halaman bagian utama", () => {
+    expect(getBackTarget("/layanan")).toBeNull();
+    expect(getBackTarget("/indeks")).toBeNull();
+    expect(getBackTarget("/")).toBeNull();
+  });
+
+  it("tidak memberi tombol kembali bila induknya bukan menu aplikasi", () => {
+    expect(getBackTarget("/tidak-ada/skck")).toBeNull();
   });
 });

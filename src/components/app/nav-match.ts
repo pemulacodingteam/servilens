@@ -30,17 +30,17 @@ export function getSectionTitle(pathname: string): string {
   return best?.label ?? "Servilens";
 }
 
-export function getBackTarget(pathname: string): {
-  href: string;
-  label: string;
-} {
+// Tombol kembali hanya untuk halaman detail, menuju daftar induknya. Halaman
+// bagian utama tidak punya tombol kembali supaya warga tidak terlempar ke
+// beranda situs di tengah memakai aplikasi.
+export function getBackTarget(
+  pathname: string,
+): { href: string; label: string } | null {
   const [section, child] = pathname.split("/").filter(Boolean);
-  if (section === undefined || child === undefined) {
-    return { href: "/", label: "Beranda" };
-  }
+  if (section === undefined || child === undefined) return null;
 
   const parent = APP_NAV.find(
     (item) => item.status === "ready" && item.href === `/${section}`,
   );
-  return { href: `/${section}`, label: parent?.label ?? "Beranda" };
+  return parent ? { href: `/${section}`, label: parent.label } : null;
 }

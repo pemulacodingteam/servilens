@@ -3,18 +3,26 @@ import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
+import { CanvasBackdrop } from "@/components/ui/canvas-backdrop";
+import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
 import { MockCard } from "@/components/ui/mock-card";
+import { ART } from "@/config/art";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
+
+// Stiker kecil di sudut kanvas biru. Disembunyikan di HP supaya tidak menutupi
+// kartu contoh. `className` hanya mengatur posisi dan kemiringan.
+type Sticker = { src: string; className: string };
 
 type Step = {
   eyebrow: string;
   title: string;
   body: string;
+  sticker: Sticker;
   mock: ReactNode;
 };
 
 const FIELD =
-  "flex items-center justify-between rounded-[4px] border border-[#e4e4e7] bg-[#fafafa] px-2.5 py-2 text-[11px] text-[#71717a]";
+  "flex items-center justify-between rounded-control border border-[#e4e4e7] bg-[#fafafa] px-2.5 py-2 text-xs text-ink-faint";
 
 const OFFICIAL_ROWS = [
   "Dokumen persyaratan",
@@ -38,6 +46,7 @@ const INDEX_RULES = [
 const STEPS: readonly Step[] = [
   {
     eyebrow: "Ketentuan resmi",
+    sticker: { src: ART.stickerDocument, className: "right-5 top-4 rotate-6" },
     title: "Lihat aturan sebelum datang ke kantor",
     body: "Setiap layanan menampilkan dokumen, biaya, dan waktu menurut peraturan, lengkap dengan sumber dan tanggal tinjau.",
     mock: (
@@ -46,9 +55,9 @@ const STEPS: readonly Step[] = [
           {OFFICIAL_ROWS.map((row) => (
             <li
               key={row}
-              className="flex items-center gap-2 rounded-[4px] border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-xs text-[#18181b]"
+              className="flex items-center gap-2 rounded-control border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-xs text-[#18181b]"
             >
-              <span className="inline-flex size-3.5 items-center justify-center rounded-full bg-[#dbeafe] text-blue">
+              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-[#dbeafe] text-blue">
                 <Check size={9} strokeWidth={3} />
               </span>
               {row}
@@ -60,6 +69,7 @@ const STEPS: readonly Step[] = [
   },
   {
     eyebrow: "Pengalaman warga",
+    sticker: { src: ART.stickerCoin, className: "bottom-4 left-5 -rotate-6" },
     title: "Laporkan pengalaman tanpa akun",
     body: "Setelah mengurus, warga mengisi tiga hal singkat tanpa membuat akun. Tidak ada data pribadi pelapor dan tidak ada nama petugas.",
     mock: (
@@ -71,7 +81,7 @@ const STEPS: readonly Step[] = [
             </div>
           ))}
         </div>
-        <div className="flex items-center justify-between rounded-[4px] bg-[#09090b] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.05em] text-white">
+        <div className="flex items-center justify-between rounded-control bg-[#09090b] px-3 py-2 text-xs font-semibold uppercase tracking-[0.05em] text-white">
           Kirim laporan
           <ArrowRight size={11} />
         </div>
@@ -80,6 +90,10 @@ const STEPS: readonly Step[] = [
   },
   {
     eyebrow: "Indeks Kejernihan",
+    sticker: {
+      src: ART.stickerDroplet,
+      className: "bottom-5 right-6 rotate-3",
+    },
     title: "Baca selisihnya sebagai indeks",
     body: "Skor adalah persen pelapor yang membayar sesuai tarif resmi atau lebih murah. Makin tinggi skornya, makin jernih layanannya.",
     mock: (
@@ -92,7 +106,7 @@ const STEPS: readonly Step[] = [
           {INDEX_RULES.map((rule) => (
             <li
               key={rule}
-              className="flex items-center gap-2 rounded-[4px] border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-xs text-[#18181b]"
+              className="flex items-center gap-2 rounded-control border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-xs text-[#18181b]"
             >
               <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-[#dbeafe] text-blue">
                 <Check size={9} strokeWidth={3} />
@@ -140,8 +154,15 @@ export function HowItWorks() {
               </div>
               <div className={index % 2 === 1 ? "desk:order-1" : ""}>
                 <Reveal delay={120}>
-                  <div className="blue-canvas min-h-[300px] p-8 max-md:p-4 desk:min-h-[340px]">
+                  <div className="blue-canvas isolate min-h-[300px] p-8 max-md:p-4 desk:min-h-[340px]">
+                    <CanvasBackdrop />
                     {step.mock}
+                    <LazyProtectedImage
+                      src={step.sticker.src}
+                      width={104}
+                      height={104}
+                      className={`absolute z-[2] hidden drop-shadow-[0_10px_14px_rgba(15,23,42,0.28)] md:block ${step.sticker.className}`}
+                    />
                   </div>
                 </Reveal>
               </div>

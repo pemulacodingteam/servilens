@@ -29,7 +29,9 @@ describe("migrasi pembatas laju umum dan penjaga kantor aktif", () => {
     expect(sql).toContain(
       "grant select, insert, update, delete on table public.rate_limit_hits\n  to service_role",
     );
-    expect(sql).not.toMatch(/\bgrant\b[^;]*\bto\s+(anon|authenticated|public)\b/i);
+    expect(sql).not.toMatch(
+      /\bgrant\b[^;]*\bto\s+(anon|authenticated|public)\b/i,
+    );
   });
 
   it("fungsi mengunci pencarian skema dan dicabut dari peran publik", () => {

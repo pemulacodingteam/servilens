@@ -24,9 +24,7 @@ export function formatFeeRange(amountsIdr: readonly number[]): string {
   if (amountsIdr.length === 0) return "-";
   const min = Math.min(...amountsIdr);
   const max = Math.max(...amountsIdr);
-  return min === max
-    ? formatFee(min)
-    : `${formatFee(min)} - ${formatFee(max)}`;
+  return min === max ? formatFee(min) : `${formatFee(min)} - ${formatFee(max)}`;
 }
 
 // Tanggal ISO (YYYY-MM-DD) dibaca sebagai UTC agar tidak bergeser oleh zona waktu.

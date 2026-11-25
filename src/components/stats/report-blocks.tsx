@@ -104,12 +104,12 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
     <div className="mt-2">
       <div className="flex flex-wrap items-center justify-between gap-x-3.5 gap-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 text-[10.5px] text-app-muted">
+          <label className="inline-flex items-center gap-1.5 text-xs text-app-muted">
             Urutkan
             <select
               value={sortMode}
               onChange={(event) => setSortMode(event.target.value as SortMode)}
-              className="min-h-9 rounded-md border border-app-border-control bg-white px-2 text-[11.5px] text-app-text-2 app:min-h-7"
+              className="min-h-11 rounded-md border border-app-border-control bg-white px-2 text-xs text-app-text-2 app:min-h-8"
             >
               {SORT_MODES.map((mode) => (
                 <option key={mode} value={mode}>
@@ -121,24 +121,24 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
           <button
             type="button"
             onClick={downloadCsv}
-            className="inline-flex min-h-9 items-center rounded-md border border-app-border-control bg-white px-2.5 text-[11.5px] font-medium text-app-text-2 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-app-subtle active:bg-app-subtle app:min-h-7"
+            className="inline-flex min-h-11 items-center rounded-md border border-app-border-control bg-white px-2.5 text-xs font-medium text-app-text-2 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-app-subtle active:bg-app-subtle app:min-h-8"
           >
             Unduh CSV
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
-          <span className="inline-flex items-center gap-1.5 text-[10.5px] text-app-muted">
+          <span className="inline-flex items-center gap-1.5 text-xs text-app-muted">
             <span className={`size-2 rounded-[2px] ${CELL_GOOD}`} />
             Sesuai tarif
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[10.5px] text-app-muted">
+          <span className="inline-flex items-center gap-1.5 text-xs text-app-muted">
             <span className={`size-2 rounded-[2px] ${CELL_OVER}`} />
             Di atas tarif
           </span>
         </div>
       </div>
       {unit > 1 ? (
-        <p className="mt-1 text-right text-[10.5px] text-app-muted">
+        <p className="mt-1 text-right text-xs text-app-muted">
           1 blok = {unit} laporan
         </p>
       ) : null}
@@ -150,7 +150,7 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
             // Sumbu meregang bersama area blok. mt-1 mengimbangi p-1 tombol, mb-9
             // (36 px) mengimbangi jarak, label (h-4), p-1 tombol, dan pb-1 pembungkus.
             style={{ minHeight: areaHeight }}
-            className="mb-9 mt-1 flex w-7 shrink-0 flex-col items-end justify-between text-[10.5px] leading-none text-app-muted tabular-nums"
+            className="mb-9 mt-1 flex w-7 shrink-0 flex-col items-end justify-between text-xs leading-none text-app-muted tabular-nums"
           >
             {ticks.map((tick, index) => (
               <span key={index}>{tick}</span>
@@ -212,7 +212,7 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
                           );
                         })}
                       </span>
-                      <span className="block h-4 truncate text-center text-[10.5px] leading-4 text-app-muted">
+                      <span className="block h-4 truncate text-center text-xs leading-4 text-app-muted">
                         {column.label}
                       </span>
                     </button>
@@ -225,15 +225,13 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
 
         <div
           aria-live="polite"
-          className="flex flex-col justify-between rounded-[10px] border border-app-border bg-white px-3 py-2.5 shadow-tooltip"
+          className="flex flex-col justify-between rounded-card border border-app-border bg-white px-3 py-2.5 shadow-tooltip"
         >
-          <p className="text-[11.5px] font-semibold leading-snug text-app-text">
+          <p className="text-xs font-semibold leading-snug text-app-text">
             {active.officeName}
           </p>
-          <p className="mt-0.5 text-[10.5px] text-app-muted">
-            {active.serviceName}
-          </p>
-          <dl className="mt-2 flex flex-col gap-[5px] text-[10.5px]">
+          <p className="mt-0.5 text-xs text-app-muted">{active.serviceName}</p>
+          <dl className="mt-2 flex flex-col gap-[5px] text-xs">
             <TooltipRow
               swatch={CELL_GOOD}
               label="Sesuai tarif"
@@ -250,7 +248,7 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
               value={`${active.score}%`}
             />
           </dl>
-          <dl className="mt-2 flex flex-col gap-[5px] border-t border-app-border-subtle pt-2 text-[10.5px]">
+          <dl className="mt-2 flex flex-col gap-[5px] border-t border-app-border-subtle pt-2 text-xs">
             <PlainRow
               label="Tarif resmi"
               value={formatFee(active.officialFeeIdr)}
@@ -266,7 +264,7 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
             />
           </dl>
           <p
-            className={`mt-2 inline-block rounded-full px-2 py-px text-[10.5px] font-semibold ${BAND_BADGE[activeBand]}`}
+            className={`mt-2 inline-block rounded-full px-2 py-px text-xs font-semibold ${BAND_BADGE[activeBand]}`}
           >
             {BAND_LABEL[activeBand]}
           </p>
@@ -309,7 +307,7 @@ function PlainRow({
     <div className="flex items-center justify-between gap-2">
       <dt className="text-app-muted">{label}</dt>
       <dd
-        className={`font-semibold tabular-nums ${warn ? "text-[#b54708]" : "text-app-text"}`}
+        className={`text-right font-semibold tabular-nums ${warn ? "text-warn" : "text-app-text"}`}
       >
         {value}
       </dd>

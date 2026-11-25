@@ -61,7 +61,10 @@ describe("OfficeToggleInputSchema", () => {
   const id = "3f2b8c1e-1c2d-4e5f-8a9b-0c1d2e3f4a5b";
 
   it("mengubah teks menjadi boolean", () => {
-    const parsed = OfficeToggleInputSchema.parse({ officeId: id, active: "false" });
+    const parsed = OfficeToggleInputSchema.parse({
+      officeId: id,
+      active: "false",
+    });
     expect(parsed.active).toBe(false);
   });
 
@@ -75,10 +78,12 @@ describe("OfficeToggleInputSchema", () => {
 describe("LoginInputSchema", () => {
   it("menolak email tidak valid dan kata sandi kosong", () => {
     expect(
-      LoginInputSchema.safeParse({ email: "bukan-email", password: "x" }).success,
+      LoginInputSchema.safeParse({ email: "bukan-email", password: "x" })
+        .success,
     ).toBe(false);
     expect(
-      LoginInputSchema.safeParse({ email: "a@contoh.id", password: "" }).success,
+      LoginInputSchema.safeParse({ email: "a@contoh.id", password: "" })
+        .success,
     ).toBe(false);
   });
 });

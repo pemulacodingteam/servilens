@@ -1,21 +1,27 @@
 import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/content/services";
-import {
-  getOfficialFeeIdr,
-  getServiceBySlug,
-  getServices,
-} from "./queries";
+import { getOfficialFeeIdr, getServiceBySlug, getServices } from "./queries";
 import { ServiceListSchema, ServiceSchema } from "./schema";
 
 const validService = SERVICES[0];
 
 describe("data layanan", () => {
-  it("lolos skema dan memuat tiga layanan awal", () => {
+  it("lolos skema dan memuat enam layanan dengan urutan tetap", () => {
     expect(SERVICES.map((service) => service.slug)).toEqual([
       "perpanjangan-sim",
       "kartu-keluarga",
       "skck",
+      "ktp-el",
+      "akta-kelahiran",
+      "surat-pindah",
     ]);
+  });
+
+  it("memberi setiap layanan jenis biaya dengan label unik", () => {
+    for (const service of SERVICES) {
+      const labels = service.fees.map((fee) => fee.label);
+      expect(new Set(labels).size, service.slug).toBe(labels.length);
+    }
   });
 
   it("setiap layanan punya sumber berlabel dan bertanggal", () => {
@@ -35,6 +41,33 @@ describe("data layanan", () => {
     ]);
     expect(getServiceBySlug("skck")?.fees[0]?.amountIdr).toBe(30000);
     expect(getServiceBySlug("kartu-keluarga")?.fees[0]?.amountIdr).toBe(0);
+  });
+
+  it("mencatat dokumen kependudukan tanpa tarif resmi", () => {
+    const slugs = [
+      "kartu-keluarga",
+      "ktp-el",
+      "akta-kelahiran",
+      "surat-pindah",
+    ];
+    for (const slug of slugs) {
+      const fees = getServiceBySlug(slug)?.fees ?? [];
+      expect(fees.length, slug).toBeGreaterThan(0);
+      expect(
+        fees.every((fee) => fee.amountIdr === 0),
+        slug,
+      ).toBe(true);
+    }
+  });
+
+  it("memisahkan denda keterlambatan akta dari tarif penerbitan", () => {
+    const akta = getServiceBySlug("akta-kelahiran");
+    expect(akta?.fees.map((fee) => fee.label)).toEqual([
+      "Penerbitan akta kelahiran",
+    ]);
+    expect(akta?.otherCosts.map((cost) => cost.label)).toEqual([
+      "Denda administratif keterlambatan pelaporan",
+    ]);
   });
 });
 
@@ -103,6 +136,7 @@ describe("getOfficialFeeIdr", () => {
   it("mengembalikan tarif resmi per jenis biaya dan null bila tidak ada", () => {
     expect(getOfficialFeeIdr("perpanjangan-sim", "SIM C")).toBe(75000);
     expect(getOfficialFeeIdr("kartu-keluarga", "Penerbitan KK")).toBe(0);
+    expect(getOfficialFeeIdr("ktp-el", "Penerbitan KTP-el")).toBe(0);
     expect(getOfficialFeeIdr("skck", "SIM A")).toBeNull();
     expect(getOfficialFeeIdr("tidak-ada", "x")).toBeNull();
   });

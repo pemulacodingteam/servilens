@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Data apa yang disimpan Servilens saat kamu melapor, untuk apa, dan berapa lama.",
 };
 
-const BODY = "text-[13px] leading-[1.6] text-app-muted";
+const BODY = "text-body-sm leading-[1.6] text-app-muted";
 const LIST = "flex list-disc flex-col gap-1.5 pl-5";
 
 export default function PrivacyPage() {
@@ -55,8 +55,8 @@ export default function PrivacyPage() {
       <Panel id="cookie" title="Cookie dan pelacakan">
         <p className={BODY}>
           Servilens tidak memasang analitik, iklan, maupun pelacak untuk
-          pengunjung. Cookie sesi hanya dipakai di panel pengelola. Karena
-          itu tidak ada spanduk persetujuan cookie.
+          pengunjung. Cookie sesi hanya dipakai di panel pengelola. Karena itu
+          tidak ada spanduk persetujuan cookie.
         </p>
       </Panel>
 

@@ -2,109 +2,127 @@
 
 Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 
-| Aksi | Hasil yang diharapkan |
-| --- | --- |
-| Buka `/#faq` langsung di tab baru | Judul FAQ terlihat tepat di bawah header, tidak tertutup |
-| Refresh halaman saat berada di `/#cara-kerja` | Posisi tetap di Cara kerja, tidak melompat ke atas atau melenceng |
-| Klik Masalah, Cara kerja, FAQ di header | Halaman bergulir halus, judul tidak tertutup header |
-| Dari `/layanan`, klik Cara kerja di footer | Pindah ke beranda lalu ke bagian itu, tanpa muat ulang penuh |
-| Refresh `/indeks`, `/lapor`, `/layanan/skck` | Halaman tidak kosong, tidak ada lompatan tata letak |
-| Pindah antara halaman pendek dan panjang (desktop) | Isi halaman tidak bergeser ke samping |
-| Lebar 375px, buka menu, tekan Escape | Menu tertutup, fokus kembali ke tombol menu |
-| Lebar 375px, ketuk tombol Buka aplikasi | Masuk ke `/layanan` |
-| Matikan jaringan lalu muat `/indeks` | Muncul pesan gagal dengan tombol Coba lagi, bukan layar putih |
-| Kirim form laporan dengan isian salah | Ringkasan galat terlihat penuh (tidak tertutup bilah atas), isian tidak hilang |
-| Tab dengan keyboard di seluruh halaman | Fokus selalu terlihat dan urutannya masuk akal |
-| Di `/#faq`, klik logo Servilens di header | Gulir halus ke paling atas, alamat jadi `/` tanpa `#faq`, refresh tetap di atas |
-| Dari `/layanan`, klik logo Servilens | Pindah ke beranda, posisi di atas |
+| Aksi                                               | Hasil yang diharapkan                                                           |
+| -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Buka `/#faq` langsung di tab baru                  | Judul FAQ terlihat tepat di bawah header, tidak tertutup                        |
+| Refresh halaman saat berada di `/#cara-kerja`      | Posisi tetap di Cara kerja, tidak melompat ke atas atau melenceng               |
+| Klik Masalah, Cara kerja, FAQ di header            | Halaman bergulir halus, judul tidak tertutup header                             |
+| Refresh `/indeks`, `/lapor`, `/layanan/skck`       | Halaman tidak kosong, tidak ada lompatan tata letak                             |
+| Pindah antara halaman pendek dan panjang (desktop) | Isi halaman tidak bergeser ke samping                                           |
+| Lebar 375px, buka menu, tekan Escape               | Menu tertutup, fokus kembali ke tombol menu                                     |
+| Lebar 375px, ketuk tombol Buka aplikasi            | Masuk ke `/layanan`                                                             |
+| Matikan jaringan lalu muat `/indeks`               | Muncul pesan gagal dengan tombol Coba lagi, bukan layar putih                   |
+| Kirim form laporan dengan isian salah              | Ringkasan galat terlihat penuh (tidak tertutup bilah atas), isian tidak hilang  |
+| Tab dengan keyboard di seluruh halaman             | Fokus selalu terlihat dan urutannya masuk akal                                  |
+| Di `/#faq`, klik logo Servilens di header          | Gulir halus ke paling atas, alamat jadi `/` tanpa `#faq`, refresh tetap di atas |
+| Dari `/layanan`, klik logo Servilens               | Pindah ke beranda, posisi di atas                                               |
 
 ## Panel admin dan pembatas laju
 
-| Aksi | Hasil yang diharapkan |
-| --- | --- |
-| Buka `/admin` tanpa masuk | Diarahkan ke `/admin/masuk` |
-| Masuk dengan email salah, lalu kata sandi salah | Pesan sama: "Email atau kata sandi salah." |
-| Masuk dengan akun Auth yang tidak ada di `admin_users` | Ditolak dengan pesan yang sama, tidak ada sesi |
-| Masuk dengan akun admin | Masuk ke `/admin`, email tampil di header (desktop) |
-| Klik Tolak pada satu laporan | Status jadi Ditolak, tombol jadi Pulihkan, ada baris baru di Riwayat |
-| Setelah menolak, buka `/indeks` | Laporan itu tidak lagi dihitung |
-| Klik Pulihkan | Status kembali Disetujui, Riwayat bertambah |
-| Buka `/admin/kantor`, nonaktifkan satu kantor | Kantor itu hilang dari form `/lapor` dan dari `/indeks`, laporan lama tetap ada |
-| Saringan Ditolak dan tombol Berikutnya | Daftar sesuai saringan, halaman berganti, tombol bisa dipakai keyboard |
-| Buka `/indeks` (setelah ada data) | Cincin skor di tiap kartu kantor tergambar dari kosong sampai nilainya, angka di tengah naik bersamaan. Warna cincin sama dengan label (hijau, kuning, merah) |
-| Buka `/indeks` lebar 1280px (perlu data) | Urutan: Ringkasan (4 kartu dengan mini grafik), Kejernihan layanan (gauge kiri, grafik blok kanan), Rincian skor (heatmap dan donat), Per kantor, Cara menghitung. Susunan mirip `design/servilens_dashboard.html` |
-| Perhatikan gauge skor gabungan | Busur tergambar dari kiri sampai nilainya, angka naik bersamaan, warna sesuai kategori |
-| Arahkan kursor ke kolom di grafik blok | Kolom tersorot dan kartu rincian (kantor, layanan, sesuai tarif, di atas tarif, skor) ikut berganti |
-| Tab ke kolom grafik blok dengan keyboard, Enter | Kolom bisa difokus, rincian berganti, pembaca layar membacakan "N dari M pelapor membayar sesuai tarif" |
-| Lihat heatmap skor per kantor | Tiap kantor satu baris, sel terisi sebanyak skor dibagi 10, warna sesuai kategori, nama dan skor tetap berupa teks |
-| Lihat donat sebaran kantor | Irisan menggambar bergiliran, rincian Jernih, Agak keruh, Keruh sama dengan jumlah kantor di tiap kategori |
-| Klik "Lihat per kantor" dan "Cara menghitung" di kartu ringkasan | Halaman menggulir halus ke bagian tujuan, judul tidak tertutup bilah atas |
-| Lebar 375px dan 768px di `/indeks` | Kartu ringkasan 1 lalu 2 kolom, kartu gabungan menumpuk, heatmap bisa digeser lokal tanpa geser samping halaman |
-| Buka `/indeks`, lihat panel sebaran | Bilah bersegmen tumbuh dari kiri, legenda memuat jumlah kantor per kategori. Segmen yang berjumlah 0 tidak tampil di bilah |
-| Gulir ke kartu kantor di bawah layar | Cincin dan bilah mulai tergambar saat kartu muncul, bukan sebelumnya |
-| Hover kartu ringkasan dan kartu kantor | Border dan bayangan berubah halus, kartu tidak bergeser |
-| Buka `/admin` | Panel komposisi menampilkan bilah disetujui dan ditolak. Baris tabel muncul memudar berurutan, hover baris memberi latar tipis |
-| Aktifkan "Reduce motion" di OS lalu muat ulang `/indeks` dan `/admin` | Cincin, bilah, dan baris langsung tampil penuh tanpa gerak |
-| Pembaca layar di kartu kantor | Skor dan label terbaca sebagai teks, cincin tidak dibacakan |
-| Lebar 375px di `/indeks` dan `/admin` | Tidak ada geser samping, legenda bilah membungkus rapi |
-| Lebar 375px di `/admin` | Tabel menggulir di dalam kotaknya, halaman tidak bergeser ke samping |
-| Klik Keluar lalu tombol Back browser | Tidak bisa melihat data admin, diarahkan ke login |
-| Kirim 11 laporan dari satu jaringan dalam satu jam | Laporan ke-11 ditolak dengan pesan "Terlalu banyak laporan" |
-| Buka `/robots.txt` | Memuat `Disallow: /admin` |
+| Aksi                                                                  | Hasil yang diharapkan                                                                                                                                                                                              |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Buka `/admin` tanpa masuk                                             | Diarahkan ke `/admin/masuk`                                                                                                                                                                                        |
+| Masuk dengan email salah, lalu kata sandi salah                       | Pesan sama: "Email atau kata sandi salah."                                                                                                                                                                         |
+| Masuk dengan akun Auth yang tidak ada di `admin_users`                | Ditolak dengan pesan yang sama, tidak ada sesi                                                                                                                                                                     |
+| Masuk dengan akun admin                                               | Masuk ke `/admin`, email tampil di header (desktop)                                                                                                                                                                |
+| Klik Tolak pada satu laporan                                          | Status jadi Ditolak, tombol jadi Pulihkan, ada baris baru di Riwayat                                                                                                                                               |
+| Setelah menolak, buka `/indeks`                                       | Laporan itu tidak lagi dihitung                                                                                                                                                                                    |
+| Klik Pulihkan                                                         | Status kembali Disetujui, Riwayat bertambah                                                                                                                                                                        |
+| Buka `/admin/kantor`, nonaktifkan satu kantor                         | Kantor itu hilang dari form `/lapor` dan dari `/indeks`, laporan lama tetap ada                                                                                                                                    |
+| Saringan Ditolak dan tombol Berikutnya                                | Daftar sesuai saringan, halaman berganti, tombol bisa dipakai keyboard                                                                                                                                             |
+| Buka `/indeks` (setelah ada data)                                     | Cincin skor di tiap kartu kantor tergambar dari kosong sampai nilainya, angka di tengah naik bersamaan. Warna cincin sama dengan label (hijau, kuning, merah)                                                      |
+| Buka `/indeks` lebar 1280px (perlu data)                              | Urutan: Ringkasan (4 kartu dengan mini grafik), Kejernihan layanan (gauge kiri, grafik blok kanan), Rincian skor (heatmap dan donat), Per kantor, Cara menghitung. Susunan mirip `design/servilens_dashboard.html` |
+| Perhatikan gauge skor gabungan                                        | Busur tergambar dari kiri sampai nilainya, angka naik bersamaan, warna sesuai kategori                                                                                                                             |
+| Arahkan kursor ke kolom di grafik blok                                | Kolom tersorot dan kartu rincian (kantor, layanan, sesuai tarif, di atas tarif, skor) ikut berganti                                                                                                                |
+| Tab ke kolom grafik blok dengan keyboard, Enter                       | Kolom bisa difokus, rincian berganti, pembaca layar membacakan "N dari M pelapor membayar sesuai tarif"                                                                                                            |
+| Lihat heatmap skor per kantor                                         | Tiap kantor satu baris, sel terisi sebanyak skor dibagi 10, warna sesuai kategori, nama dan skor tetap berupa teks                                                                                                 |
+| Lihat donat sebaran kantor                                            | Irisan menggambar bergiliran, rincian Jernih, Agak keruh, Keruh sama dengan jumlah kantor di tiap kategori                                                                                                         |
+| Klik "Lihat per kantor" dan "Cara menghitung" di kartu ringkasan      | Halaman menggulir halus ke bagian tujuan, judul tidak tertutup bilah atas                                                                                                                                          |
+| Lebar 375px dan 768px di `/indeks`                                    | Kartu ringkasan 1 lalu 2 kolom, kartu gabungan menumpuk, heatmap bisa digeser lokal tanpa geser samping halaman                                                                                                    |
+| Buka `/indeks`, lihat panel sebaran                                   | Bilah bersegmen tumbuh dari kiri, legenda memuat jumlah kantor per kategori. Segmen yang berjumlah 0 tidak tampil di bilah                                                                                         |
+| Gulir ke kartu kantor di bawah layar                                  | Cincin dan bilah mulai tergambar saat kartu muncul, bukan sebelumnya                                                                                                                                               |
+| Hover kartu ringkasan dan kartu kantor                                | Border dan bayangan berubah halus, kartu tidak bergeser                                                                                                                                                            |
+| Buka `/admin`                                                         | Panel komposisi menampilkan bilah disetujui dan ditolak. Baris tabel muncul memudar berurutan, hover baris memberi latar tipis                                                                                     |
+| Aktifkan "Reduce motion" di OS lalu muat ulang `/indeks` dan `/admin` | Cincin, bilah, dan baris langsung tampil penuh tanpa gerak                                                                                                                                                         |
+| Pembaca layar di kartu kantor                                         | Skor dan label terbaca sebagai teks, cincin tidak dibacakan                                                                                                                                                        |
+| Lebar 375px di `/indeks` dan `/admin`                                 | Tidak ada geser samping, legenda bilah membungkus rapi                                                                                                                                                             |
+| Lebar 375px di `/admin`                                               | Tabel menggulir di dalam kotaknya, halaman tidak bergeser ke samping                                                                                                                                               |
+| Klik Keluar lalu tombol Back browser                                  | Tidak bisa melihat data admin, diarahkan ke login                                                                                                                                                                  |
+| Kirim 11 laporan dari satu jaringan dalam satu jam                    | Laporan ke-11 ditolak dengan pesan "Terlalu banyak laporan"                                                                                                                                                        |
+| Buka `/robots.txt`                                                    | Memuat `Disallow: /admin`                                                                                                                                                                                          |
 
-## Keamanan (setelah kelima migrasi dijalankan)
+## Keamanan (setelah keenam migrasi dijalankan)
 
-| Aksi | Hasil yang diharapkan |
-| --- | --- |
-| Masuk admin dengan email dan kata sandi benar | Langsung masuk ke `/admin`, tidak ada langkah kode |
-| Buka `/admin` tanpa masuk | Diarahkan ke `/admin/masuk`, tidak ada data laporan |
-| Buka `/admin/mfa` | Halaman tidak ditemukan (404) |
-| Salah kata sandi 11 kali berturut-turut untuk satu email | Percobaan ke-11 menampilkan "Terlalu banyak percobaan masuk" |
-| Cek cookie sesi di DevTools, Application | HttpOnly, Secure, SameSite Lax, Path `/admin`, kedaluwarsa sekitar satu jam |
-| Buka `/lapor`, DevTools Console | Turnstile tampil, tidak ada galat "Refused to ..." dari CSP |
-| Lihat header respons halaman publik | Ada `Content-Security-Policy` dan `Strict-Transport-Security` dengan `max-age=31536000` |
-| Tutup situs di bingkai (iframe) dari halaman lain | Ditolak (`frame-ancestors 'none'`) |
-| Kirim laporan ke kantor yang sudah dinonaktifkan (lewat permintaan manual) | Ditolak, laporan tidak tersimpan |
-| Klik kanan logo footer dan logo di header | Tidak ada menu "Open image in new tab" atau "Save image as" |
-| Seret (drag) logo footer ke tab baru atau desktop | Tidak bisa di-drag |
-| Seleksi teks di sekitar gambar (Ctrl+A) | Teks terseleksi, gambar tidak |
-| Pembaca layar membaca logo footer dan logo 404 | Terbaca sebagai gambar dengan nama yang benar. Ikon header tidak dibacakan |
-| Aktifkan "Reduce motion" di OS lalu hover tombol | Tidak ada transisi terlihat |
-| Gulir ke bagian Cara kerja dengan DevTools Network (Img) | Foto baru diminta mendekati layar, bukan saat halaman dibuka |
-| Lighthouse mobile dan Web Vitals di halaman beranda | LCP sampai 2,5 detik, INP sampai 200 ms, CLS sampai 0,1 (target, catat hasil nyata) |
-| Muat ulang beranda | Teks hero muncul berurutan dalam sekitar setengah detik, tanpa lompatan tata letak |
-| Gulir ke bagian Masalah, Cara kerja, FAQ | Elemen naik dan memudar masuk sekali, baris Masalah berurutan |
-| Klik pertanyaan FAQ yang lain | Yang lama menutup, yang baru membuka halus, ikon plus berputar jadi minus |
-| FAQ dengan keyboard (Tab, Enter, Space) | Tombol bisa difokus dan dioperasikan, isi panel tertutup tidak bisa difokus |
-| Aktifkan "Reduce motion" di OS lalu muat ulang | Semua elemen langsung tampil tanpa gerak, FAQ tetap bisa dibuka |
-| Hover kartu layanan di hero | Panah bergeser sedikit dan berubah biru |
-| Buka `/privasi` dari footer | Halaman terbuka dan isinya sesuai perilaku aplikasi |
+| Aksi                                                                       | Hasil yang diharapkan                                                                   |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Masuk admin dengan email dan kata sandi benar                              | Langsung masuk ke `/admin`, tidak ada langkah kode                                      |
+| Buka `/admin` tanpa masuk                                                  | Diarahkan ke `/admin/masuk`, tidak ada data laporan                                     |
+| Buka `/admin/mfa`                                                          | Halaman tidak ditemukan (404)                                                           |
+| Salah kata sandi 11 kali berturut-turut untuk satu email                   | Percobaan ke-11 menampilkan "Terlalu banyak percobaan masuk"                            |
+| Cek cookie sesi di DevTools, Application                                   | HttpOnly, Secure, SameSite Lax, Path `/admin`, kedaluwarsa sekitar satu jam             |
+| Buka `/lapor`, DevTools Console                                            | Turnstile tampil, tidak ada galat "Refused to ..." dari CSP                             |
+| Lihat header respons halaman publik                                        | Ada `Content-Security-Policy` dan `Strict-Transport-Security` dengan `max-age=31536000` |
+| Tutup situs di bingkai (iframe) dari halaman lain                          | Ditolak (`frame-ancestors 'none'`)                                                      |
+| Kirim laporan ke kantor yang sudah dinonaktifkan (lewat permintaan manual) | Ditolak, laporan tidak tersimpan                                                        |
+| Klik kanan logo footer dan logo di header                                  | Tidak ada menu "Open image in new tab" atau "Save image as"                             |
+| Seret (drag) logo footer ke tab baru atau desktop                          | Tidak bisa di-drag                                                                      |
+| Seleksi teks di sekitar gambar (Ctrl+A)                                    | Teks terseleksi, gambar tidak                                                           |
+| Pembaca layar membaca logo footer dan logo 404                             | Terbaca sebagai gambar dengan nama yang benar. Ikon header tidak dibacakan              |
+| Aktifkan "Reduce motion" di OS lalu hover tombol                           | Tidak ada transisi terlihat                                                             |
+| Gulir ke bagian Cara kerja dengan DevTools Network (Img)                   | Foto baru diminta mendekati layar, bukan saat halaman dibuka                            |
+| Lighthouse mobile dan Web Vitals di halaman beranda                        | LCP sampai 2,5 detik, INP sampai 200 ms, CLS sampai 0,1 (target, catat hasil nyata)     |
+| Muat ulang beranda                                                         | Teks hero muncul berurutan dalam sekitar setengah detik, tanpa lompatan tata letak      |
+| Gulir ke bagian Masalah, Cara kerja, FAQ                                   | Elemen naik dan memudar masuk sekali, baris Masalah berurutan                           |
+| Klik pertanyaan FAQ yang lain                                              | Yang lama menutup, yang baru membuka halus, ikon plus berputar jadi minus               |
+| FAQ dengan keyboard (Tab, Enter, Space)                                    | Tombol bisa difokus dan dioperasikan, isi panel tertutup tidak bisa difokus             |
+| Aktifkan "Reduce motion" di OS lalu muat ulang                             | Semua elemen langsung tampil tanpa gerak, FAQ tetap bisa dibuka                         |
+| Hover kartu layanan di hero                                                | Panah bergeser sedikit dan berubah biru                                                 |
+| Buka `/privasi` dari footer                                                | Halaman terbuka dan isinya sesuai perilaku aplikasi                                     |
 
 ## Tampilan aplikasi warga dan dashboard admin
 
-| Aksi | Hasil yang diharapkan |
-| --- | --- |
-| Buka `/layanan` | Judul "Mau mengurus apa?", kolom pencarian, kartu layanan. Tidak ada kartu angka ringkasan |
-| Ketik "skck" di pencarian | Hanya kartu SKCK, teks "Menampilkan 1 dari 3 layanan" |
-| Ketik "paspor" | Pesan "Belum ada layanan yang cocok", tidak ada kartu |
-| Klik di mana saja pada kartu | Masuk ke halaman ketentuan layanan itu |
-| Tab dengan keyboard ke kartu | Ada garis fokus yang jelas mengelilingi kartu |
-| Lihat sidebar warga | Beranda, Layanan, Laporan pengalaman, Indeks Kejernihan, lalu Cara kerja dan Pertanyaan umum. Tidak ada daftar layanan dan tidak ada dua tautan beranda |
-| Lebar 375px di `/layanan` | Satu kolom kartu, tidak ada geser samping, pencarian mudah diketik |
-| Lihat `/admin` di desktop | Sidebar kiri (Laporan, Kantor, Riwayat), akun dan tombol Keluar di bawah sidebar |
-| Lebar 375px di `/admin` | Bilah atas dengan logo dan Keluar, tab Laporan, Kantor, Riwayat di bawahnya |
+| Aksi                                        | Hasil yang diharapkan                                                                                                                   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Buka `/layanan`                             | Judul "Mau mengurus apa?", kolom pencarian, kartu layanan. Tidak ada kartu angka ringkasan                                              |
+| Ketik "skck" di pencarian                   | Hanya kartu SKCK, teks "Menampilkan 1 dari 6 layanan"                                                                                   |
+| Ketik "ktp", "akta", atau "pindah"          | Masing-masing hanya satu kartu: KTP Elektronik, Akta Kelahiran, Surat Keterangan Pindah, dengan biaya "Gratis"                          |
+| Buka `/lapor`, pilih layanan Kartu Keluarga | Pilihan kantor memuat tiga Disdukcapil (Kota Malang, Kabupaten Malang, Kota Batu). Pilih SKCK: hanya tiga kantor Polres/Polresta        |
+| Ketik "paspor"                              | Pesan "Belum ada layanan yang cocok", tidak ada kartu                                                                                   |
+| Klik di mana saja pada kartu                | Masuk ke halaman ketentuan layanan itu                                                                                                  |
+| Tab dengan keyboard ke kartu                | Ada garis fokus yang jelas mengelilingi kartu                                                                                           |
+| Lihat sidebar warga                         | Hanya Layanan, Laporan pengalaman, Indeks Kejernihan. Tidak ada Beranda, Cara kerja, atau Pertanyaan umum, dan tidak ada daftar layanan |
+| Buka `/layanan`, `/lapor`, `/indeks`        | Bilah atas hanya memuat judul bagian dan lencana, tanpa panah kembali                                                                   |
+| Buka `/layanan/skck`                        | Ada panah "Kembali ke Layanan", klik membawa ke daftar layanan, bukan ke beranda situs                                                  |
+| Klik logo Servilens di sidebar              | Menuju beranda situs, satu-satunya jalan keluar dari aplikasi selain 404                                                                |
+| Lebar 375px di `/layanan`                   | Satu kolom kartu, tidak ada geser samping, pencarian mudah diketik                                                                      |
+| Lihat `/admin` di desktop                   | Sidebar kiri (Laporan, Kantor, Riwayat), akun dan tombol Keluar di bawah sidebar                                                        |
+| Lebar 375px di `/admin`                     | Bilah atas dengan logo dan Keluar, tab Laporan, Kantor, Riwayat di bawahnya                                                             |
+
+## Kerapian visual (HP dan desktop)
+
+| Aksi                                                                               | Hasil yang diharapkan                                                                                             |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Buka `/` di lebar 320, 375, dan 414px, lihat kartu "Biaya resmi menurut peraturan" | Nama layanan di atas, harga di bawahnya, panah di kanan. Tidak ada teks saling menimpa, enam baris sama bentuknya |
+| Lebarkan ke 768px dan 1280px                                                       | Nama dan harga sejajar dalam satu baris                                                                           |
+| Buka `/layanan/skck` di 320px                                                      | Daftar biaya tidak menabrak. Harga pindah ke bawah bila sempit                                                    |
+| Buka `/indeks` di 375px                                                            | Heatmap tanpa geser samping: nama dan skor satu baris, sel di bawahnya. Kartu per kantor tidak terpotong          |
+| Buka `/indeks` di 1280px                                                           | Heatmap tiga kolom (nama, sel, skor) seperti sebelumnya                                                           |
+| Ketuk kolom isian di `/lapor` dari iPhone                                          | Halaman tidak membesar sendiri                                                                                    |
+| Perbesar teks browser ke 200 persen di `/`, `/layanan`, `/lapor`                   | Tidak ada teks menimpa atau terpotong, tidak ada geser samping di tingkat halaman                                 |
+| Tab keyboard melalui beranda                                                       | Fokus selalu terlihat, urutan wajar                                                                               |
+| Aktifkan kurangi gerak di sistem operasi                                           | Tidak ada animasi masuk                                                                                           |
 
 ## Uji produksi (setelah deploy)
 
-| Aksi | Hasil yang diharapkan |
-| --- | --- |
-| Buka alamat workers.dev di jendela penyamaran | Beranda tampil, font dan logo benar, tidak ada galat di konsol |
-| Buka `/layanan`, `/layanan/skck`, `/indeks` | Semua terbuka. `/indeks` menampilkan keadaan kosong yang jujur |
-| Buka `/lapor`, selesaikan Turnstile, kirim satu laporan | Muncul konfirmasi, laporan terlihat di `/admin` |
-| Kirim laporan lagi tanpa menyelesaikan Turnstile | Ditolak dengan pesan verifikasi |
-| Buka `/admin` tanpa masuk | Diarahkan ke `/admin/masuk` |
-| Masuk admin, Tolak lalu Pulihkan | Status berubah, `/admin/riwayat` bertambah |
-| Buka `/robots.txt` dan `/sitemap.xml` | Ada, memuat alamat produksi (bukan localhost) |
-| Lihat header respons (DevTools, Network) | Ada `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`. `/admin` ber-`Cache-Control: no-store` |
-| Buka dari HP lebar 375px | Tidak ada geser samping, tombol mudah ditekan |
-| Hapus data uji di SQL Editor (`scripts/demo-data-cleanup.sql` bila memakai `demo-data.sql`) | `reports` dan `admin_audit_log` kosong sebelum tautan dikumpulkan |
+| Aksi                                                                                        | Hasil yang diharapkan                                                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Buka alamat workers.dev di jendela penyamaran                                               | Beranda tampil, font dan logo benar, tidak ada galat di konsol                                                                        |
+| Buka `/layanan`, `/layanan/skck`, `/indeks`                                                 | Semua terbuka. `/indeks` menampilkan keadaan kosong yang jujur                                                                        |
+| Buka `/lapor`, selesaikan Turnstile, kirim satu laporan                                     | Muncul konfirmasi, laporan terlihat di `/admin`                                                                                       |
+| Kirim laporan lagi tanpa menyelesaikan Turnstile                                            | Ditolak dengan pesan verifikasi                                                                                                       |
+| Buka `/admin` tanpa masuk                                                                   | Diarahkan ke `/admin/masuk`                                                                                                           |
+| Masuk admin, Tolak lalu Pulihkan                                                            | Status berubah, `/admin/riwayat` bertambah                                                                                            |
+| Buka `/robots.txt` dan `/sitemap.xml`                                                       | Ada, memuat alamat produksi (bukan localhost)                                                                                         |
+| Lihat header respons (DevTools, Network)                                                    | Ada `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`. `/admin` ber-`Cache-Control: no-store` |
+| Buka dari HP lebar 375px                                                                    | Tidak ada geser samping, tombol mudah ditekan                                                                                         |
+| Hapus data uji di SQL Editor (`scripts/demo-data-cleanup.sql` bila memakai `demo-data.sql`) | `reports` dan `admin_audit_log` kosong sebelum tautan dikumpulkan                                                                     |

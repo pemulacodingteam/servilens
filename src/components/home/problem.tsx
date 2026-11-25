@@ -1,6 +1,8 @@
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
 import { Reveal } from "@/components/ui/reveal";
+import { ART } from "@/config/art";
 
 // Section ini hanya memegang masalahnya. Jawabannya ada di "Cara kerja", jadi
 // tidak diulang di sini.
@@ -14,8 +16,14 @@ export function Problem() {
   return (
     <section
       id="masalah"
-      className="scroll-mt-[calc(var(--anchor-gap)_-_6rem)] bg-black py-20 text-white max-md:py-16"
+      className="relative isolate overflow-hidden scroll-mt-[calc(var(--anchor-gap)_-_6rem)] bg-black py-20 text-white max-md:py-16"
     >
+      <LazyProtectedImage
+        src={ART.patternDark}
+        fill
+        fit="cover"
+        className="-z-10 bg-right-bottom"
+      />
       <Container>
         <div className="grid items-center gap-10 desk:grid-cols-[1fr_1.15fr] desk:gap-20">
           <Reveal>
@@ -32,10 +40,13 @@ export function Problem() {
                 key={problem}
                 className="flex items-baseline gap-5 border-b border-line-dark py-6"
               >
-                <Reveal delay={index * 90} className="flex items-baseline gap-5">
+                <Reveal
+                  delay={index * 90}
+                  className="flex min-w-0 items-baseline gap-5"
+                >
                   <span
                     aria-hidden="true"
-                    className="text-sm font-medium tabular-nums text-[#71717a]"
+                    className="text-sm font-medium tabular-nums text-ink-faint"
                   >
                     0{index + 1}
                   </span>

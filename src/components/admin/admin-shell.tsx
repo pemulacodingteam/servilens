@@ -19,7 +19,7 @@ function Brand() {
     >
       <BrandMark size={32} />
       <span className="min-w-0">
-        <span className="block truncate text-[12.5px] font-semibold text-app-text">
+        <span className="block truncate text-body-sm font-semibold text-app-text">
           {SITE.name}
         </span>
         <span className="mt-px block truncate text-xs text-app-muted">
@@ -51,7 +51,7 @@ export function AdminShell({ email, children }: Props) {
         </div>
         <AdminNav variant="side" />
         <div className="min-h-[18px] flex-1" />
-        <div className="mx-3 rounded-[10px] border border-app-border bg-app-subtle p-3">
+        <div className="mx-3 rounded-card border border-app-border bg-app-subtle p-3">
           <p className="text-xs text-app-muted">Masuk sebagai</p>
           <p
             title={email}

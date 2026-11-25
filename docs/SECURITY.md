@@ -7,12 +7,14 @@ ditulis dan ditinjau secara statis, bukan berarti sudah diuji. Servilens tidak
 dijanjikan 100% aman.
 
 ## Model akses
+
 - Semua baca dan tulis data laporan lewat server memakai kunci rahasia Supabase.
 - Peran `anon` dan `authenticated` tidak punya hak apa pun pada tabel. RLS aktif sebagai cadangan.
 - Kunci rahasia hanya ada di variabel server, tidak pernah berawalan `NEXT_PUBLIC_`.
 - Kunci rahasia melewati RLS, jadi izin diperiksa di kode: validasi skema, verifikasi Turnstile, dan batas nilai.
 
 ## Perlindungan form
+
 - Validasi ulang di server (skema Zod), bukan hanya di browser.
 - Turnstile diverifikasi di server. Tanpa kunci rahasia di produksi, semua kiriman ditolak.
 - `submission_key` unik mencegah laporan ganda dari klik dua kali.
@@ -26,6 +28,7 @@ dijanjikan 100% aman.
 - Objek baru di skema `public` tidak otomatis terbuka untuk `anon` dan `authenticated`. Fungsi basis data hanya bisa dijalankan `service_role`.
 
 ## Panel admin
+
 - Masuk lewat Supabase Auth (email dan kata sandi). Verifikasi dua langkah sengaja tidak dipakai (keputusan pemilik), sehingga kekuatan kata sandi dan batas laju menjadi penjaga utama. Akun harus terdaftar di `admin_users`. Tidak ada pendaftaran mandiri, dan pendaftaran publik di Supabase Auth harus dimatikan.
 - Masuk dibatasi laju per jaringan (20 per 15 menit) dan per akun (10 per 15 menit), diperiksa sebelum kata sandi. Yang disimpan hanya hash bergaram dan galat basis data berarti ditolak.
 - Setiap halaman dan aksi admin memeriksa sesi dan keanggotaan `admin_users` sendiri. `getUser` memvalidasi token ke server Auth.
@@ -35,6 +38,7 @@ dijanjikan 100% aman.
 - Laporan masuk langsung disetujui, lalu dimoderasi sesudahnya (tolak atau pulihkan).
 
 ## Header dan transport
+
 - HSTS satu tahun dengan `includeSubDomains`. Tanpa `preload` sampai domain final dan HTTPS stabil.
 - Content-Security-Policy dipasang di produksi: `default-src 'self'`, skrip dan iframe Turnstile hanya dari `challenges.cloudflare.com`, `object-src 'none'`, `base-uri 'none'`, `form-action 'self'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`. Tidak ada `unsafe-eval`.
 - Juga: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` yang mematikan kamera, mikrofon, dan geolokasi. `/admin` ber-`Cache-Control: no-store`.
@@ -42,6 +46,7 @@ dijanjikan 100% aman.
 - Rahasia hanya sebagai Secret di Worker, nilai publik saja di `wrangler.jsonc`, dan tes menjaganya.
 
 ## Proteksi gambar
+
 - Gambar publik yang ingin dikurangi kemudahan diambilnya dipasang sebagai `background-image` lewat `ProtectedImage` (muat langsung) atau `LazyProtectedImage` (muat saat mendekati layar), dengan overlay transparan, `user-select: none`, dan `-webkit-user-drag: none`. Makna gambar tetap tersedia lewat `role="img"` dan `aria-label`, atau `aria-hidden` bila dekoratif.
 - Ini friksi UI, bukan perlindungan. URL gambar tetap terlihat di DevTools, dan tangkapan layar tidak bisa dicegah. Tidak ada gambar yang 100% tidak bisa diambil.
 - Konteks menu tidak dimatikan secara global. Fokus, keyboard, zoom, dan pembaca layar tidak diubah.
@@ -50,6 +55,7 @@ dijanjikan 100% aman.
 - Watermark opsional dan belum dipakai.
 
 ## Rantai pasok dan CI
+
 - Semua dependensi dipatok ke versi persis di `package.json` dan `package-lock.json`. CI memakai `npm ci`.
 - `npm run scan:secrets` memindai pola kunci di berkas proyek dan ikut `verify:quick`.
 - Job `audit` di CI menjalankan `npm audit --audit-level=high`. Job ini tidak menahan deploy, hasilnya dibaca di tab Actions.
@@ -57,6 +63,7 @@ dijanjikan 100% aman.
 - Checkout di CI tanpa menyimpan kredensial, dan izin workflow hanya `contents: read`.
 
 ## Dikerjakan pemilik (tidak bisa dari kode)
+
 - Pakai kata sandi admin yang panjang dan unik (pengelola kata sandi), dan jangan membagikannya lewat kanal terbuka. Tanpa MFA, kata sandi yang bocor berarti akses penuh ke panel.
 - Matikan pendaftaran publik Supabase Auth.
 - Aktifkan Cloudflare WAF, Bot Fight Mode, dan aturan rate limiting untuk `/admin/masuk` dan `/lapor` di dashboard Cloudflare.
@@ -67,6 +74,7 @@ dijanjikan 100% aman.
 - Jaga lingkungan terpisah: proyek Supabase dan Worker untuk uji tidak dipakai bersama data produksi.
 
 ## Batas yang diketahui
+
 - CSP masih memakai `'unsafe-inline'` untuk skrip dan gaya. Skrip inline bawaan Next.js butuh nonce per permintaan lewat `proxy.ts`, dan dukungannya di OpenNext Cloudflare belum diuji. CSP ini tetap membatasi sumber skrip luar, objek, base tag, bingkai, dan tujuan form, tetapi tidak menghentikan XSS inline. Langkah berikutnya: nonce, lalu hapus `'unsafe-inline'` dari `script-src`. CSP belum diuji di browser: cek konsol saat `/lapor` (Turnstile) dibuka. `img-src` masih mengizinkan `data:` yang dulu dipakai kode QR MFA, bisa dikencangkan setelah diuji di browser.
 - Sesi admin tidak disegarkan otomatis (tanpa `proxy.ts`), jadi berakhir sekitar satu jam dan perlu masuk lagi. Karena itu tidak ada batas diam (idle) terpisah, batas mutlak satu jam yang berlaku.
 - Tanpa verifikasi dua langkah, pencurian atau penebakan kata sandi admin langsung membuka panel. Mitigasi: batas laju, kata sandi kuat, sesi satu jam. Bila risiko ini tidak lagi bisa diterima, pasang kembali MFA atau pakai gerbang akses (misalnya Cloudflare Access) di depan `/admin`.

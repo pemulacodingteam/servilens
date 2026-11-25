@@ -77,7 +77,7 @@ export default async function AdminReportsPage({ searchParams }: Props) {
 
       {data === null ? (
         <Panel id="gagal-memuat" title="Data belum bisa dimuat">
-          <p className="text-[13px] leading-[1.6] text-app-muted">
+          <p className="text-body-sm leading-[1.6] text-app-muted">
             Muat ulang halaman beberapa saat lagi.
           </p>
         </Panel>
@@ -90,10 +90,30 @@ export default async function AdminReportsPage({ searchParams }: Props) {
             <h2 id="ringkasan-title" className="sr-only">
               Ringkasan
             </h2>
-            <StatCard label="Total laporan" value={String(data.summary.total)} note="Semua yang pernah masuk" delay={0} />
-            <StatCard label="Disetujui" value={String(data.summary.approved)} note="Ikut dihitung di indeks" delay={70} />
-            <StatCard label="Ditolak" value={String(data.summary.rejected)} note="Tidak dihitung di indeks" delay={140} />
-            <StatCard label="24 jam terakhir" value={String(data.summary.last24h)} note="Laporan baru" delay={210} />
+            <StatCard
+              label="Total laporan"
+              value={String(data.summary.total)}
+              note="Semua yang pernah masuk"
+              delay={0}
+            />
+            <StatCard
+              label="Disetujui"
+              value={String(data.summary.approved)}
+              note="Ikut dihitung di indeks"
+              delay={70}
+            />
+            <StatCard
+              label="Ditolak"
+              value={String(data.summary.rejected)}
+              note="Tidak dihitung di indeks"
+              delay={140}
+            />
+            <StatCard
+              label="24 jam terakhir"
+              value={String(data.summary.last24h)}
+              note="Laporan baru"
+              delay={210}
+            />
           </section>
 
           {data.summary.approved + data.summary.rejected > 0 ? (
@@ -102,8 +122,16 @@ export default async function AdminReportsPage({ searchParams }: Props) {
                 <SegmentedBar
                   unit="laporan"
                   segments={[
-                    { label: "Disetujui", value: data.summary.approved, tone: "success" },
-                    { label: "Ditolak", value: data.summary.rejected, tone: "danger" },
+                    {
+                      label: "Disetujui",
+                      value: data.summary.approved,
+                      tone: "success",
+                    },
+                    {
+                      label: "Ditolak",
+                      value: data.summary.rejected,
+                      tone: "danger",
+                    },
                   ]}
                 />
               </Panel>
@@ -117,7 +145,13 @@ export default async function AdminReportsPage({ searchParams }: Props) {
   );
 }
 
-function ReportsTable({ params, page }: { params: ListParams; page: ReportPage }) {
+function ReportsTable({
+  params,
+  page,
+}: {
+  params: ListParams;
+  page: ReportPage;
+}) {
   const totalPages = Math.max(1, Math.ceil(page.total / PAGE_SIZE));
 
   return (
@@ -143,31 +177,53 @@ function ReportsTable({ params, page }: { params: ListParams; page: ReportPage }
       </nav>
 
       {page.rows.length === 0 ? (
-        <p className="text-[13px] leading-[1.6] text-app-muted">
+        <p className="text-body-sm leading-[1.6] text-app-muted">
           {params.page > 1
             ? "Halaman ini kosong. Kembali ke halaman sebelumnya."
             : "Belum ada laporan untuk saringan ini."}
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-left text-[13px]">
+          <table className="w-full min-w-[860px] border-collapse text-left text-body-sm">
             <caption className="sr-only">
-              Laporan warga, terbaru di atas. Halaman {params.page} dari {totalPages}.
+              Laporan warga, terbaru di atas. Halaman {params.page} dari{" "}
+              {totalPages}.
             </caption>
             <thead>
               <tr className="border-b border-app-border text-xs text-app-muted">
-                <th scope="col" className="py-2 pr-3 font-medium">Masuk</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Kantor dan layanan</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Dibayar</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Lama proses</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Tanggal mengurus</th>
-                <th scope="col" className="py-2 pr-3 font-medium">Status</th>
-                <th scope="col" className="py-2 font-medium">Aksi</th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  Masuk
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  Kantor dan layanan
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  Dibayar
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  Lama proses
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  Tanggal mengurus
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  Status
+                </th>
+                <th scope="col" className="py-2 font-medium">
+                  Aksi
+                </th>
               </tr>
             </thead>
             <tbody>
               {page.rows.map((row, index) => (
-                <ReportRow key={row.id} row={row} index={index} officeName={page.officeNames[row.office_id] ?? "Kantor tidak dikenal"} />
+                <ReportRow
+                  key={row.id}
+                  row={row}
+                  index={index}
+                  officeName={
+                    page.officeNames[row.office_id] ?? "Kantor tidak dikenal"
+                  }
+                />
               ))}
             </tbody>
           </table>
@@ -183,8 +239,17 @@ function ReportsTable({ params, page }: { params: ListParams; page: ReportPage }
 const ROW_STAGGER_MS = 25;
 const ROW_STAGGER_MAX_STEPS = 12;
 
-function ReportRow({ row, officeName, index }: { row: AdminReportRow; officeName: string; index: number }) {
-  const serviceName = getServiceBySlug(row.service_slug)?.name ?? row.service_slug;
+function ReportRow({
+  row,
+  officeName,
+  index,
+}: {
+  row: AdminReportRow;
+  officeName: string;
+  index: number;
+}) {
+  const serviceName =
+    getServiceBySlug(row.service_slug)?.name ?? row.service_slug;
   const overOfficial =
     row.official_fee_idr !== null && row.paid_amount_idr > row.official_fee_idr;
   const rejected = row.status === "rejected";
@@ -192,10 +257,14 @@ function ReportRow({ row, officeName, index }: { row: AdminReportRow; officeName
 
   return (
     <tr
-      style={{ animationDelay: `${Math.min(index, ROW_STAGGER_MAX_STEPS) * ROW_STAGGER_MS}ms` }}
+      style={{
+        animationDelay: `${Math.min(index, ROW_STAGGER_MAX_STEPS) * ROW_STAGGER_MS}ms`,
+      }}
       className="row-in border-b border-app-border-subtle align-top transition-colors duration-150 last:border-b-0 hover:bg-app-subtle"
     >
-      <td className="py-2.5 pr-3 text-xs text-app-text-2">{formatDateTimeJakarta(row.created_at)}</td>
+      <td className="py-2.5 pr-3 text-xs text-app-text-2">
+        {formatDateTimeJakarta(row.created_at)}
+      </td>
       <td className="py-2.5 pr-3">
         <p className="font-medium text-app-text">{officeName}</p>
         <p className="mt-0.5 text-xs text-app-muted">
@@ -204,7 +273,9 @@ function ReportRow({ row, officeName, index }: { row: AdminReportRow; officeName
         </p>
       </td>
       <td className="py-2.5 pr-3 tabular-nums">
-        <p className="font-medium text-app-text">{formatRupiah(row.paid_amount_idr)}</p>
+        <p className="font-medium text-app-text">
+          {formatRupiah(row.paid_amount_idr)}
+        </p>
         <p className="mt-0.5 text-xs text-app-muted">
           {row.official_fee_idr === null
             ? "Tarif resmi tidak tercatat"
@@ -216,12 +287,18 @@ function ReportRow({ row, officeName, index }: { row: AdminReportRow; officeName
           </p>
         ) : null}
       </td>
-      <td className="py-2.5 pr-3 tabular-nums">{formatDuration(row.duration_minutes)}</td>
-      <td className="py-2.5 pr-3 text-xs text-app-text-2">{formatDateId(row.experienced_on)}</td>
+      <td className="py-2.5 pr-3 tabular-nums">
+        {formatDuration(row.duration_minutes)}
+      </td>
+      <td className="py-2.5 pr-3 text-xs text-app-text-2">
+        {formatDateId(row.experienced_on)}
+      </td>
       <td className="py-2.5 pr-3">
         <span
           className={`inline-block rounded-full px-2 py-px text-xs font-semibold ${
-            rejected ? "bg-[#fef3f2] text-[#b42318]" : "bg-app-success-bg text-app-success-text"
+            rejected
+              ? "bg-danger-bg text-danger"
+              : "bg-app-success-bg text-app-success-text"
           }`}
         >
           {rejected ? "Ditolak" : "Disetujui"}
@@ -230,7 +307,10 @@ function ReportRow({ row, officeName, index }: { row: AdminReportRow; officeName
       <td className="py-2.5">
         <ActionButton
           action={moderateReportAction}
-          fields={{ reportId: row.id, status: rejected ? "approved" : "rejected" }}
+          fields={{
+            reportId: row.id,
+            status: rejected ? "approved" : "rejected",
+          }}
           label={rejected ? "Pulihkan" : "Tolak"}
           pendingLabel="Menyimpan..."
           describe={target}
@@ -241,15 +321,27 @@ function ReportRow({ row, officeName, index }: { row: AdminReportRow; officeName
   );
 }
 
-function Pagination({ params, totalPages }: { params: ListParams; totalPages: number }) {
+function Pagination({
+  params,
+  totalPages,
+}: {
+  params: ListParams;
+  totalPages: number;
+}) {
   if (totalPages <= 1 && params.page <= 1) return null;
   const link =
     "inline-flex min-h-11 items-center rounded-md border border-app-border-control px-3 text-xs font-semibold text-app-text hover:bg-app-subtle app:min-h-9";
 
   return (
-    <nav aria-label="Halaman daftar" className="mt-3 flex flex-wrap items-center gap-3">
+    <nav
+      aria-label="Halaman daftar"
+      className="mt-3 flex flex-wrap items-center gap-3"
+    >
       {params.page > 1 ? (
-        <Link href={listHref({ ...params, page: params.page - 1 })} className={link}>
+        <Link
+          href={listHref({ ...params, page: params.page - 1 })}
+          className={link}
+        >
           Sebelumnya
         </Link>
       ) : null}
@@ -257,7 +349,10 @@ function Pagination({ params, totalPages }: { params: ListParams; totalPages: nu
         Halaman {params.page} dari {totalPages}
       </p>
       {params.page < totalPages ? (
-        <Link href={listHref({ ...params, page: params.page + 1 })} className={link}>
+        <Link
+          href={listHref({ ...params, page: params.page + 1 })}
+          className={link}
+        >
           Berikutnya
         </Link>
       ) : null}

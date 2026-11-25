@@ -40,6 +40,14 @@ describe("filterServiceItems", () => {
     expect(filterServiceItems(ITEMS, "satpas").length).toBeGreaterThan(0);
   });
 
+  it("menemukan layanan kependudukan baru lewat namanya", () => {
+    const slugsFor = (query: string) =>
+      filterServiceItems(ITEMS, query).map((item) => item.slug);
+    expect(slugsFor("ktp")).toEqual(["ktp-el"]);
+    expect(slugsFor("akta")).toEqual(["akta-kelahiran"]);
+    expect(slugsFor("pindah")).toEqual(["surat-pindah"]);
+  });
+
   it("mewajibkan semua kata cocok", () => {
     expect(filterServiceItems(ITEMS, "sim skck")).toEqual([]);
   });

@@ -48,9 +48,7 @@ export function ScoreGauge({ score, tone }: Props) {
         <p className="text-[25px] font-bold leading-none tracking-[-0.02em] text-app-text tabular-nums">
           <CountUp value={clamped} />%
         </p>
-        <p className="mt-1 text-[10.5px] font-medium text-app-muted">
-          dari 100 poin
-        </p>
+        <p className="mt-1 text-xs font-medium text-app-muted">dari 100 poin</p>
       </div>
     </div>
   );

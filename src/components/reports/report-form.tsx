@@ -36,7 +36,7 @@ type Props = {
 };
 
 const CONTROL =
-  "h-11 w-full rounded-md border border-app-border-control bg-white px-3 text-[13px] text-app-text placeholder:text-app-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-app-primary aria-[invalid=true]:border-[#b42318]";
+  "h-11 w-full min-w-0 rounded-md border border-app-border-control bg-white px-3 text-base app:text-body-sm text-app-text placeholder:text-app-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-app-primary aria-[invalid=true]:border-danger";
 
 function officePlaceholder(serviceSlug: string, officeCount: number): string {
   if (serviceSlug === "") return "Pilih layanan dulu";
@@ -45,9 +45,11 @@ function officePlaceholder(serviceSlug: string, officeCount: number): string {
 }
 
 function describedBy(id: string, hasHint: boolean, hasError: boolean) {
-  return [hasHint ? `${id}-hint` : null, hasError ? `${id}-error` : null]
-    .filter(Boolean)
-    .join(" ") || undefined;
+  return (
+    [hasHint ? `${id}-hint` : null, hasError ? `${id}-error` : null]
+      .filter(Boolean)
+      .join(" ") || undefined
+  );
 }
 
 type FieldProps = {
@@ -71,7 +73,7 @@ function Field({ id, label, hint, error, children }: FieldProps) {
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} className="text-xs font-medium text-[#b42318]">
+        <p id={`${id}-error`} className="text-xs font-medium text-danger">
           {error}
         </p>
       ) : null}
@@ -145,12 +147,12 @@ export function ReportForm({
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="rounded-[10px] border border-app-border bg-white px-5 py-6 shadow-card outline-none"
+        className="rounded-card border border-app-border bg-white px-5 py-6 shadow-card outline-none"
       >
         <h2 className="text-[17px] font-semibold text-app-text">
           Terima kasih, laporanmu tercatat.
         </h2>
-        <p className="mt-2 max-w-[520px] text-[13px] leading-[1.6] text-app-muted">
+        <p className="mt-2 max-w-[520px] text-body-sm leading-[1.6] text-app-muted">
           Laporan dihitung bersama laporan lain untuk kantor dan layanan yang
           sama. Indeks baru tampil setelah jumlah laporannya cukup.
         </p>
@@ -158,13 +160,13 @@ export function ReportForm({
           <button
             type="button"
             onClick={() => window.location.assign("/lapor")}
-            className="inline-flex min-h-11 items-center text-[13px] font-semibold text-app-primary underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-body-sm font-semibold text-app-primary underline-offset-2 hover:underline"
           >
             Kirim laporan lain
           </button>
           <Link
             href="/layanan"
-            className="inline-flex min-h-11 items-center text-[13px] font-medium text-app-primary underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-body-sm font-medium text-app-primary underline-offset-2 hover:underline"
           >
             Lihat daftar layanan
           </Link>
@@ -177,14 +179,14 @@ export function ReportForm({
     <form
       onSubmit={handleSubmit}
       aria-busy={pending}
-      className="rounded-[10px] border border-app-border bg-white px-5 py-5 shadow-card"
+      className="rounded-card border border-app-border bg-white px-5 py-5 shadow-card"
     >
       {summaryMessage ? (
         <div
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="mb-4 rounded-md border border-[#fda29b] bg-[#fef3f2] px-3 py-2.5 text-[13px] text-[#b42318] outline-none"
+          className="mb-4 rounded-md border border-danger-border bg-danger-bg px-3 py-2.5 text-body-sm text-danger outline-none"
         >
           <p className="font-semibold">{summaryMessage}</p>
           {Object.keys(fieldErrors).length > 0 ? (
@@ -206,7 +208,11 @@ export function ReportForm({
             value={serviceSlug}
             onChange={(event) => setServiceSlug(event.target.value)}
             aria-invalid={fieldErrors.serviceSlug ? true : undefined}
-            aria-describedby={describedBy("serviceSlug", false, Boolean(fieldErrors.serviceSlug))}
+            aria-describedby={describedBy(
+              "serviceSlug",
+              false,
+              Boolean(fieldErrors.serviceSlug),
+            )}
             className={CONTROL}
           >
             <option value="">Pilih layanan</option>
@@ -218,7 +224,11 @@ export function ReportForm({
           </select>
         </Field>
 
-        <Field id="officeId" label="Kantor tempat mengurus" error={fieldErrors.officeId}>
+        <Field
+          id="officeId"
+          label="Kantor tempat mengurus"
+          error={fieldErrors.officeId}
+        >
           <select
             key={serviceSlug}
             id="officeId"
@@ -226,10 +236,16 @@ export function ReportForm({
             required
             defaultValue=""
             aria-invalid={fieldErrors.officeId ? true : undefined}
-            aria-describedby={describedBy("officeId", false, Boolean(fieldErrors.officeId))}
+            aria-describedby={describedBy(
+              "officeId",
+              false,
+              Boolean(fieldErrors.officeId),
+            )}
             className={CONTROL}
           >
-            <option value="">{officePlaceholder(serviceSlug, offices.length)}</option>
+            <option value="">
+              {officePlaceholder(serviceSlug, offices.length)}
+            </option>
             {offices.map((office) => (
               <option key={office.id} value={office.id}>
                 {office.name}
@@ -238,15 +254,25 @@ export function ReportForm({
           </select>
         </Field>
 
-        <Field id="feeVariant" label="Jenis biaya" error={fieldErrors.feeVariant}>
+        <Field
+          id="feeVariant"
+          label="Jenis biaya"
+          error={fieldErrors.feeVariant}
+        >
           <select
             key={serviceSlug}
             id="feeVariant"
             name="feeVariant"
             required
-            defaultValue={service?.feeLabels.length === 1 ? service.feeLabels[0] : ""}
+            defaultValue={
+              service?.feeLabels.length === 1 ? service.feeLabels[0] : ""
+            }
             aria-invalid={fieldErrors.feeVariant ? true : undefined}
-            aria-describedby={describedBy("feeVariant", false, Boolean(fieldErrors.feeVariant))}
+            aria-describedby={describedBy(
+              "feeVariant",
+              false,
+              Boolean(fieldErrors.feeVariant),
+            )}
             className={CONTROL}
           >
             <option value="">
@@ -274,7 +300,11 @@ export function ReportForm({
             min={minDate}
             max={maxDate}
             aria-invalid={fieldErrors.experiencedOn ? true : undefined}
-            aria-describedby={describedBy("experiencedOn", true, Boolean(fieldErrors.experiencedOn))}
+            aria-describedby={describedBy(
+              "experiencedOn",
+              true,
+              Boolean(fieldErrors.experiencedOn),
+            )}
             className={CONTROL}
           />
         </Field>
@@ -294,7 +324,11 @@ export function ReportForm({
             required
             placeholder="0"
             aria-invalid={fieldErrors.paidAmountIdr ? true : undefined}
-            aria-describedby={describedBy("paidAmount", true, Boolean(fieldErrors.paidAmountIdr))}
+            aria-describedby={describedBy(
+              "paidAmount",
+              true,
+              Boolean(fieldErrors.paidAmountIdr),
+            )}
             className={CONTROL}
           />
         </Field>
@@ -315,7 +349,11 @@ export function ReportForm({
               required
               placeholder="0"
               aria-invalid={fieldErrors.durationMinutes ? true : undefined}
-              aria-describedby={describedBy("durationValue", true, Boolean(fieldErrors.durationMinutes))}
+              aria-describedby={describedBy(
+                "durationValue",
+                true,
+                Boolean(fieldErrors.durationMinutes),
+              )}
               className={CONTROL}
             />
             <select
@@ -346,14 +384,14 @@ export function ReportForm({
         <button
           type="submit"
           aria-disabled={pending}
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-app-primary px-5 text-[13px] font-semibold text-white transition-colors duration-150 hover:bg-[#1a50d9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary aria-disabled:opacity-70"
+          className="inline-flex min-h-11 items-center justify-center rounded-md bg-app-primary px-5 text-body-sm font-semibold text-white transition-colors duration-150 hover:bg-app-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary aria-disabled:opacity-70"
         >
           {pending ? "Mengirim..." : "Kirim laporan"}
         </button>
         <p className="max-w-[460px] text-xs leading-[1.5] text-app-muted">
           Tanpa akun dan tanpa nama. Yang disimpan hanya kantor, layanan, biaya,
-          lama proses, dan tanggal mengurus. Jangan menulis data pribadi di
-          mana pun di form ini.
+          lama proses, dan tanggal mengurus. Jangan menulis data pribadi di mana
+          pun di form ini.
         </p>
       </div>
     </form>

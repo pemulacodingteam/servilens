@@ -35,7 +35,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href={APP_ENTRY.href}
-            className="inline-flex min-h-11 items-center rounded-[3px] border border-black bg-black px-4 text-sm font-semibold text-white transition-opacity duration-150 [-webkit-tap-highlight-color:transparent] hover:opacity-90 active:opacity-75 max-md:hidden"
+            className="inline-flex min-h-11 items-center rounded-control border border-black bg-black px-4 text-sm font-semibold text-white transition-opacity duration-150 [-webkit-tap-highlight-color:transparent] hover:opacity-90 active:opacity-75 max-md:hidden"
           >
             {APP_ENTRY.label}
           </Link>

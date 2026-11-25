@@ -48,7 +48,6 @@ export type AdminActionState =
 export const INITIAL_ADMIN_ACTION_STATE: AdminActionState = { status: "idle" };
 
 export type LoginState =
-  | { status: "idle" }
-  | { status: "error"; message: string };
+  { status: "idle" } | { status: "error"; message: string };
 
 export const INITIAL_LOGIN_STATE: LoginState = { status: "idle" };

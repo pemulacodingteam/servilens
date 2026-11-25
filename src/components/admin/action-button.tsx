@@ -22,7 +22,7 @@ type Props = {
 const TONE = {
   neutral:
     "border-app-border-control bg-white text-app-text hover:bg-app-subtle",
-  danger: "border-[#fda29b] bg-white text-[#b42318] hover:bg-[#fef3f2]",
+  danger: "border-danger-border bg-white text-danger hover:bg-danger-bg",
 } as const;
 
 export function ActionButton({
@@ -55,7 +55,7 @@ export function ActionButton({
         <span className="sr-only"> {describe}</span>
       </button>
       {state.status === "error" ? (
-        <p role="alert" className="max-w-[200px] text-xs text-[#b42318]">
+        <p role="alert" className="max-w-[200px] text-xs text-danger">
           {state.message}
         </p>
       ) : null}

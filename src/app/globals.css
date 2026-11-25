@@ -2,8 +2,8 @@
 
 @theme {
   --font-sans:
-    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, sans-serif;
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
 
   --color-ink: #0f0f11;
   --color-ink-soft: #5a5a62;
@@ -18,6 +18,29 @@
   --color-blue: #2563eb;
   --color-blue-bright: #3b82f6;
   --color-blue-deep: #1d4ed8;
+  --color-ice: #f3f9fe;
+
+  /* Teks sekunder di latar terang dan gelap, serta warna umpan balik. Dipakai
+     lewat nama, bukan hex di komponen (Niconsite: token, bukan nilai acak). */
+  --color-ink-subtle: #52525b;
+  --color-ink-faint: #71717a;
+  --color-on-dark: #a1a1aa;
+  --color-on-dark-strong: #d4d4d8;
+  --color-danger: #b42318;
+  --color-danger-bg: #fef3f2;
+  --color-danger-border: #fda29b;
+  --color-warn: #b54708;
+  --color-app-primary-hover: #1a50d9;
+
+  /* Radius: dua nilai saja. Kontrol (tombol, kolom isian, chip) dan kartu. */
+  --radius-control: 0.25rem;
+  --radius-card: 0.625rem;
+
+  /* Ukuran teks di antara skala bawaan. Di bawah 12px tidak dipakai. */
+  --text-body-sm: 0.8125rem;
+  --text-body-md: 0.9375rem;
+
+  --shadow-float: 0 24px 48px rgba(15, 23, 42, 0.22);
 
   --breakpoint-desk: 961px;
   --breakpoint-app: 769px;
@@ -90,6 +113,19 @@
   img {
     user-select: none;
     -webkit-user-drag: none;
+  }
+
+  /* Jaring pengaman: kata yang sangat panjang (URL, nama kantor) dipatahkan,
+     bukan menimpa elemen di sebelahnya. Tidak mengubah lebar minimum konten. */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  dt,
+  dd,
+  label {
+    overflow-wrap: break-word;
   }
 
   body {
@@ -175,6 +211,19 @@
   /* Gambar dekoratif tidak perlu menerima interaksi. */
   .decorative-image {
     pointer-events: none;
+  }
+
+  /* Memudarkan 4% tepi tiap sisi supaya gambar berlatar terang menyatu dengan
+     latar halaman tanpa terlihat sebagai kotak. */
+  .fade-edges {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+      linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+      linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+    mask-composite: intersect;
   }
 }
 

@@ -41,7 +41,7 @@ Servilens menjawabnya dengan menaruh **aturan resmi** dan **laporan warga** berd
 2. **Laporkan pengalaman tanpa akun.** Setelah mengurus, warga mengisi tiga hal singkat: biaya yang benar-benar dibayar, lama proses, dan kantor tempat mengurus. Tidak ada nama, tidak ada nomor identitas, dan tidak ada teks bebas.
 3. **Baca selisihnya sebagai indeks.** Sistem menghitung jarak antara aturan resmi dan laporan warga, per kantor dan per layanan. Indeks hanya tampil bila laporannya sudah cukup (minimal 5 laporan yang disetujui).
 
-Layanan yang tersedia saat ini: **Perpanjangan SIM**, **Kartu Keluarga**, dan **SKCK**.
+Layanan yang tersedia saat ini: **Perpanjangan SIM**, **Kartu Keluarga**, **SKCK**, **KTP Elektronik**, **Akta Kelahiran**, dan **Surat Keterangan Pindah**, di Kota Malang, Kabupaten Malang, dan Kota Batu.
 
 ## Fitur
 
@@ -66,16 +66,16 @@ Layanan yang tersedia saat ini: **Perpanjangan SIM**, **Kartu Keluarga**, dan **
 
 ## Halaman di aplikasi
 
-| Alamat           | Isi                                           | Siapa yang boleh |
-| ---------------- | --------------------------------------------- | ---------------- |
-| `/`              | Landing page: masalah, cara kerja, FAQ        | Semua orang      |
-| `/layanan`       | Daftar layanan publik                         | Semua orang      |
-| `/layanan/[slug]` | Detail satu layanan: biaya, dokumen, sumber  | Semua orang      |
-| `/lapor`         | Form laporan pengalaman                       | Semua orang      |
-| `/indeks`        | Indeks Kejernihan per kantor dan layanan      | Semua orang      |
-| `/privasi`       | Kebijakan privasi                             | Semua orang      |
-| `/admin/masuk`   | Halaman masuk pengelola                       | Admin            |
-| `/admin`         | Moderasi laporan, kantor, riwayat audit       | Admin            |
+| Alamat            | Isi                                         | Siapa yang boleh |
+| ----------------- | ------------------------------------------- | ---------------- |
+| `/`               | Landing page: masalah, cara kerja, FAQ      | Semua orang      |
+| `/layanan`        | Daftar layanan publik                       | Semua orang      |
+| `/layanan/[slug]` | Detail satu layanan: biaya, dokumen, sumber | Semua orang      |
+| `/lapor`          | Form laporan pengalaman                     | Semua orang      |
+| `/indeks`         | Indeks Kejernihan per kantor dan layanan    | Semua orang      |
+| `/privasi`        | Kebijakan privasi                           | Semua orang      |
+| `/admin/masuk`    | Halaman masuk pengelola                     | Admin            |
+| `/admin`          | Moderasi laporan, kantor, riwayat audit     | Admin            |
 
 ## Privasi dan prinsip data
 
@@ -86,17 +86,17 @@ Layanan yang tersedia saat ini: **Perpanjangan SIM**, **Kartu Keluarga**, dan **
 
 ## Teknologi
 
-| Bagian            | Yang dipakai                                          |
-| ----------------- | ----------------------------------------------------- |
-| Kerangka web      | Next.js (App Router) dan React                        |
-| Bahasa            | TypeScript                                            |
-| Tampilan          | Tailwind CSS v4, font Plus Jakarta Sans               |
-| Basis data        | Supabase (PostgreSQL)                                 |
-| Validasi          | Zod                                                   |
-| Anti-spam         | Cloudflare Turnstile                                  |
-| Hosting           | Cloudflare Workers lewat OpenNext                     |
-| Tes               | Vitest                                                |
-| CI dan deploy     | GitHub Actions                                        |
+| Bagian        | Yang dipakai                            |
+| ------------- | --------------------------------------- |
+| Kerangka web  | Next.js (App Router) dan React          |
+| Bahasa        | TypeScript                              |
+| Tampilan      | Tailwind CSS v4, font Plus Jakarta Sans |
+| Basis data    | Supabase (PostgreSQL)                   |
+| Validasi      | Zod                                     |
+| Anti-spam     | Cloudflare Turnstile                    |
+| Hosting       | Cloudflare Workers lewat OpenNext       |
+| Tes           | Vitest                                  |
+| CI dan deploy | GitHub Actions                          |
 
 ## Menjalankan di komputer sendiri
 
@@ -117,15 +117,15 @@ Buka `http://localhost:3000`.
 
 ### Pengaturan (`.env.local`)
 
-| Nama                                   | Fungsi                                                     | Publik? |
-| -------------------------------------- | ---------------------------------------------------------- | ------- |
-| `NEXT_PUBLIC_SITE_URL`                 | Alamat situs, untuk URL absolut di metadata dan gambar OG | Ya      |
-| `NEXT_PUBLIC_SUPABASE_URL`             | Alamat proyek Supabase                                     | Ya      |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Kunci publik Supabase                                      | Ya      |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`       | Kunci situs Turnstile                                      | Ya      |
-| `SUPABASE_SECRET_KEY`                  | Kunci rahasia Supabase, hanya dipakai server               | **Rahasia** |
-| `TURNSTILE_SECRET_KEY`                 | Kunci rahasia Turnstile                                    | **Rahasia** |
-| `RATE_LIMIT_SALT`                      | Garam acak (minimal 16 karakter) untuk hash pembatas laju  | **Rahasia** |
+| Nama                                   | Fungsi                                                    | Publik?     |
+| -------------------------------------- | --------------------------------------------------------- | ----------- |
+| `NEXT_PUBLIC_SITE_URL`                 | Alamat situs, untuk URL absolut di metadata dan gambar OG | Ya          |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Alamat proyek Supabase                                    | Ya          |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Kunci publik Supabase                                     | Ya          |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY`       | Kunci situs Turnstile                                     | Ya          |
+| `SUPABASE_SECRET_KEY`                  | Kunci rahasia Supabase, hanya dipakai server              | **Rahasia** |
+| `TURNSTILE_SECRET_KEY`                 | Kunci rahasia Turnstile                                   | **Rahasia** |
+| `RATE_LIMIT_SALT`                      | Garam acak (minimal 16 karakter) untuk hash pembatas laju | **Rahasia** |
 
 Jangan pernah meng-commit nilai asli, dan jangan memberi awalan `NEXT_PUBLIC_` pada kunci rahasia.
 
@@ -191,15 +191,15 @@ Ada penemuan celah keamanan? Mohon kabari tim lewat kanal resmi tim dan jangan d
 
 ## Dokumentasi lain
 
-| Dokumen                                                | Isi                                          |
-| ------------------------------------------------------ | -------------------------------------------- |
-| [`docs/PRD.md`](docs/PRD.md)                           | Tujuan, ruang lingkup, dan kebutuhan         |
+| Dokumen                                                  | Isi                                           |
+| -------------------------------------------------------- | --------------------------------------------- |
+| [`docs/PRD.md`](docs/PRD.md)                             | Tujuan, ruang lingkup, dan kebutuhan          |
 | [`docs/FEATURE-CHECKLIST.md`](docs/FEATURE-CHECKLIST.md) | Status implementasi dan verifikasi tiap fitur |
-| [`docs/CHANGELOG.md`](docs/CHANGELOG.md)               | Riwayat perubahan                            |
-| [`docs/SECURITY.md`](docs/SECURITY.md)                 | Model akses dan batas keamanan               |
-| [`docs/OPERATIONS.md`](docs/OPERATIONS.md)             | Menyiapkan Supabase, Turnstile, dan deploy   |
-| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)           | Target dan anggaran performa                 |
-| [`docs/QA-UAT.md`](docs/QA-UAT.md)                     | Daftar uji manual                            |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md)                 | Riwayat perubahan                             |
+| [`docs/SECURITY.md`](docs/SECURITY.md)                   | Model akses dan batas keamanan                |
+| [`docs/OPERATIONS.md`](docs/OPERATIONS.md)               | Menyiapkan Supabase, Turnstile, dan deploy    |
+| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)             | Target dan anggaran performa                  |
+| [`docs/QA-UAT.md`](docs/QA-UAT.md)                       | Daftar uji manual                             |
 
 ## Status dan batasan
 

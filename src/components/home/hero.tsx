@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
+import { CanvasBackdrop } from "@/components/ui/canvas-backdrop";
 import { ArrowRight } from "@/components/ui/icons";
+import { ProtectedImage } from "@/components/ui/protected-image";
+import { ART } from "@/config/art";
 import { formatDateId, formatFeeRange } from "@/lib/format";
 import { getLatestReviewDate, getServices } from "@/lib/services/queries";
 
@@ -15,11 +18,11 @@ function OfficialFeesCard() {
   return (
     <section
       aria-labelledby="biaya-resmi-title"
-      className="relative z-[1] w-full max-w-[520px] rounded-md border border-white/70 bg-white/95 p-5 text-left shadow-[0_24px_48px_rgba(15,23,42,0.22)] max-md:p-4"
+      className="@container relative z-[1] w-full max-w-[520px] rounded-md border border-white/70 bg-white/95 p-5 text-left shadow-float max-md:p-4"
     >
       <h2
         id="biaya-resmi-title"
-        className="text-xs font-semibold uppercase tracking-[0.08em] text-[#52525b]"
+        className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-subtle"
       >
         Biaya resmi menurut peraturan
       </h2>
@@ -28,27 +31,30 @@ function OfficialFeesCard() {
           <li key={service.slug}>
             <Link
               href={`/layanan/${service.slug}`}
-              className="group flex min-h-14 items-center justify-between gap-3 rounded-[4px] border border-[#ececee] bg-[#fafafa] px-3 py-2.5 text-[#27272a] transition-colors duration-150 hover:border-blue hover:bg-white"
+              className="group flex min-h-14 items-center gap-3 rounded-control border border-[#ececee] bg-[#fafafa] px-3 py-2.5 text-[#27272a] transition-colors duration-150 hover:border-blue hover:bg-white"
             >
-              <span className="min-w-0 text-[15px] font-semibold">
-                {service.name}
-              </span>
-              <span className="flex shrink-0 items-center gap-3">
-                <span className="text-[15px] font-medium tabular-nums">
+              {/* Di kartu sempit (HP) nama dan harga ditumpuk, di kartu lebar
+                  sejajar. Diukur dari lebar kartu, bukan layar, supaya baris
+                  tidak pernah menabrak berapa pun lebar kolomnya. */}
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-3">
+                <span className="min-w-0 break-words text-body-md font-semibold">
+                  {service.name}
+                </span>
+                <span className="whitespace-nowrap text-body-md font-medium tabular-nums text-ink-subtle @sm:text-inherit">
                   {formatFeeRange(service.fees.map((fee) => fee.amountIdr))}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex size-6 items-center justify-center rounded-[3px] bg-[#09090b] text-white transition-[background-color,transform] duration-200 ease-out group-hover:translate-x-0.5 group-hover:bg-blue"
-                >
-                  <ArrowRight size={11} strokeWidth={2.5} />
-                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="inline-flex size-6 shrink-0 items-center justify-center rounded-control bg-[#09090b] text-white transition-[background-color,transform] duration-200 ease-out group-hover:translate-x-0.5 group-hover:bg-blue"
+              >
+                <ArrowRight size={11} strokeWidth={2.5} />
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs leading-[1.5] text-[#52525b]">
+      <p className="mt-3 text-xs leading-[1.5] text-ink-subtle">
         Sumber: peraturan dan standar pelayanan
         {reviewedOn ? `, ditinjau ${formatDateId(reviewedOn)}` : ""}.
       </p>
@@ -60,9 +66,17 @@ function OfficialFeesCard() {
 // Daftar biaya hanya satu kartu sebagai bukti, bukan pengulangan penawaran.
 export function Hero() {
   return (
-    <section className="bg-white pb-12 pt-[58px] text-center max-md:pt-10">
+    <section className="relative isolate overflow-hidden bg-ice pb-12 pt-[58px] text-center max-md:pt-10">
+      {/* Pola hiasan dimulai di sisi visual, bukan di belakang judul, dan
+          disembunyikan di HP karena titik-titiknya akan menabrak teks. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[380px] -z-10 mx-auto hidden aspect-[1376/694] max-w-[1920px] md:block"
+      >
+        <ProtectedImage src={ART.heroBackground} fill fit="cover" />
+      </div>
       <Container>
-        <p className="hero-rise mb-[18px] text-xs font-semibold uppercase tracking-[0.07em] text-[#52525b]">
+        <p className="hero-rise mb-[18px] text-xs font-semibold uppercase tracking-[0.07em] text-ink-subtle">
           SDG 16 &middot; Lembaga yang kuat dan transparan
         </p>
         <h1 className="hero-rise display-1 mx-auto mb-5 max-w-[920px] text-balance text-[clamp(36px,4.8vw,60px)] font-bold leading-[1.08] tracking-[-0.025em] [animation-delay:60ms]">
@@ -82,7 +96,17 @@ export function Hero() {
           </ButtonLink>
         </div>
 
-        <div className="hero-rise blue-canvas mt-12 min-h-[300px] max-md:p-4 md:p-10 [animation-delay:300ms]">
+        <div className="hero-rise mt-10 flex justify-center [animation-delay:260ms]">
+          <ProtectedImage
+            src={ART.heroMain}
+            width={640}
+            height={478}
+            className="fade-edges"
+          />
+        </div>
+
+        <div className="hero-rise blue-canvas isolate mt-8 min-h-[300px] max-md:p-4 md:p-10 [animation-delay:300ms]">
+          <CanvasBackdrop />
           <OfficialFeesCard />
         </div>
       </Container>

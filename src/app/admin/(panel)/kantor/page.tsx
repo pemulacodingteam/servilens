@@ -32,7 +32,7 @@ export default async function AdminOfficesPage() {
 
       {offices === null ? (
         <Panel id="gagal-memuat" title="Data belum bisa dimuat">
-          <p className="text-[13px] leading-[1.6] text-app-muted">
+          <p className="text-body-sm leading-[1.6] text-app-muted">
             Muat ulang halaman beberapa saat lagi.
           </p>
         </Panel>
@@ -45,11 +45,17 @@ export default async function AdminOfficesPage() {
                 className="flex flex-wrap items-start justify-between gap-3 border-b border-app-border-subtle py-3 first:pt-0 last:border-b-0 last:pb-0"
               >
                 <div className="min-w-0">
-                  <p className="text-[13px] font-medium text-app-text">{office.name}</p>
+                  <p className="text-body-sm font-medium text-app-text">
+                    {office.name}
+                  </p>
                   <p className="mt-0.5 text-xs text-app-muted">
                     {office.city}. Layanan:{" "}
                     {office.office_services
-                      .map((item) => getServiceBySlug(item.service_slug)?.name ?? item.service_slug)
+                      .map(
+                        (item) =>
+                          getServiceBySlug(item.service_slug)?.name ??
+                          item.service_slug,
+                      )
                       .join(", ") || "belum ada"}
                   </p>
                   <p
@@ -64,7 +70,10 @@ export default async function AdminOfficesPage() {
                 </div>
                 <ActionButton
                   action={setOfficeActiveAction}
-                  fields={{ officeId: office.id, active: office.is_active ? "false" : "true" }}
+                  fields={{
+                    officeId: office.id,
+                    active: office.is_active ? "false" : "true",
+                  }}
                   label={office.is_active ? "Nonaktifkan" : "Aktifkan"}
                   pendingLabel="Menyimpan..."
                   describe={office.name}

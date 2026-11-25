@@ -16,13 +16,13 @@ export function SourceList({ sources }: { sources: readonly Source[] }) {
             key={source.title}
             className="border-b border-app-border-subtle py-2.5 first:pt-0 last:border-b-0 last:pb-0"
           >
-            <div className="mb-1 flex items-center gap-2">
+            <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span
-                className={`rounded-full px-1.5 py-px text-[11px] font-semibold ${KIND_STYLE[source.kind]}`}
+                className={`rounded-full px-1.5 py-px text-xs font-semibold ${KIND_STYLE[source.kind]}`}
               >
                 {KIND_LABEL[source.kind]}
               </span>
-              <span className="min-w-0 truncate text-xs text-app-muted">
+              <span className="min-w-0 break-words text-xs text-app-muted">
                 {source.publisher}
               </span>
             </div>
@@ -31,13 +31,13 @@ export function SourceList({ sources }: { sources: readonly Source[] }) {
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13px] font-medium leading-[1.4] text-app-primary underline-offset-2 hover:underline"
+                className="break-words text-body-sm font-medium leading-[1.4] text-app-primary underline-offset-2 hover:underline"
               >
                 {source.title}
                 <span className="sr-only"> (buka di tab baru)</span>
               </a>
             ) : (
-              <p className="text-[13px] font-medium leading-[1.4] text-app-text">
+              <p className="text-body-sm font-medium leading-[1.4] text-app-text">
                 {source.title}
               </p>
             )}

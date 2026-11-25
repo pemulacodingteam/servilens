@@ -7,6 +7,7 @@ import { DocumentChecklist } from "@/components/services/document-checklist";
 import { FeeList } from "@/components/services/fee-list";
 import { SourceList } from "@/components/services/source-list";
 import { InfoIcon } from "@/components/ui/icons";
+import { getServiceArt } from "@/config/art";
 import { formatDateId } from "@/lib/format";
 import { getServiceBySlug, getServices } from "@/lib/services/queries";
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const DT = "text-xs text-app-muted";
-const DD = "mt-0.5 text-[13px] leading-[1.45] text-app-text";
+const DD = "mt-0.5 text-body-sm leading-[1.45] text-app-text";
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
@@ -45,19 +46,20 @@ export default async function ServiceDetailPage({ params }: Props) {
         eyebrow="Ketentuan resmi"
         title={service.name}
         description={`${service.scope}. ${service.summary}`}
+        art={getServiceArt(service.slug)}
       />
 
       <p
         role="note"
-        className="flex items-start gap-2.5 rounded-[10px] border border-app-border bg-app-subtle px-3.5 py-3 text-xs leading-[1.5] text-app-text-2"
+        className="flex items-start gap-2.5 rounded-card border border-app-border bg-app-subtle px-3.5 py-3 text-xs leading-[1.5] text-app-text-2"
       >
         <span aria-hidden="true" className="mt-px shrink-0 text-app-primary">
           <InfoIcon size={14} />
         </span>
         <span>
           Ringkasan ini ditinjau dari sumber publik
-          {reviewedOn ? ` pada ${formatDateId(reviewedOn)}` : ""}. Bukan
-          salinan resmi dan bukan situs instansi. Cek dokumen aslinya bila akan
+          {reviewedOn ? ` pada ${formatDateId(reviewedOn)}` : ""}. Bukan salinan
+          resmi dan bukan situs instansi. Cek dokumen aslinya bila akan
           dijadikan acuan.
         </span>
       </p>
@@ -74,7 +76,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <ul className="flex flex-col gap-2">
                   {service.otherCosts.map((cost) => (
                     <li key={cost.label}>
-                      <p className="text-[13px] text-app-text">{cost.label}</p>
+                      <p className="text-body-sm text-app-text">{cost.label}</p>
                       {cost.note ? (
                         <p className="mt-0.5 text-xs leading-[1.45] text-app-muted">
                           {cost.note}
@@ -120,7 +122,10 @@ export default async function ServiceDetailPage({ params }: Props) {
           <Panel id="dasar-hukum" title="Dasar hukum">
             <ul className="flex flex-col gap-2">
               {service.legalBasis.map((basis) => (
-                <li key={basis} className="text-xs leading-[1.5] text-app-text-2">
+                <li
+                  key={basis}
+                  className="text-xs leading-[1.5] text-app-text-2"
+                >
                   {basis}
                 </li>
               ))}
@@ -136,13 +141,13 @@ export default async function ServiceDetailPage({ params }: Props) {
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <Link
           href={`/lapor?layanan=${service.slug}`}
-          className="inline-flex min-h-11 items-center rounded-md bg-app-primary px-3.5 text-[13px] font-semibold text-white transition-colors duration-150 hover:bg-[#1a50d9] app:min-h-9"
+          className="inline-flex min-h-11 items-center rounded-md bg-app-primary px-3.5 text-body-sm font-semibold text-white transition-colors duration-150 hover:bg-app-primary-hover app:min-h-9"
         >
           Laporkan pengalamanmu
         </Link>
         <Link
           href="/layanan"
-          className="inline-flex min-h-11 items-center text-[13px] font-medium text-app-primary underline-offset-2 hover:underline app:min-h-0"
+          className="inline-flex min-h-11 items-center text-body-sm font-medium text-app-primary underline-offset-2 hover:underline app:min-h-0"
         >
           Kembali ke daftar layanan
         </Link>

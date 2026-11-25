@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { ArrowRight } from "@/components/ui/icons";
+import { ART } from "@/config/art";
 import { FOOTER_ITEMS, SITE } from "@/config/site";
 import { CopyrightYear } from "./copyright-year";
 import { DottedWordmark } from "./dotted-wordmark";
@@ -11,7 +12,7 @@ import { DottedWordmark } from "./dotted-wordmark";
 const FALLBACK_YEAR = new Date().getFullYear();
 
 const COLUMN_TITLE =
-  "mb-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#a1a1aa]";
+  "mb-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-on-dark";
 
 export function SiteFooter() {
   return (
@@ -21,16 +22,24 @@ export function SiteFooter() {
           <h2 className="display-2 max-w-[560px]">
             Pernah mengurus layanan publik? Ceritakan biayanya.
           </h2>
-          <ButtonLink href="/lapor" variant="white">
-            Laporkan pengalamanmu
-            <ArrowRight size={12} />
-          </ButtonLink>
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <LazyProtectedImage
+              src={ART.stickerScale}
+              width={104}
+              height={104}
+              className="hidden rotate-3 md:block"
+            />
+            <ButtonLink href="/lapor" variant="white">
+              Laporkan pengalamanmu
+              <ArrowRight size={12} />
+            </ButtonLink>
+          </div>
         </div>
 
         <div className="grid gap-8 pb-12 pt-14 md:grid-cols-[1.5fr_1fr]">
           <div>
             <div className="mb-2.5 text-[17px] font-semibold">{SITE.name}</div>
-            <p className="max-w-[280px] text-[13px] leading-[1.6] text-[#a1a1aa]">
+            <p className="max-w-[280px] text-body-sm leading-[1.6] text-on-dark">
               {SITE.tagline}. Karya untuk Web Application Competition{" "}
               {SITE.event}.
             </p>
@@ -42,21 +51,23 @@ export function SiteFooter() {
                 height={96}
                 className="rounded-xl"
               />
-              <p className="text-[13px] leading-[1.5] text-[#a1a1aa]">
+              <p className="text-body-sm leading-[1.5] text-on-dark">
                 Dibuat oleh
                 <br />
-                <span className="font-medium text-[#d4d4d8]">{SITE.team}</span>
+                <span className="font-medium text-on-dark-strong">
+                  {SITE.team}
+                </span>
               </p>
             </div>
           </div>
           <div>
             <div className={COLUMN_TITLE}>Halaman</div>
-            <ul className="flex flex-col gap-[9px]">
+            <ul className="flex flex-col md:gap-[9px]">
               {FOOTER_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-block py-1 text-sm text-[#d4d4d8] transition-colors duration-150 hover:text-white"
+                    className="inline-flex min-h-11 items-center text-sm text-on-dark-strong transition-colors duration-150 hover:text-white md:min-h-0 md:py-1"
                   >
                     {item.label}
                   </Link>
@@ -66,9 +77,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="pb-9 pt-4 text-xs text-[#a1a1aa]">
+        <p className="pb-9 pt-4 text-xs text-on-dark">
           &copy; <CopyrightYear fallbackYear={FALLBACK_YEAR} />{" "}
-          <span className="font-medium text-[#d4d4d8]">{SITE.name}</span>
+          <span className="font-medium text-on-dark-strong">{SITE.name}</span>
         </p>
       </Container>
       <Container className="select-none overflow-hidden pb-[18px]">

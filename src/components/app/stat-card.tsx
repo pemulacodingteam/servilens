@@ -28,7 +28,7 @@ export function StatCard({
   return (
     <article
       style={{ animationDelay: `${delay}ms` }}
-      className="rise-in flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[10px] border border-app-border bg-white shadow-card transition-[border-color,box-shadow] duration-200 hover:border-app-border-control hover:shadow-card-hover"
+      className="rise-in flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-card border border-app-border bg-white shadow-card transition-[border-color,box-shadow] duration-200 hover:border-app-border-control hover:shadow-card-hover"
     >
       <div className="px-3.5 pb-3 pt-[13px]">
         <p className="mb-2 text-xs font-medium text-app-text-2">{label}</p>

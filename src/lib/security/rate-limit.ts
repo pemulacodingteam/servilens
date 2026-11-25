@@ -15,10 +15,7 @@ type HeaderReader = { get(name: string): string | null };
 // x-forwarded-for hanya cadangan untuk pengembangan lokal: di produksi header
 // itu bisa dipalsukan klien, jadi diabaikan dan pengirim tanpa header
 // Cloudflare berbagi satu kuota.
-export function readClientIp(
-  headers: HeaderReader,
-  nodeEnv?: string,
-): string {
+export function readClientIp(headers: HeaderReader, nodeEnv?: string): string {
   const direct = headers.get("cf-connecting-ip")?.trim();
   if (direct && isPlausibleIp(direct)) return direct;
   if (nodeEnv === "production") return UNKNOWN_CLIENT;

@@ -10,12 +10,6 @@ export const BAND_LABEL: Record<ClarityBand, string> = {
   keruh: "Keruh",
 };
 
-export const BAND_ORDER: readonly ClarityBand[] = [
-  "jernih",
-  "agak-keruh",
-  "keruh",
-];
-
 export function clarityScore(
   compliantCount: number,
   totalCount: number,
@@ -147,17 +141,6 @@ export function buildOfficeStats({
     (a, b) =>
       b.score - a.score || a.officeName.localeCompare(b.officeName, "id"),
   );
-}
-
-export type BandCount = { band: ClarityBand; count: number };
-
-// Semua pita selalu ada dalam hasil, termasuk yang berjumlah 0, supaya
-// urutan dan rincian legenda tidak berubah-ubah antar data.
-export function countByBand(offices: readonly OfficeStats[]): BandCount[] {
-  return BAND_ORDER.map((band) => ({
-    band,
-    count: offices.filter((office) => office.band === band).length,
-  }));
 }
 
 function sum(values: readonly number[]): number {

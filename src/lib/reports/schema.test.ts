@@ -24,35 +24,64 @@ describe("createReportInputSchema", () => {
   });
 
   it("menolak jenis biaya yang bukan milik layanan itu", () => {
-    expect(failedFields({ ...valid, feeVariant: "Penerbitan SKCK" })).toEqual(["feeVariant"]);
+    expect(failedFields({ ...valid, feeVariant: "Penerbitan SKCK" })).toEqual([
+      "feeVariant",
+    ]);
   });
 
   it("menolak layanan yang tidak dikenal", () => {
-    expect(failedFields({ ...valid, serviceSlug: "paspor" })).toEqual(["serviceSlug"]);
+    expect(failedFields({ ...valid, serviceSlug: "paspor" })).toEqual([
+      "serviceSlug",
+    ]);
   });
 
   it("menolak tanggal di masa depan dan yang lebih dari 365 hari lalu", () => {
-    expect(failedFields({ ...valid, experiencedOn: "2026-11-25" })).toEqual(["experiencedOn"]);
-    expect(failedFields({ ...valid, experiencedOn: "2025-11-23" })).toEqual(["experiencedOn"]);
-    expect(schema.safeParse({ ...valid, experiencedOn: "2025-11-24" }).success).toBe(true);
-    expect(schema.safeParse({ ...valid, experiencedOn: TODAY }).success).toBe(true);
+    expect(failedFields({ ...valid, experiencedOn: "2026-11-25" })).toEqual([
+      "experiencedOn",
+    ]);
+    expect(failedFields({ ...valid, experiencedOn: "2025-11-23" })).toEqual([
+      "experiencedOn",
+    ]);
+    expect(
+      schema.safeParse({ ...valid, experiencedOn: "2025-11-24" }).success,
+    ).toBe(true);
+    expect(schema.safeParse({ ...valid, experiencedOn: TODAY }).success).toBe(
+      true,
+    );
   });
 
   it("menolak biaya dan durasi di luar batas, termasuk NaN", () => {
-    expect(failedFields({ ...valid, paidAmountIdr: -1 })).toEqual(["paidAmountIdr"]);
-    expect(failedFields({ ...valid, paidAmountIdr: 10_000_001 })).toEqual(["paidAmountIdr"]);
-    expect(failedFields({ ...valid, paidAmountIdr: Number.NaN })).toEqual(["paidAmountIdr"]);
-    expect(failedFields({ ...valid, durationMinutes: 0 })).toEqual(["durationMinutes"]);
-    expect(failedFields({ ...valid, durationMinutes: 525_601 })).toEqual(["durationMinutes"]);
+    expect(failedFields({ ...valid, paidAmountIdr: -1 })).toEqual([
+      "paidAmountIdr",
+    ]);
+    expect(failedFields({ ...valid, paidAmountIdr: 10_000_001 })).toEqual([
+      "paidAmountIdr",
+    ]);
+    expect(failedFields({ ...valid, paidAmountIdr: Number.NaN })).toEqual([
+      "paidAmountIdr",
+    ]);
+    expect(failedFields({ ...valid, durationMinutes: 0 })).toEqual([
+      "durationMinutes",
+    ]);
+    expect(failedFields({ ...valid, durationMinutes: 525_601 })).toEqual([
+      "durationMinutes",
+    ]);
   });
 
   it("menolak id kantor dan kunci pengiriman yang bukan UUID", () => {
     expect(failedFields({ ...valid, officeId: "abc" })).toEqual(["officeId"]);
-    expect(failedFields({ ...valid, submissionKey: "" })).toEqual(["submissionKey"]);
+    expect(failedFields({ ...valid, submissionKey: "" })).toEqual([
+      "submissionKey",
+    ]);
   });
 
   it("mengizinkan biaya nol, karena KK memang gratis", () => {
-    const kk = { ...valid, serviceSlug: "kartu-keluarga", feeVariant: "Penerbitan KK", paidAmountIdr: 0 };
+    const kk = {
+      ...valid,
+      serviceSlug: "kartu-keluarga",
+      feeVariant: "Penerbitan KK",
+      paidAmountIdr: 0,
+    };
     expect(schema.safeParse(kk).success).toBe(true);
   });
 });

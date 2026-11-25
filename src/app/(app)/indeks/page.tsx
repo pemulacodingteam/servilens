@@ -76,7 +76,7 @@ export default async function IndexPage() {
 
       {data === null ? (
         <Panel id="gagal-memuat" title="Indeks belum bisa dimuat">
-          <p className="text-[13px] leading-[1.6] text-app-muted">
+          <p className="text-body-sm leading-[1.6] text-app-muted">
             Data belum bisa dibaca. Coba muat ulang halaman beberapa saat lagi.
           </p>
         </Panel>
@@ -88,7 +88,7 @@ export default async function IndexPage() {
         <div className="grid gap-4 desk:grid-cols-[1.2fr_1fr]">
           <div className="rounded-lg bg-app-subtle px-4 py-3.5">
             <p className="text-xs font-medium text-app-muted">Rumus skor</p>
-            <p className="mt-1 text-[15px] font-semibold leading-snug text-app-text">
+            <p className="mt-1 text-body-md font-semibold leading-snug text-app-text">
               Pelapor yang membayar sesuai tarif resmi atau lebih murah, dibagi
               seluruh pelapor, dikali 100.
             </p>
@@ -105,7 +105,7 @@ export default async function IndexPage() {
                 >
                   {BAND_LABEL[band.key]}
                 </span>
-                <span className="text-[13px] text-app-text-2">
+                <span className="text-body-sm text-app-text-2">
                   {band.range}
                 </span>
               </li>
@@ -118,7 +118,7 @@ export default async function IndexPage() {
 
         <dl className="mt-4 grid gap-x-6 gap-y-3 border-t border-app-border-subtle pt-4 desk:grid-cols-3">
           <div>
-            <dt className="text-[13px] font-semibold text-app-text">
+            <dt className="text-body-sm font-semibold text-app-text">
               Minimal {MIN_REPORTS_FOR_STATS} laporan
             </dt>
             <dd className="mt-1 text-xs leading-[1.6] text-app-muted">
@@ -127,7 +127,7 @@ export default async function IndexPage() {
             </dd>
           </div>
           <div>
-            <dt className="text-[13px] font-semibold text-app-text">
+            <dt className="text-body-sm font-semibold text-app-text">
               Tarif dicatat saat lapor
             </dt>
             <dd className="mt-1 text-xs leading-[1.6] text-app-muted">
@@ -135,7 +135,7 @@ export default async function IndexPage() {
             </dd>
           </div>
           <div>
-            <dt className="text-[13px] font-semibold text-app-text">
+            <dt className="text-body-sm font-semibold text-app-text">
               Median dan lama proses
             </dt>
             <dd className="mt-1 text-xs leading-[1.6] text-app-muted">
@@ -161,7 +161,7 @@ function Content({ data }: { data: Loaded }) {
   if (offices.length === 0 || overview === null) {
     return (
       <Panel id="belum-ada" title="Belum ada indeks yang bisa ditampilkan">
-        <p className="max-w-[560px] text-[13px] leading-[1.6] text-app-muted">
+        <p className="max-w-[560px] text-body-sm leading-[1.6] text-app-muted">
           Sampai sekarang baru {totalReports} laporan yang masuk. Skor muncul
           setelah satu kantor, layanan, dan jenis biaya punya minimal{" "}
           {MIN_REPORTS_FOR_STATS} laporan. Sebelum itu tidak ada angka yang
@@ -169,7 +169,7 @@ function Content({ data }: { data: Loaded }) {
         </p>
         <Link
           href="/lapor"
-          className="mt-3 inline-flex min-h-11 items-center rounded-md bg-app-primary px-3.5 text-[13px] font-semibold text-white transition-colors duration-150 hover:bg-[#1a50d9] app:min-h-9"
+          className="mt-3 inline-flex min-h-11 items-center rounded-md bg-app-primary px-3.5 text-body-sm font-semibold text-white transition-colors duration-150 hover:bg-app-primary-hover app:min-h-9"
         >
           Laporkan pengalamanmu
         </Link>
@@ -202,7 +202,7 @@ function Content({ data }: { data: Loaded }) {
       <section id="per-kantor" aria-labelledby="per-kantor-title">
         <h2
           id="per-kantor-title"
-          className="mb-2.5 text-[13.5px] font-semibold text-[#1f2937]"
+          className="mb-2.5 text-body-sm font-semibold text-[#1f2937]"
         >
           Per kantor
         </h2>

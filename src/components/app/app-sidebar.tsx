@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import type { RefObject } from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { CloseIcon } from "@/components/ui/icons";
-import { APP_FOOTER_LINKS, APP_NAV } from "@/config/app-nav";
+import { APP_NAV } from "@/config/app-nav";
 import { SITE } from "@/config/site";
 import { AppIcon } from "./app-icon";
 import { matchNav, toAriaCurrent } from "./nav-match";
@@ -22,8 +22,6 @@ const NAV_ITEM =
 const NAV_ITEM_IDLE =
   "text-[#525866] hover:bg-app-subtle hover:text-app-text active:bg-app-subtle";
 const NAV_ITEM_ACTIVE = "border-[#eef0f6] bg-app-active text-app-primary";
-const SIDE_LINK =
-  "flex h-11 items-center gap-2.5 rounded-lg px-2.5 text-xs text-app-muted transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-app-subtle hover:text-app-text active:bg-app-subtle app:h-[30px]";
 
 export function AppSidebar({
   open,
@@ -53,7 +51,7 @@ export function AppSidebar({
           <BrandMark size={32} />
           <span className="min-w-0">
             <span className="flex items-center gap-[5px]">
-              <span className="truncate text-[12.5px] font-semibold text-app-text">
+              <span className="truncate text-body-sm font-semibold text-app-text">
                 {SITE.name}
               </span>
             </span>
@@ -86,7 +84,7 @@ export function AppSidebar({
                       <AppIcon name={item.icon} />
                       {item.label}
                     </span>
-                    <span className="rounded-full bg-app-input px-1.5 py-px text-[11px] font-semibold text-app-text-2">
+                    <span className="rounded-full bg-app-input px-1.5 py-px text-xs font-semibold text-app-text-2">
                       Segera
                     </span>
                   </span>
@@ -111,19 +109,6 @@ export function AppSidebar({
           })}
         </ul>
       </nav>
-
-      <div className="min-h-[18px] flex-1" />
-
-      <ul className="flex flex-col gap-0.5 px-2.5">
-        {APP_FOOTER_LINKS.map((link) => (
-          <li key={link.label}>
-            <Link href={link.href} onClick={onNavigate} className={SIDE_LINK}>
-              <AppIcon name={link.icon} />
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
     </aside>
   );
 }

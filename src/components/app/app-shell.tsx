@@ -63,10 +63,7 @@ export function AppShell({ children }: Props) {
   }, [open, close]);
 
   return (
-    <div
-      data-app-shell
-      className="flex min-h-screen w-full flex-1 bg-white"
-    >
+    <div data-app-shell className="flex min-h-screen w-full flex-1 bg-white">
       <a
         href="#konten-utama"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-black focus:px-3 focus:py-2 focus:text-sm focus:text-white"

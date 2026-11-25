@@ -7,7 +7,7 @@ type Props = {
 };
 
 export function Eyebrow({ children, tone = "light", className = "" }: Props) {
-  const color = tone === "dark" ? "text-[#a1a1aa]" : "text-ink-soft";
+  const color = tone === "dark" ? "text-on-dark" : "text-ink-soft";
   return (
     <p
       className={`text-xs font-semibold uppercase tracking-[0.08em] ${color} ${className}`}

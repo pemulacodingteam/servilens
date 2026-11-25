@@ -31,9 +31,7 @@ export function parseServerEnv(
   source: Readonly<Record<string, string | undefined>>,
 ): ServerEnv {
   const candidate = {
-    NEXT_PUBLIC_SUPABASE_URL: emptyToUndefined(
-      source.NEXT_PUBLIC_SUPABASE_URL,
-    ),
+    NEXT_PUBLIC_SUPABASE_URL: emptyToUndefined(source.NEXT_PUBLIC_SUPABASE_URL),
     SUPABASE_SECRET_KEY: emptyToUndefined(source.SUPABASE_SECRET_KEY),
     TURNSTILE_SECRET_KEY: emptyToUndefined(source.TURNSTILE_SECRET_KEY),
     RATE_LIMIT_SALT: emptyToUndefined(source.RATE_LIMIT_SALT),

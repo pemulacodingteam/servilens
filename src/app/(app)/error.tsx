@@ -13,7 +13,7 @@ export default function AppError({ error, reset }: Props) {
 
   return (
     <Panel id="gagal-memuat" title="Halaman ini belum bisa dibuka">
-      <p className="max-w-[520px] text-[13px] leading-[1.6] text-app-muted">
+      <p className="max-w-[520px] text-body-sm leading-[1.6] text-app-muted">
         Ada gangguan saat memuat halaman. Datamu aman. Coba lagi, atau kembali
         ke daftar layanan.
       </p>
@@ -21,13 +21,13 @@ export default function AppError({ error, reset }: Props) {
         <button
           type="button"
           onClick={reset}
-          className="inline-flex min-h-11 items-center rounded-md bg-app-primary px-3.5 text-[13px] font-semibold text-white transition-colors duration-150 hover:bg-[#1a50d9] app:min-h-9"
+          className="inline-flex min-h-11 items-center rounded-md bg-app-primary px-3.5 text-body-sm font-semibold text-white transition-colors duration-150 hover:bg-app-primary-hover app:min-h-9"
         >
           Coba lagi
         </button>
         <Link
           href="/layanan"
-          className="inline-flex min-h-11 items-center text-[13px] font-medium text-app-primary underline-offset-2 hover:underline"
+          className="inline-flex min-h-11 items-center text-body-sm font-medium text-app-primary underline-offset-2 hover:underline"
         >
           Lihat daftar layanan
         </Link>

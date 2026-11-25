@@ -11,12 +11,12 @@ export function DocumentChecklist({ items }: { items: readonly NoteItem[] }) {
         >
           <span
             aria-hidden="true"
-            className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-[4px] bg-app-tint text-app-primary"
+            className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-control bg-app-tint text-app-primary"
           >
             <Check size={10} strokeWidth={3} />
           </span>
           <div className="min-w-0">
-            <p className="text-[13px] text-app-text">{item.label}</p>
+            <p className="text-body-sm text-app-text">{item.label}</p>
             {item.note ? (
               <p className="mt-0.5 text-xs leading-[1.45] text-app-muted">
                 {item.note}

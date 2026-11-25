@@ -6,7 +6,10 @@ export type DonutArc = { key: string; length: number; start: number };
 // Panjang dan titik awal tiap busur donat pada skala 0 sampai 100 (dipakai
 // bersama pathLength=100 pada lingkaran SVG). Irisan bernilai 0 dibuang.
 export function donutArcs(slices: readonly DonutSlice[]): DonutArc[] {
-  const total = slices.reduce((sum, slice) => sum + Math.max(0, slice.value), 0);
+  const total = slices.reduce(
+    (sum, slice) => sum + Math.max(0, slice.value),
+    0,
+  );
   if (total <= 0) return [];
 
   const arcs: DonutArc[] = [];
@@ -46,14 +49,8 @@ export function splitBlocks(
     count <= 0 ? 0 : Math.max(1, Math.round(count / unit));
 
   const present = (compliant > 0 ? 1 : 0) + (over > 0 ? 1 : 0);
-  const total = Math.min(
-    rows,
-    Math.max(present, blocks(compliant + over)),
-  );
-  const overBlocks = Math.min(
-    blocks(over),
-    total - (compliant > 0 ? 1 : 0),
-  );
+  const total = Math.min(rows, Math.max(present, blocks(compliant + over)));
+  const overBlocks = Math.min(blocks(over), total - (compliant > 0 ? 1 : 0));
   return { good: total - overBlocks, over: overBlocks };
 }
 

@@ -3,18 +3,21 @@
 Status: Draft. Belum ada persetujuan tertulis dari pihak mana pun.
 
 ## Ringkasan
+
 Servilens adalah indeks transparansi layanan publik. Aplikasi menampilkan
 ketentuan resmi (biaya, dokumen, waktu) lalu membandingkannya dengan pengalaman
 warga yang baru mengurus, dan menyajikan selisihnya sebagai Indeks Kejernihan.
 Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
 
 ## Batasan lomba yang mengikat
+
 - Batas pengumpulan karya: 18 Desember 2026, 23.59 WIB. Final 27 Januari 2027.
 - Wajib: tautan web yang di-hosting publik, repo GitHub (monorepo), video demo.
 - Dilarang: template, unsur promosi, SARA, pornografi.
 - Tim harus bisa menjelaskan dan menunjukkan kode sumber, termasuk bagian yang dibantu AI.
 
 ## Prinsip data
+
 - Tidak ada data rekaan. Ketentuan resmi diringkas dari sumber publik dan selalu
   memuat sumber, jenis (primer atau sekunder), dan tanggal tinjau.
 - Angka laporan hanya berasal dari warga yang mengisi form. Sebelum ada cukup
@@ -24,26 +27,28 @@ Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
   laporan yang disetujui.
 
 ## Kebutuhan
-| ID | Kebutuhan | Prioritas |
-| --- | --- | --- |
-| FR-001 | Landing page yang menjelaskan masalah dan cara kerja | Tinggi |
-| FR-002 | Katalog layanan: biaya resmi, dokumen, sumber aturan dan tanggalnya | Tinggi |
-| FR-003 | Basis data kantor, layanan, dan laporan dengan akses hanya lewat server | Tinggi |
-| FR-004 | Form laporan pengalaman tanpa akun, divalidasi di server, anti-spam | Tinggi |
-| FR-005 | Indeks Kejernihan dan halaman statistik publik (`/indeks`) | Tinggi |
-| FR-006 | Panel admin: moderasi laporan, aktif atau nonaktif kantor, riwayat audit. Konten layanan tetap diubah lewat repositori (`src/content/services.ts`) agar tiap perubahan melewati tinjauan dan tanggal sumber | Sedang |
-| FR-008 | Pembatas laju pengiriman laporan per jaringan | Tinggi |
-| FR-009 | Pengerasan basis data (hak bawaan, pemicu tanggal, fungsi terbatas) | Tinggi |
-| FR-007 | Deploy lewat CI, video demo, dokumentasi serah terima | Tinggi |
-| FR-010 | (Dibatalkan) Verifikasi dua langkah untuk admin, dihapus atas keputusan pemilik | - |
-| FR-011 | Pembatas laju masuk admin dan log keamanan | Tinggi |
-| FR-012 | CSP, HSTS, dan cookie sesi admin berumur pendek | Tinggi |
-| FR-013 | Pengelolaan rantai pasok: versi dipatok, pemindai rahasia, audit, Dependabot | Sedang |
-| FR-014 | Halaman kebijakan privasi | Sedang |
-| FR-015 | Proteksi akses gambar (friksi UI, bukan jaminan) | Sedang |
-| FR-016 | Performa sesuai standar Niconsite, terukur dengan Core Web Vitals | Sedang |
+
+| ID     | Kebutuhan                                                                                                                                                                                                   | Prioritas |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| FR-001 | Landing page yang menjelaskan masalah dan cara kerja                                                                                                                                                        | Tinggi    |
+| FR-002 | Katalog layanan: biaya resmi, dokumen, sumber aturan dan tanggalnya                                                                                                                                         | Tinggi    |
+| FR-003 | Basis data kantor, layanan, dan laporan dengan akses hanya lewat server                                                                                                                                     | Tinggi    |
+| FR-004 | Form laporan pengalaman tanpa akun, divalidasi di server, anti-spam                                                                                                                                         | Tinggi    |
+| FR-005 | Indeks Kejernihan dan halaman statistik publik (`/indeks`)                                                                                                                                                  | Tinggi    |
+| FR-006 | Panel admin: moderasi laporan, aktif atau nonaktif kantor, riwayat audit. Konten layanan tetap diubah lewat repositori (`src/content/services.ts`) agar tiap perubahan melewati tinjauan dan tanggal sumber | Sedang    |
+| FR-008 | Pembatas laju pengiriman laporan per jaringan                                                                                                                                                               | Tinggi    |
+| FR-009 | Pengerasan basis data (hak bawaan, pemicu tanggal, fungsi terbatas)                                                                                                                                         | Tinggi    |
+| FR-007 | Deploy lewat CI, video demo, dokumentasi serah terima                                                                                                                                                       | Tinggi    |
+| FR-010 | (Dibatalkan) Verifikasi dua langkah untuk admin, dihapus atas keputusan pemilik                                                                                                                             | -         |
+| FR-011 | Pembatas laju masuk admin dan log keamanan                                                                                                                                                                  | Tinggi    |
+| FR-012 | CSP, HSTS, dan cookie sesi admin berumur pendek                                                                                                                                                             | Tinggi    |
+| FR-013 | Pengelolaan rantai pasok: versi dipatok, pemindai rahasia, audit, Dependabot                                                                                                                                | Sedang    |
+| FR-014 | Halaman kebijakan privasi                                                                                                                                                                                   | Sedang    |
+| FR-015 | Proteksi akses gambar (friksi UI, bukan jaminan)                                                                                                                                                            | Sedang    |
+| FR-016 | Performa sesuai standar Niconsite, terukur dengan Core Web Vitals                                                                                                                                           | Sedang    |
 
 ## Rumus Indeks Kejernihan (usulan, belum disepakati)
+
 Skor kelompok = persen pelapor yang membayar tidak lebih dari tarif resmi.
 Skor kantor = gabungan semua kelompoknya, berbobot jumlah laporan. Pita:
 Jernih 90 ke atas, Agak keruh 70 sampai 89, Keruh di bawah 70. Lama proses
@@ -51,6 +56,7 @@ hanya ditampilkan sebagai median sampai angka resmi per kantor lengkap.
 Tarif resmi disimpan pada tiap laporan saat dikirim.
 
 ## Peta langkah
+
 1. Landing page (FR-001).
 2. Katalog layanan dan kerangka aplikasi (FR-002).
 3. Basis data Supabase: skema, migrasi, RLS, kantor rujukan (FR-003).
@@ -60,10 +66,12 @@ Tarif resmi disimpan pada tiap laporan saat dikirim.
 7. CI deploy, performa, aksesibilitas, video demo (FR-007).
 
 ## Pertanyaan terbuka
-- Cakupan: diasumsikan Kota Malang (3 kantor di migrasi). Standar waktu resmi per kantor masih perlu dilengkapi.
+
+- Cakupan: Malang Raya (Kota Malang, Kabupaten Malang, Kota Batu; 9 kantor dan 6 layanan di migrasi). Standar waktu resmi per kantor masih perlu dilengkapi.
 - Nama final: kode memakai "Servilens", riwayat awal memakai "Jernih".
 - Apakah Supabase Free cukup sampai final 27 Januari 2027, atau perlu rencana cadangan.
 
 ## Kebutuhan nonfungsional
+
 Aksesibilitas WCAG 2.2 AA sebagai target, tata letak responsif tanpa overflow
 horizontal, pemuatan cepat di HP, validasi dan otorisasi di server.

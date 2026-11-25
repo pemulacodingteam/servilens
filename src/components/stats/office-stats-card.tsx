@@ -22,7 +22,7 @@ export function OfficeStatsCard({
 }) {
   return (
     <Reveal className="h-full min-w-0" delay={(index % 3) * 90}>
-      <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-[10px] border border-app-border bg-white shadow-card transition-[border-color,box-shadow] duration-200 hover:border-app-border-control hover:shadow-card-hover">
+      <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-app-border bg-white shadow-card transition-[border-color,box-shadow] duration-200 hover:border-app-border-control hover:shadow-card-hover">
         <header className="flex items-center gap-3.5 border-b border-app-border-subtle px-4 py-3.5">
           <ScoreRing
             size={56}
@@ -34,7 +34,7 @@ export function OfficeStatsCard({
             </span>
           </ScoreRing>
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm font-semibold leading-snug tracking-[-0.01em] text-app-text">
+            <h3 className="break-words text-sm font-semibold leading-snug tracking-[-0.01em] text-app-text">
               {office.officeName}
             </h3>
             <p className="mt-0.5 text-xs text-app-muted">
@@ -81,8 +81,10 @@ function GroupBlock({
   return (
     <>
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-[13px] font-semibold text-app-text">{title}</p>
-        <p className="shrink-0 text-[13px] font-bold text-app-text tabular-nums">
+        <p className="min-w-0 break-words text-body-sm font-semibold text-app-text">
+          {title}
+        </p>
+        <p className="shrink-0 text-body-sm font-bold text-app-text tabular-nums">
           <CountUp value={group.score} />%
         </p>
       </div>
@@ -129,9 +131,9 @@ function Stat({
 }) {
   return (
     <div className="min-w-0 rounded-md bg-app-subtle px-2.5 py-1.5">
-      <dt className="text-[11px] text-app-muted">{label}</dt>
+      <dt className="text-xs text-app-muted">{label}</dt>
       <dd
-        className={`mt-0.5 truncate text-[13px] font-semibold tabular-nums ${warn ? "text-[#b54708]" : "text-app-text"}`}
+        className={`mt-0.5 break-words text-body-sm font-semibold tabular-nums ${warn ? "text-warn" : "text-app-text"}`}
       >
         {value}
       </dd>

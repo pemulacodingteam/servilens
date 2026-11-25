@@ -24,7 +24,10 @@ const FOREIGN_KEY_VIOLATION = "23503";
 
 function failure(
   message: string,
-  fieldErrors: Extract<ReportActionState, { status: "error" }>["fieldErrors"] = {},
+  fieldErrors: Extract<
+    ReportActionState,
+    { status: "error" }
+  >["fieldErrors"] = {},
 ): ReportActionState {
   return { status: "error", message, fieldErrors };
 }

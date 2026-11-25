@@ -40,17 +40,17 @@ export function OverviewCard({
   const columns = toColumns(offices);
 
   return (
-    <div className="grid grid-cols-1 overflow-hidden rounded-[10px] border border-app-border bg-white shadow-card wide:grid-cols-[31%_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 overflow-hidden rounded-card border border-app-border bg-white shadow-card wide:grid-cols-[31%_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col justify-between border-b border-app-border wide:border-b-0 wide:border-r">
         <div className="px-4 pb-3.5 pt-3.5">
-          <h3 className="text-[13px] font-semibold text-app-text">
+          <h3 className="text-body-sm font-semibold text-app-text">
             Skor gabungan
           </h3>
           <ScoreGauge score={overview.score} tone={BAND_TONE[overview.band]} />
-          <p className="mb-1 text-[11.5px] font-semibold text-[#1f2937]">
+          <p className="mb-1 text-xs font-semibold text-[#1f2937]">
             {summary.headline}
           </p>
-          <p className="text-[10.5px] leading-[1.45] text-app-muted">
+          <p className="text-xs leading-[1.45] text-app-muted">
             {summary.copy}
           </p>
         </div>
@@ -64,7 +64,7 @@ export function OverviewCard({
       </div>
 
       <div className="min-w-0 px-[18px] pb-4 pt-3.5">
-        <h3 className="text-[13px] font-semibold text-app-text">
+        <h3 className="text-body-sm font-semibold text-app-text">
           Laporan per layanan
         </h3>
         <ReportBlocks columns={columns} />

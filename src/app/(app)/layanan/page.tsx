@@ -25,10 +25,13 @@ export default function ServicesPage() {
 
       <section
         aria-labelledby="lapor-cta-title"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-app-border bg-app-subtle p-4"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-app-border bg-app-subtle p-4"
       >
         <div className="min-w-0 max-w-[560px]">
-          <h2 id="lapor-cta-title" className="text-[13.5px] font-semibold text-app-text">
+          <h2
+            id="lapor-cta-title"
+            className="text-body-sm font-semibold text-app-text"
+          >
             Pernah mengurus salah satunya?
           </h2>
           <p className="mt-0.5 text-xs leading-[1.5] text-app-muted">
@@ -38,7 +41,7 @@ export default function ServicesPage() {
         </div>
         <Link
           href="/lapor"
-          className="inline-flex min-h-11 items-center rounded-md bg-app-primary px-4 text-[13px] font-semibold text-white transition-colors duration-150 hover:bg-[#1a50d9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary app:min-h-9"
+          className="inline-flex min-h-11 items-center rounded-md bg-app-primary px-4 text-body-sm font-semibold text-white transition-colors duration-150 hover:bg-app-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary app:min-h-9"
         >
           Laporkan pengalamanmu
         </Link>

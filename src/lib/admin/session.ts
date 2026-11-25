@@ -20,22 +20,20 @@ export async function isRegisteredAdmin(userId: string): Promise<boolean> {
 
 // getUser memvalidasi token ke server Auth, tidak hanya membaca cookie.
 // Masuk saja tidak cukup: akun harus terdaftar di admin_users.
-export const getAdminSession = cache(
-  async (): Promise<AdminSession | null> => {
-    try {
-      const supabase = await createSupabaseServerClient();
-      const { data, error } = await supabase.auth.getUser();
-      if (error || !data.user) return null;
-      if (!(await isRegisteredAdmin(data.user.id))) return null;
-      return { userId: data.user.id, email: data.user.email ?? "" };
-    } catch (error) {
-      // Pesan ikut di teks utama karena overlay Next.js menampilkan objek
-      // kedua sebagai {} dan menyembunyikan penyebabnya.
-      console.error(`admin.session_failed: ${String(error)}`);
-      return null;
-    }
-  },
-);
+export const getAdminSession = cache(async (): Promise<AdminSession | null> => {
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) return null;
+    if (!(await isRegisteredAdmin(data.user.id))) return null;
+    return { userId: data.user.id, email: data.user.email ?? "" };
+  } catch (error) {
+    // Pesan ikut di teks utama karena overlay Next.js menampilkan objek
+    // kedua sebagai {} dan menyembunyikan penyebabnya.
+    console.error(`admin.session_failed: ${String(error)}`);
+    return null;
+  }
+});
 
 // Wajib dipanggil di setiap halaman dan aksi admin. Pemeriksaan di layout
 // saja tidak cukup karena layout dan halaman dirender terpisah.

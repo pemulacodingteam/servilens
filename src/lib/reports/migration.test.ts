@@ -17,11 +17,64 @@ const sql = migrations.map(([, text]) => text).join("\n");
 
 const TABLES = ["services", "offices", "office_services", "reports"] as const;
 
+const code = sql.replace(/--.*$/gm, "");
+
+function insertBlocks(table: string): string[] {
+  const pattern = new RegExp(
+    `insert into public\\.${table}\\b([\\s\\S]*?);`,
+    "g",
+  );
+  return [...code.matchAll(pattern)].map((match) => match[1] ?? "");
+}
+
+function seededServiceSlugs(): string[] {
+  return insertBlocks("services").flatMap((block) =>
+    [...block.matchAll(/\('([a-z0-9-]+)'\s*,/g)].map((m) => m[1] as string),
+  );
+}
+
+function seededOfficeSlugs(): string[] {
+  return insertBlocks("offices").flatMap((block) =>
+    [...block.matchAll(/^\s*\('([a-z0-9-]+)',/gm)].map((m) => m[1] as string),
+  );
+}
+
+function seededLinks(): [string, string][] {
+  return insertBlocks("office_services").flatMap((block) =>
+    [...block.matchAll(/\('([a-z0-9-]+)',\s*'([a-z0-9-]+)'\)/g)].map(
+      (m) => [m[1] as string, m[2] as string] as [string, string],
+    ),
+  );
+}
+
 describe("migrasi basis data", () => {
-  it("memuat slug layanan yang sama dengan konten", () => {
-    const block = sql.split("insert into public.services")[1]?.split(";")[0] ?? "";
-    const slugs = [...block.matchAll(/\('([a-z0-9-]+)'\s*,/g)].map((m) => m[1]);
-    expect(slugs).toEqual(SERVICES.map((service) => service.slug));
+  it("memuat slug layanan yang sama dengan konten, dengan urutan yang sama", () => {
+    expect(seededServiceSlugs()).toEqual(
+      SERVICES.map((service) => service.slug),
+    );
+  });
+
+  it("hanya menautkan kantor dan layanan yang terdaftar di migrasi", () => {
+    const services = new Set(seededServiceSlugs());
+    const offices = new Set(seededOfficeSlugs());
+    const links = seededLinks();
+    expect(links.length).toBeGreaterThan(0);
+    for (const [officeSlug, serviceSlug] of links) {
+      expect(offices.has(officeSlug), officeSlug).toBe(true);
+      expect(services.has(serviceSlug), serviceSlug).toBe(true);
+    }
+  });
+
+  it("memberi setiap layanan minimal satu kantor", () => {
+    const linked = new Set(seededLinks().map(([, serviceSlug]) => serviceSlug));
+    for (const service of SERVICES) {
+      expect(linked.has(service.slug), service.slug).toBe(true);
+    }
+  });
+
+  it("tidak mendaftarkan slug kantor ganda", () => {
+    const slugs = seededOfficeSlugs();
+    expect(new Set(slugs).size).toBe(slugs.length);
   });
 
   it("memakai batas laporan minimum yang sama dengan kode di semua definisi view", () => {
@@ -42,21 +95,27 @@ describe("migrasi basis data", () => {
   });
 
   it("view terbaru menghitung selisih dari tarif resmi yang tersimpan", () => {
-    const latest = [...migrations].reverse().find(([, text]) =>
-      /create view public\.office_service_stats/.test(text),
-    );
+    const latest = [...migrations]
+      .reverse()
+      .find(([, text]) =>
+        /create view public\.office_service_stats/.test(text),
+      );
     expect(latest?.[1]).toContain("over_official_count");
     expect(latest?.[1]).toContain("official_fee_idr is not null");
   });
 
   it("memakai batas biaya dan durasi yang sama dengan kode", () => {
     expect(sql).toContain(`paid_amount_idr between 0 and ${MAX_PAID_IDR}`);
-    expect(sql).toContain(`duration_minutes between 1 and ${MAX_DURATION_MINUTES}`);
+    expect(sql).toContain(
+      `duration_minutes between 1 and ${MAX_DURATION_MINUTES}`,
+    );
   });
 
   it("mengaktifkan RLS pada semua tabel", () => {
     for (const table of TABLES) {
-      expect(sql).toContain(`alter table public.${table} enable row level security`);
+      expect(sql).toContain(
+        `alter table public.${table} enable row level security`,
+      );
     }
   });
 

@@ -70,7 +70,9 @@ describe("hashClient", () => {
   it("berbeda bila garam atau IP berbeda", async () => {
     const base = await hashClient("203.0.113.7", "garam-uji-1234567");
     expect(await hashClient("203.0.113.8", "garam-uji-1234567")).not.toBe(base);
-    expect(await hashClient("203.0.113.7", "garam-lain-1234567")).not.toBe(base);
+    expect(await hashClient("203.0.113.7", "garam-lain-1234567")).not.toBe(
+      base,
+    );
   });
 });
 

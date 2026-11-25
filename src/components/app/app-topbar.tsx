@@ -30,13 +30,15 @@ export function AppTopbar({ menuOpen, menuButtonRef, onMenuClick }: Props) {
         >
           <MenuIcon size={18} />
         </button>
-        <Link
-          href={back.href}
-          aria-label={`Kembali ke ${back.label}`}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-app-text-2 [-webkit-tap-highlight-color:transparent] hover:bg-app-input active:bg-app-input app:size-8"
-        >
-          <ArrowLeft size={16} />
-        </Link>
+        {back ? (
+          <Link
+            href={back.href}
+            aria-label={`Kembali ke ${back.label}`}
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-app-text-2 [-webkit-tap-highlight-color:transparent] hover:bg-app-input active:bg-app-input app:size-8"
+          >
+            <ArrowLeft size={16} />
+          </Link>
+        ) : null}
         <p className="truncate text-sm font-semibold text-app-text">
           {getSectionTitle(pathname)}
         </p>

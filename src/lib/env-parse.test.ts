@@ -38,7 +38,9 @@ describe("parseServerEnv", () => {
   it("menyebut nama variabel yang hilang tanpa membocorkan nilai", () => {
     let message = "";
     try {
-      parseServerEnv({ NEXT_PUBLIC_SUPABASE_URL: valid.NEXT_PUBLIC_SUPABASE_URL });
+      parseServerEnv({
+        NEXT_PUBLIC_SUPABASE_URL: valid.NEXT_PUBLIC_SUPABASE_URL,
+      });
     } catch (error) {
       message = (error as Error).message;
     }
@@ -56,9 +58,9 @@ describe("RATE_LIMIT_SALT", () => {
   });
 
   it("menolak garam yang terlalu pendek", () => {
-    expect(() => parseServerEnv({ ...valid, RATE_LIMIT_SALT: "pendek" })).toThrow(
-      /RATE_LIMIT_SALT/,
-    );
+    expect(() =>
+      parseServerEnv({ ...valid, RATE_LIMIT_SALT: "pendek" }),
+    ).toThrow(/RATE_LIMIT_SALT/);
   });
 });
 

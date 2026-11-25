@@ -1,20 +1,82 @@
 # Changelog
 
+## Kerapian visual: baris yang menabrak di HP dan token desain
+
+- Perbaikan utama: kartu "Biaya resmi menurut peraturan" di hero. Nama layanan
+  (misalnya "Perpanjangan SIM") dan rentang harga dipaksa satu baris, sehingga di
+  kartu sempit teks saling menimpa. Kini kartu memakai container query: di kartu
+  sempit nama dan harga ditumpuk, di kartu lebar sejajar. Tombol panah tidak lagi
+  ikut menyempitkan nama.
+- Pola yang sama dicari di seluruh komponen dan diperbaiki: daftar biaya di
+  halaman layanan (harga pindah ke bawah bila sempit), judul kartu `MockCard`
+  (judul dan lencana boleh turun baris), judul kelompok dan angka di kartu per
+  kantor, nilai statistik yang sebelumnya dipotong `truncate` (kini membungkus),
+  daftar sumber, instansi di kartu layanan, dan ikon centang yang bisa gepeng.
+- Heatmap skor per kantor tidak lagi memaksa lebar 500 px (geser samping di HP).
+  Di HP nama dan skor satu baris, sel di bawahnya. Dari lebar `sm` tetap tiga
+  kolom seperti sebelumnya.
+- Kolom isian (form laporan, login admin, pencarian layanan) memakai 16px di HP
+  agar iOS tidak memperbesar halaman saat fokus.
+- Target sentuh di HP dinaikkan ke 44px untuk pilihan urutan dan tombol CSV di
+  grafik blok dan tautan footer.
+- Token baru di `globals.css`: warna teks sekunder, umpan balik, radius
+  (`control` 4px, `card` 10px), bayangan `float`, dan dua ukuran teks. Nilai
+  hex dan piksel acak diganti dengan token. Radius 3px dan 4px disatukan jadi 4px.
+  Semua teks di bawah 12px dinaikkan ke 12px.
+- Jaring pengaman `overflow-wrap: break-word` untuk judul, paragraf, daftar, dan
+  label.
+- `.prettierrc.json` baru dengan `endOfLine: auto` supaya berkas berakhiran baris CRLF (checkout Windows) tidak dianggap gagal oleh `format:check`. Aturan gaya lain tetap bawaan Prettier.
+- `docs/DESIGN.md` baru memuat token dan aturan tata letak. Tidak ada dependensi,
+  skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
+## Navigasi aplikasi: tidak lagi melempar ke beranda
+
+- Sidebar warga kini hanya Layanan, Laporan pengalaman, dan Indeks Kejernihan. Tautan Beranda, Cara kerja, dan Pertanyaan umum dihapus karena ketiganya membawa warga keluar dari aplikasi ke landing page di tengah penggunaan. `APP_FOOTER_LINKS` dan ikon `info` di `app-nav.ts` ikut dihapus.
+- Panah kembali di bilah atas hanya muncul di halaman detail (misalnya `/layanan/skck`) dan menuju daftar induknya. Di halaman bagian utama panah itu sebelumnya menuju beranda situs. `getBackTarget` kini mengembalikan `null` bila tidak ada induk di menu aplikasi.
+- Logo di sidebar tetap menuju beranda situs sebagai satu-satunya jalan keluar yang disengaja.
+- Tes `nav-match.test.ts` diperbarui. Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI.
+
+## Layanan kependudukan dan cakupan Malang Raya
+
+- Tiga layanan baru di `src/content/services.ts`: KTP Elektronik, Akta Kelahiran, dan Surat Keterangan Pindah. Ketiganya Rp0 menurut UU 24/2013 Pasal 79A, sehingga setiap rupiah yang diminta langsung terbaca sebagai selisih. Syarat dokumen mengutip Perpres 96/2018 (Pasal 15, 21, 25, 33, 34) yang dibaca langsung dari teks JDIH Setkab, dengan sumber standar pelayanan daerah untuk waktu penyelesaian. Angka waktu resmi tetap `null` karena tidak ada satu angka nasional.
+- Denda keterlambatan pelaporan akta dicatat sebagai biaya lain (Perpres 96/2018 Pasal 73 dan 76), bukan tarif penerbitan, supaya tidak membuat laporan yang sah terbaca sebagai selisih.
+- Migrasi baru `20261128120000_malang_raya_and_civil_registry.sql`: tiga layanan, enam kantor (Disdukcapil, Satlantas, dan Polres untuk Kabupaten Malang dan Kota Batu), dan 15 tautan kantor-layanan. Hanya data rujukan, tanpa perubahan struktur, aman dijalankan ulang (`on conflict do nothing`). Disdukcapil Kota Malang kini juga melayani ketiga layanan baru.
+- Teks yang berulang (instansi, dasar hukum, sumber Ombudsman, catatan dokumen) dijadikan konstanta bersama di `services.ts`. Isi layanan KK tidak berubah.
+- `migration.test.ts` kini membaca semua blok `insert`, bukan hanya yang pertama, dan menambah pemeriksaan: tautan hanya ke kantor dan layanan yang terdaftar, tiap layanan punya kantor, slug kantor tidak ganda. `services.test.ts` dan `list.test.ts` diperbarui untuk enam layanan.
+- Ilustrasi tiga layanan baru belum ada. Kartu memakai huruf awal (perilaku yang sudah dirancang di `ServiceCard`). `art.test.ts` mencatatnya lewat daftar `SERVICES_AWAITING_ART` agar layanan berikutnya tetap wajib punya ilustrasi.
+- Data demo `scripts/demo-data.sql` sengaja tidak diperluas ke kantor baru, agar tidak ada data rekaan atas nama instansi nyata tambahan.
+- Tidak ada dependensi atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
+## Aset visual: hero, pola latar, stiker, ilustrasi layanan
+
+- Aset dibuat lewat prompt Gemini, lalu diproses: latar hijau stiker dan ilustrasi layanan dibuang jadi transparan (dengan despill agar tidak ada tepi hijau), semua disimpan sebagai WebP di `public/images/` (terbesar 41 KB). Daftar berkas dan sumbernya ada di `public/images/README.md`.
+- Hero: latar pola titik dan garis sirkuit (`hero-background.webp`, hanya md ke atas karena di HP titiknya menabrak judul), ilustrasi utama laptop dan kaca pembesar (`hero-main-visual.webp`, tepinya dipudarkan lewat `.fade-edges` agar menyatu dengan latar), warna latar hero memakai token baru `--color-ice`. Kartu biaya resmi tetap sebagai bukti di bawahnya.
+- Kanvas biru (hero dan tiga langkah "Cara kerja") memakai pola `pattern-section-blue.webp` lewat komponen `CanvasBackdrop`. Tiap langkah punya stiker di sudut kanvas (dokumen, koin, tetesan), hanya md ke atas supaya tidak menutupi kartu contoh.
+- Section "Masalah" memakai latar gelap berpola (`pattern-section-dark.webp`). FAQ mendapat stiker kaca pembesar, footer mendapat stiker timbangan di samping tombol ajakan.
+- Kartu layanan dan header detail layanan memakai ilustrasi per layanan (`getServiceArt` di `src/config/art.ts`, dikunci dengan slug). Layanan tanpa ilustrasi tetap memakai huruf awal. `PageIntro` menerima prop opsional `art`.
+- Semua gambar dipasang lewat `ProtectedImage` atau `LazyProtectedImage` (di bawah fold), sesuai FR-015. Tes baru `src/config/art.test.ts` memastikan semua berkas yang dirujuk ada dan setiap layanan punya ilustrasi.
+- `sticker-03-grid-symbol.webp` sudah disiapkan tetapi belum dipasang di halaman mana pun.
+- `src/components/stats/band-donut-card.tsx` dihapus. Berkas ini sisa kode mati yang sudah dicatat terhapus di entri sebelumnya, tetapi masih mengimpor `countByBand` yang sudah tidak ada sehingga membuat type check gagal.
+- Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
 ## Per kantor dan Cara menghitung lebih rapi
+
 - Kartu per kantor disusun ulang: kepala memuat cincin skor, nama, jumlah laporan, dan lencana pita dalam satu baris (tidak ada lagi ruang kosong di tengah). Tiap kelompok layanan memuat judul dan skor, bilah, lalu empat angka dalam kotak kecil: sesuai tarif, tarif resmi, median dibayar (oranye bila di atas tarif), median proses. Kalimat panjang dihapus.
 - Grid kartu memakai `auto-fit` (minimal 360 px) sehingga tiga kantor tampil satu baris dan tidak ada kartu yatim di kolom kedua.
 - Panel "Cara menghitung" disusun ulang dari daftar kalimat menjadi: kotak rumus, legenda tiga pita warna dengan rentang skor, tiga catatan singkat berjudul, dan satu catatan penutup. Isi aturan tidak berubah.
 - Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
 ## Rapikan landing dan dashboard mengikuti General Website Quality Standard
+
 Landing:
+
 - Hero hanya menyatakan penawaran sekali. Dua kartu (daftar layanan dan biaya resmi) yang memuat tarif sama digabung jadi satu kartu "Biaya resmi menurut peraturan" yang juga menjadi jalan masuk ke tiap layanan (HERO-10, STRUCT-14). Satu aksi utama "Laporkan pengalamanmu", satu aksi sekunder "Lihat Indeks Kejernihan" (CTA-11, CTA-13). Tombol "Buka aplikasi" tetap hanya di header.
 - Teks hero dan FAQ diperbaiki agar sesuai rumus sebenarnya (persen pelapor yang membayar sesuai tarif resmi atau lebih murah, lama proses belum dinilai).
 - "Masalah" hanya memuat masalah, tanpa jawaban yang diulang di "Cara kerja". Judul tidak lagi mengulang tiga butir di bawahnya.
 - "Cara kerja": daftar poin yang mengulang isi paragraf dan kartu contoh dihapus. Foto latar yang filenya belum ada (menghasilkan 404) dihapus beserta `public/images/README.md`. Teks kartu contoh dibesarkan.
 - FAQ: pertanyaan "Apa itu Servilens?" dihapus karena mengulang hero.
 - Footer: blok pitch yang mengulang hero diganti ajakan penutup dengan label dan tujuan yang sama dengan aksi utama hero. Kolom "Catatan" dihapus karena mengulang pengumuman atas dan FAQ. Varian tombol `white` ditambahkan.
-Dashboard `/indeks`:
+  Dashboard `/indeks`:
 - Kartu KPI dari empat jadi tiga. "Skor gabungan" dihapus karena sudah jadi sorotan di kartu Kejernihan layanan. Grid tiga kolom mulai lebar desk.
 - Kartu "Sebaran kantor" (donat) dihapus karena mengulang lencana tiap kantor. Heatmap tampil selebar halaman di bagian "Perbandingan kantor".
 - Kode yang tidak lagi dipakai dihapus: `BandDonutCard`, `MiniShareBars`, `MiniSparkline`, `sparkPaths`, `countByBand` beserta tesnya.
@@ -22,6 +84,7 @@ Dashboard `/indeks`:
 - Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
 ## Grafik blok lebih rapat dan fitur eksplorasi
+
 - Grafik blok "Laporan per layanan": kolom kini melebar mengisi ruang (lebar minimal 56 px, maksimal 120 px) dan kartu rincian menjadi kolom grid sendiri di sebelah kanan, bukan lagi melayang absolut. Ruang kosong antara grafik dan kartu hilang, di layar sempit kartu tetap turun ke bawah grafik.
 - Kartu rincian kini memuat tarif resmi, median dibayar (oranye bila di atas tarif), median durasi, dan lencana pita (Jernih, Agak keruh, Keruh). Semua dari data yang sudah dimuat halaman.
 - Urutkan kolom: bawaan, skor terendah, laporan terbanyak. Skala tinggi blok tidak berubah saat diurutkan.
@@ -31,6 +94,7 @@ Dashboard `/indeks`:
 - Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
 ## Dashboard indeks mengikuti desain
+
 - `/indeks` disusun ulang mengikuti `design/servilens_dashboard.html`: bagian Ringkasan (empat kartu KPI dengan mini grafik: batang skor per kantor, donat sesuai vs di atas tarif, tiga kolom porsi laporan, garis skor antar kelompok), Kejernihan layanan (kartu gabungan: gauge setengah lingkaran skor gabungan di kiri, grafik blok laporan per kelompok di kanan), Rincian skor (heatmap skor per kantor dan donat sebaran kantor), lalu Per kantor dan Cara menghitung seperti sebelumnya.
 - Grafik blok (`ReportBlocks`, client component) interaktif: kolom adalah tombol (hover, fokus, klik) dan kartu rincian menampilkan angka pasti. Bawaan memilih kelompok dengan skor terendah. Satu blok satu laporan, atau mewakili beberapa laporan bila kolom lebih dari 10 blok.
 - Tidak ada angka "vs minggu lalu" karena riwayat belum disimpan. Tidak ada query atau skema baru, semua dari data yang sudah dimuat halaman. Skor gabungan memakai bobot jumlah laporan (`summarizeOffices`).
@@ -38,6 +102,7 @@ Dashboard `/indeks`:
 - Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
 ## Grafik dan gerak dashboard
+
 - `/indeks`: skor kantor kini cincin SVG (`ScoreRing`) yang tergambar dari kosong sampai nilainya, angka di tengah naik bersamaan. Panel baru "Sebaran kantor menurut kategori" memakai bilah bersegmen (`SegmentedBar`) yang tumbuh dari kiri. Sebaran dihitung `countByBand`, selalu tiga pita berurutan.
 - `/admin`: panel "Komposisi laporan" (disetujui dan ditolak) memakai `SegmentedBar` yang sama. Baris tabel masuk memudar berurutan (maksimal 12 langkah) dan memberi latar tipis saat hover.
 - Kartu ringkasan dan kartu kantor: border dan bayangan berubah halus saat hover, tanpa transform karena `rise-in` memakai fill both.
@@ -48,15 +113,18 @@ Dashboard `/indeks`:
 - Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
 ## Animasi dashboard
+
 - Bilah indeks per layanan tumbuh dari kiri (transform saja, bertahap per baris). Bila kartu menunggu reveal, animasi ditahan sampai kartu muncul.
 - Angka skor dan ringkasan naik dari 0 (`CountUp`), nilai akhir tetap ada di HTML dan di teks pembaca layar.
 - Kartu ringkasan dan judul halaman masuk berurutan, kartu kantor muncul saat digulir. Kerangka loading berdenyut halus.
 - Berlaku di `/indeks` dan panel admin. Mati total pada mode kurangi gerak. Belum dicek di browser.
 
 ## Rapikan judul hero
+
 - Judul hero lebih tebal (bold), tracking dilonggarkan, ukuran 40 sampai 60 px, lebar maksimal 920 px, dan `text-balance` supaya baris seimbang tanpa satu kata yatim. Paragraf memakai `text-pretty`. Tetap rata tengah. Belum dicek di browser.
 
 ## Animasi landing page dan FAQ
+
 - Hero: urutan masuk (fade dan naik) per elemen, hanya CSS, sekali putar. Kartu layanan: panah bergeser dan berubah biru saat hover.
 - Scroll reveal (`Reveal`) untuk judul dan isi bagian Masalah (stagger 90 ms), Cara kerja, dan FAQ. Elemen yang sudah terlihat saat dimuat tidak disembunyikan, dan tanpa JavaScript konten tetap tampil.
 - FAQ diganti accordion tombol (`FaqAccordion`): buka tutup halus lewat `grid-template-rows` dan opacity, ikon plus berputar menjadi minus, `aria-expanded`, `aria-controls`, dan panel tertutup `inert`. Satu pertanyaan terbuka sekaligus, yang pertama terbuka awal.
@@ -65,6 +133,7 @@ Dashboard `/indeks`:
 - Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
 ## Hapus MFA, proteksi gambar, dan standar performa
+
 - Verifikasi dua langkah (TOTP) dihapus atas keputusan pemilik karena merepotkan. Rute `/admin/mfa`, panel pendaftaran, aksi MFA, skema dan aturan batas MFA dihapus. Sesi admin kini cukup email dan kata sandi, tetap wajib terdaftar di `admin_users`. Migrasi tidak diubah (ember `mfa-acct` tidak dipakai lagi dan tidak berbahaya).
 - Proteksi gambar (Niconsite Image Access Protection Standard): komponen `ProtectedImage` dan `LazyProtectedImage` memakai `background-image` dengan `role="img"` dan `aria-label` (atau `aria-hidden` bila dekoratif), overlay transparan, `user-select: none`, `-webkit-user-drag: none`. Semua `next/image` dan `<img>` diganti. CSS global `img` ikut dimatikan drag dan seleksinya. Konteks menu tidak dimatikan.
 - Performa (Niconsite Performance Standard): foto "Cara kerja" dan logo footer dimuat lazy lewat IntersectionObserver, ruang dipesan dengan `aspect-ratio`, format foto dialihkan ke WebP, `prefers-reduced-motion: reduce` dihormati, `preconnect` ke Turnstile hanya di `/lapor`, `public/_headers` untuk cache aset statis tanpa hash. Anggaran dan target di `docs/PERFORMANCE.md`.
@@ -72,6 +141,7 @@ Dashboard `/indeks`:
 - Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
 ## Penerapan Niconsite Security Standard
+
 - Panel admin: verifikasi dua langkah TOTP (kemudian dihapus, lihat entri teratas).
 - Masuk admin dibatasi laju per jaringan dan per akun (hash bergaram), diperiksa sebelum kata sandi. Verifikasi kode dibatasi per akun. Percobaan gagal dan ditolak dicatat ke log tanpa email, kata sandi, atau IP.
 - Cookie sesi admin: Max-Age 3600 detik dan Path `/admin` (sebelumnya mengikuti bawaan pustaka, sekitar 400 hari).
@@ -85,6 +155,7 @@ Dashboard `/indeks`:
 - Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
 ## Langkah 7: siap deploy ke Cloudflare
+
 - `.github/workflows/deploy.yml`: pada push ke `main`, job verify (`npm ci`, format check, typecheck, lint, tes) harus lulus dulu, lalu job deploy (OpenNext build dan deploy). Token Cloudflare hanya dari GitHub Secrets.
 - `wrangler.jsonc`: blok `vars` berisi nilai publik Supabase (URL dan kunci publishable). Rahasia tidak pernah ditulis di file, diisi sebagai Secret di Worker.
 - `npm run deploy` ditambahkan sebagai cadangan manual.
@@ -93,6 +164,7 @@ Dashboard `/indeks`:
 - Panduan deploy lengkap di `docs/OPERATIONS.md`, daftar uji produksi di `docs/QA-UAT.md`. Tes baru `deploy-config.test.ts` menjaga agar rahasia tidak masuk konfigurasi.
 
 ## Rombak tampilan: aplikasi untuk warga, dashboard untuk admin
+
 - Alasan: halaman Layanan terbaca seperti dashboard analitik (empat kartu angka, tautan "Lihat daftar", "Soal sumber data"), padahal warga hanya ingin memilih layanan. Gaya dashboard sekarang khusus panel admin.
 - `/layanan` dibuat berorientasi tugas: judul "Mau mengurus apa?", kolom pencarian (nama, cakupan, instansi), lalu kartu layanan yang seluruhnya bisa diklik dengan satu tujuan jelas ("Lihat syarat dan biaya"). Satu ajakan melapor di bawah. Kartu ringkasan cakupan dihapus.
 - `ServiceCard` hanya menerima data ringkas (`ServiceListItem`), jadi dokumen dan sumber lengkap tidak ikut dikirim ke browser. Logika saring ada di `lib/services/list.ts` dan diuji.
@@ -101,10 +173,12 @@ Dashboard `/indeks`:
 - Panel admin memakai tata letak dashboard: sidebar tetap di desktop (Laporan, Kantor, Riwayat, akun dan Keluar), bilah atas dengan tab geser di layar kecil.
 
 ## Perbaikan hak service_role
+
 - Proyek Supabase dibuat dengan opsi "Grant API access to new tables automatically" mati, dan pemeriksaan `role_table_grants` menunjukkan `service_role` tidak punya SELECT, INSERT, UPDATE, DELETE. Migrasi keempat memberi hak itu hanya ke `service_role` (tujuh tabel dan view statistik, plus hak bawaan untuk tabel berikutnya). `anon` dan `authenticated` tetap tanpa hak.
 - Tes lama "tidak ada grant" diganti menjadi "semua grant hanya ke service_role", dan ada tes baru untuk migrasi ini.
 
 ## Langkah 6: panel admin dan pengerasan keamanan
+
 - Migrasi ketiga: hak bawaan objek baru dicabut dari anon dan authenticated, pemicu penjaga tanggal pengalaman (WIB, 365 hari), tabel `report_rate_limits`, `admin_users`, `admin_audit_log`, serta fungsi `consume_report_quota`, `moderate_report`, `set_office_active` yang hanya bisa dijalankan service_role.
 - Pembatas laju: 10 laporan per jam per jaringan. Yang disimpan hanya hash SHA-256 bergaram dari IP (`RATE_LIMIT_SALT`). Gagal tertutup bila basis data galat.
 - Panel admin di `/admin` (tidak ada di navigasi publik, tidak diindeks): masuk dengan Supabase Auth, daftar putih lewat `admin_users`, moderasi laporan (tolak dan pulihkan) dengan saringan dan halaman, kelola kantor, dan riwayat audit. Perubahan dan log audit satu transaksi.
@@ -114,11 +188,13 @@ Dashboard `/indeks`:
 - Tes baru: pembatas laju, parameter dan masukan admin, penjaga akses, migrasi ketiga, konfigurasi masuk.
 
 ## Perapian navbar
+
 - Navbar beranda kini hanya berisi bagian halaman (Masalah, Cara kerja, FAQ) plus satu tombol "Buka aplikasi". Layanan, Lapor, dan Indeks dihapus dari navbar karena sudah ada di dalam aplikasi.
 - Tombol utama hero memakai label dan tujuan yang sama dengan tombol header ("Buka aplikasi"), diambil dari satu sumber (`APP_ENTRY`).
 - Footer tetap memuat peta situs lengkap (`FOOTER_ITEMS`).
 
 ## Penerapan standar UI/UX
+
 - Offset scroll: tinggi header jadi variabel `--header-h`, `scroll-padding-top` mengikutinya, dan bagian Masalah, Cara kerja, FAQ diberi `scroll-margin` sehingga judul bagian berhenti 24px di bawah header. Area aplikasi memakai tinggi bilah atas sendiri.
 - Refresh dengan `#hash`: komponen `AnchorRealign` menyejajarkan ulang sekali setelah font siap, hanya bila pengunjung belum menggulir sendiri.
 - `scrollbar-gutter: stable` mencegah halaman bergeser ke samping antar halaman. `data-scroll-behavior="smooth"` mengikuti anjuran Next.js supaya perpindahan halaman tidak menganimasikan scroll.
@@ -130,15 +206,18 @@ Dashboard `/indeks`:
 - Bahasa lebih mudah dipahami di /indeks dan kartu kantor (tanpa "median", "kelompok", "pita", "editorial"). Biaya resmi diberi awalan "Dasar:".
 
 ## Penyeragaman font
+
 - Font situs diganti dari Inter ke Plus Jakarta Sans (self-host lewat `@fontsource-variable/plus-jakarta-sans`), termasuk wordmark titik di footer. Folder `design/` tidak diubah karena hanya referensi.
 
 ## Langkah 5: Indeks Kejernihan
+
 - Halaman `/indeks`: skor per kantor dan per kelompok, median biaya dan lama proses, serta cara menghitung.
 - Migrasi kedua: tarif resmi disimpan pada tiap laporan, view statistik dibuat ulang dengan jumlah pelapor di atas tarif.
 - Halaman kosong yang jujur sampai ada 5 laporan per kelompok, tanpa angka rekaan.
 - Perbaikan lint pada form laporan (tautan memakai Link).
 
 ## Langkah 3 dan 4: Basis data dan form laporan
+
 - Logo Servilens dan Tim Pemula Coding terpasang. Favicon, apple icon, dan gambar OG dibuat dari logo.
 - Semua data dan label contoh dihapus dari UI. Hero memakai data layanan asli.
 - Migrasi Supabase: layanan, kantor, laporan, view statistik dengan batas 5 laporan, RLS aktif, hak anon dicabut.
@@ -146,6 +225,7 @@ Dashboard `/indeks`:
 - Tes untuk skema laporan, tanggal WIB, Turnstile, env, dan kesesuaian migrasi dengan kode.
 
 ## Langkah 2: Katalog layanan
+
 - Kerangka aplikasi bergaya dashboard (sidebar, bilah atas, laci di mobile).
 - Halaman `/layanan` dan `/layanan/[slug]` untuk SIM, Kartu Keluarga, dan SKCK.
 - Data layanan bertipe, divalidasi skema saat dimuat, lengkap dengan sumber dan tanggal tinjau.
@@ -153,4 +233,5 @@ Dashboard `/indeks`:
 - Tes unit untuk format, data, skema, ringkasan, dan pencocokan navigasi.
 
 ## Langkah 1: Landing page
+
 - Hero, Masalah, Cara kerja, FAQ, footer, dan menu mobile.

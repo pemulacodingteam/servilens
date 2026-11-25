@@ -1,13 +1,15 @@
 # Operasi
 
 ## Menyiapkan Supabase (sekali)
+
 1. Buat proyek Supabase. Catat URL dan kunci rahasia (secret key).
 2. Di folder proyek: `npx supabase login`, lalu `npx supabase link --project-ref <ref>`.
-3. `npx supabase db push` menerapkan `supabase/migrations/*`. Ada lima migrasi: skema awal, tarif resmi dan statistik, pengerasan dan admin, hak `service_role`, lalu pembatas laju masuk dan penjaga kantor aktif. Saat membuat proyek, biarkan "Grant API access to new tables automatically" mati. Hasilnya tabel, hak akses, fungsi, dan data rujukan (layanan dan 3 kantor).
+3. `npx supabase db push` menerapkan `supabase/migrations/*`. Ada enam migrasi: skema awal, tarif resmi dan statistik, pengerasan dan admin, hak `service_role`, pembatas laju masuk dan penjaga kantor aktif, lalu layanan kependudukan dan kantor Malang Raya. Saat membuat proyek, biarkan "Grant API access to new tables automatically" mati. Hasilnya tabel, hak akses, fungsi, dan data rujukan (6 layanan dan 9 kantor).
 4. Buat situs Turnstile di dashboard Cloudflare. Isi site key dan secret key.
 5. Isi variabel di `.env.local` (lokal) dan di pengaturan hosting (produksi) sesuai `.env.example`.
 
 ## Menyiapkan admin (sekali)
+
 1. Di Supabase: Authentication, Providers, Email. Matikan pendaftaran publik (Allow new users to sign up). Isi kunci publik (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) di env.
 2. Buat akun admin: Authentication, Users, Add user, centang Auto Confirm. Pakai kata sandi panjang dan unik.
 3. Daftarkan di SQL editor (ganti email):
@@ -17,6 +19,7 @@
 6. Isi `RATE_LIMIT_SALT` (teks acak minimal 16 karakter) di env produksi. Tanpanya, pengiriman laporan ditolak di produksi.
 
 ## Deploy ke Cloudflare (sekali, lalu otomatis)
+
 Deploy berjalan lewat GitHub Actions (`.github/workflows/deploy.yml`): setiap push ke `main` menjalankan format, pemindai rahasia, typecheck, lint, dan tes, lalu build dan deploy. Job `audit` (npm audit) berjalan terpisah dan tidak menahan deploy ke Cloudflare Workers.
 
 1. **Repo GitHub**: buat repo publik, lalu `git init`, `git add .`, `git status` (pastikan `.env.local` TIDAK ada di daftar), `git commit`, dan push ke cabang `main`.
@@ -41,6 +44,7 @@ Bila repo juga tersambung ke Cloudflare Workers Builds (Workers & Pages, servile
 Alasannya, `next build` saja tidak membuat folder `.open-next`, sehingga deploy gagal dengan pesan "Could not find compiled Open Next config". Jangan mengubah script `build` di `package.json` menjadi `opennextjs-cloudflare build`, karena perintah itu memanggil script `build` dan akan berulang tanpa akhir. Pakai satu jalur deploy saja (GitHub Actions atau Workers Builds) supaya tidak ada dua deploy bersamaan.
 
 Pembersihan data uji:
+
 ```sql
 delete from public.admin_audit_log;
 delete from public.reports;
@@ -48,7 +52,9 @@ delete from public.report_rate_limits;
 ```
 
 ## Keamanan operasional
+
 Daftar yang tidak bisa dikerjakan dari kode (rinciannya di `docs/SECURITY.md`):
+
 1. Cloudflare: aktifkan WAF, Bot Fight Mode, dan aturan rate limiting untuk `/admin/masuk` dan `/lapor`. Pasang notifikasi (error Worker, sertifikat) ke email yang dipantau.
 2. GitHub: aktifkan Dependabot alerts dan security updates, dan pastikan PR Dependabot dibaca tiap minggu. Akun GitHub, Cloudflare, dan Supabase memakai MFA.
 3. Backup: jalankan `npx supabase db dump -f cadangan.sql` berkala dan simpan di tempat terpisah. Uji pulihkan ke proyek Supabase kosong sebelum final, karena cadangan yang belum pernah dipulihkan belum terbukti.
@@ -56,8 +62,10 @@ Daftar yang tidak bisa dikerjakan dari kode (rinciannya di `docs/SECURITY.md`):
 5. Saat ada insiden: matikan akses lebih dulu (cabut baris `admin_users` atau putar kunci), simpan log Workers Logs, perbaiki, lalu catat di `docs/CHANGELOG.md`.
 
 ## Menambah kantor
+
 Tambahkan lewat SQL editor: insert ke `offices`, lalu ke `office_services`. Mengaktifkan dan menonaktifkan kantor sudah ada di `/admin/kantor`.
 
 ## Catatan
+
 - Supabase Free dapat dijeda bila tidak aktif. Situs harus hidup sampai final 27 Januari 2027, jadi pantau proyeknya.
 - Cadangkan basis data sebelum mengubah skema. Migrasi tidak dijalankan otomatis.

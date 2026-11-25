@@ -10,7 +10,7 @@ export default function Loading() {
           <div className="mt-3 h-6 w-3/4 rounded bg-app-input" />
           <div className="mt-3 h-4 w-full max-w-[560px] rounded bg-app-input" />
         </div>
-        <div className="h-[280px] animate-pulse rounded-[10px] border border-app-border bg-app-subtle" />
+        <div className="h-[280px] animate-pulse rounded-card border border-app-border bg-app-subtle" />
       </div>
     </div>
   );

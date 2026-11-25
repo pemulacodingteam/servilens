@@ -52,7 +52,7 @@ export default async function ReportPage({ searchParams }: Props) {
       />
       {officesByService === null ? (
         <Panel id="gagal-memuat" title="Form belum bisa dibuka">
-          <p className="text-[13px] leading-[1.6] text-app-muted">
+          <p className="text-body-sm leading-[1.6] text-app-muted">
             Daftar kantor belum bisa dimuat. Coba muat ulang halaman beberapa
             saat lagi.
           </p>

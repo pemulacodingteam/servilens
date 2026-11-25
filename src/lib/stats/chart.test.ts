@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  blockScale,
-  donutArcs,
-  scoreCells,
-  splitBlocks,
-} from "./chart";
+import { blockScale, donutArcs, scoreCells, splitBlocks } from "./chart";
 
 describe("donutArcs", () => {
   it("membagi 100 menurut nilai dan menyambung titik awal", () => {

@@ -37,7 +37,7 @@ export function MobileMenu({ items, entry }: Props) {
         aria-controls="mobile-nav"
         aria-label={open ? "Tutup menu" : "Buka menu"}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex size-11 items-center justify-center rounded-[4px] border border-line text-ink transition-colors duration-150 [-webkit-tap-highlight-color:transparent] active:bg-surface"
+        className="inline-flex size-11 items-center justify-center rounded-control border border-line text-ink transition-colors duration-150 [-webkit-tap-highlight-color:transparent] active:bg-surface"
       >
         {open ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
       </button>
@@ -63,7 +63,7 @@ export function MobileMenu({ items, entry }: Props) {
             <Link
               href={entry.href}
               onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center justify-center rounded-[3px] bg-black text-base font-semibold text-white"
+              className="flex min-h-11 items-center justify-center rounded-control bg-black text-base font-semibold text-white"
             >
               {entry.label}
             </Link>

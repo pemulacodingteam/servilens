@@ -17,7 +17,10 @@ export function AdminNav({ variant }: { variant: "side" | "tabs" }) {
   const side = variant === "side";
 
   return (
-    <nav aria-label="Navigasi admin" className={side ? "px-2.5" : "px-2.5 pb-2"}>
+    <nav
+      aria-label="Navigasi admin"
+      className={side ? "px-2.5" : "px-2.5 pb-2"}
+    >
       <ul
         className={
           side ? "flex flex-col gap-0.5" : "flex gap-1 overflow-x-auto"
@@ -27,7 +30,7 @@ export function AdminNav({ variant }: { variant: "side" | "tabs" }) {
           const active = pathname === item.href;
           const base = side
             ? "flex h-[34px] items-center gap-2.5 rounded-lg border px-2.5 text-xs font-medium transition-colors duration-150"
-            : "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border px-3 text-[13px] font-medium transition-colors duration-150";
+            : "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border px-3 text-body-sm font-medium transition-colors duration-150";
           const tone = active
             ? side
               ? "border-[#eef0f6] bg-app-active text-app-primary"

@@ -44,9 +44,12 @@ export const ServiceSchema = z.object({
 
 export const ServiceListSchema = z
   .array(ServiceSchema)
-  .refine((list) => new Set(list.map((item) => item.slug)).size === list.length, {
-    message: "Slug layanan harus unik",
-  });
+  .refine(
+    (list) => new Set(list.map((item) => item.slug)).size === list.length,
+    {
+      message: "Slug layanan harus unik",
+    },
+  );
 
 export type Source = z.infer<typeof SourceSchema>;
 export type Fee = z.infer<typeof FeeSchema>;
