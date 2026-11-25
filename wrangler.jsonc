@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "servilens",
+  "main": ".open-next/worker.js",
+  "upload_source_maps": true,
+  "compatibility_date": "2026-11-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  // Hanya nilai publik. Rahasia (SUPABASE_SECRET_KEY, TURNSTILE_SECRET_KEY,
+  // RATE_LIMIT_SALT) diisi sebagai Secret di dashboard Cloudflare, tidak di sini.
+  // Setelah situs hidup, tambahkan NEXT_PUBLIC_SITE_URL dan
+  // NEXT_PUBLIC_TURNSTILE_SITE_KEY di blok ini (lihat docs/OPERATIONS.md).
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://rnywsnidpyawubkcwrwb.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_hgRsiHdtrffK0WhFMvw_SA_TTIQ_yFL",
+  },
+}

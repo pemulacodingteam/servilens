@@ -1,0 +1,9 @@
+.next
+.open-next
+.wrangler
+node_modules
+package-lock.json
+cloudflare-env.d.ts
+next-env.d.ts
+docs/design-reference
+design

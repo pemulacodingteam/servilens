@@ -1,0 +1,103 @@
+"use server";
+
+import { headers } from "next/headers";
+import { getServerEnv } from "@/lib/env";
+import { todayInJakarta } from "@/lib/reports/dates";
+import {
+  formDataToReportInput,
+  readTurnstileToken,
+} from "@/lib/reports/form-data";
+import { insertReport, ReportInsertError } from "@/lib/reports/repository";
+import { getOfficialFeeIdr } from "@/lib/services/queries";
+import { createReportInputSchema, toFieldErrors } from "@/lib/reports/schema";
+import type { ReportActionState } from "@/lib/reports/state";
+import { createAdminClient } from "@/lib/supabase/admin";
+import {
+  consumeReportQuota,
+  hashClient,
+  readClientIp,
+  resolveSalt,
+} from "@/lib/security/rate-limit";
+import { checkHuman } from "@/lib/turnstile";
+
+const FOREIGN_KEY_VIOLATION = "23503";
+
+function failure(
+  message: string,
+  fieldErrors: Extract<ReportActionState, { status: "error" }>["fieldErrors"] = {},
+): ReportActionState {
+  return { status: "error", message, fieldErrors };
+}
+
+// Urutan: validasi bentuk, verifikasi anti-spam, lalu simpan. Semua nilai
+// dari browser dianggap tidak tepercaya dan divalidasi ulang di sini.
+export async function submitReport(
+  _previous: ReportActionState,
+  formData: FormData,
+): Promise<ReportActionState> {
+  const parsed = createReportInputSchema(todayInJakarta(new Date())).safeParse(
+    formDataToReportInput(formData),
+  );
+  if (!parsed.success) {
+    return failure(
+      "Periksa kembali isian yang ditandai.",
+      toFieldErrors(parsed.error),
+    );
+  }
+
+  const officialFeeIdr = getOfficialFeeIdr(
+    parsed.data.serviceSlug,
+    parsed.data.feeVariant,
+  );
+  if (officialFeeIdr === null) {
+    return failure("Jenis biaya tidak dikenal.", {
+      feeVariant: "Pilih jenis biaya.",
+    });
+  }
+
+  let env;
+  try {
+    env = getServerEnv();
+  } catch (error) {
+    console.error("report.config_invalid", { message: String(error) });
+    return failure("Pengiriman laporan belum siap. Coba lagi nanti.");
+  }
+
+  const human = await checkHuman({
+    token: readTurnstileToken(formData),
+    secret: env.TURNSTILE_SECRET_KEY,
+    nodeEnv: process.env.NODE_ENV,
+  });
+  if (!human) {
+    return failure("Verifikasi anti-spam gagal. Selesaikan lalu kirim lagi.");
+  }
+
+  const salt = resolveSalt(env.RATE_LIMIT_SALT, process.env.NODE_ENV);
+  if (salt === null) {
+    console.error("report.config_invalid", { message: "RATE_LIMIT_SALT" });
+    return failure("Pengiriman laporan belum siap. Coba lagi nanti.");
+  }
+
+  const client = createAdminClient();
+  const ipHash = await hashClient(readClientIp(await headers()), salt);
+  if (!(await consumeReportQuota(client, ipHash))) {
+    return failure(
+      "Terlalu banyak laporan dari jaringan ini. Coba lagi dalam satu jam.",
+    );
+  }
+
+  try {
+    await insertReport(client, parsed.data, officialFeeIdr);
+  } catch (error) {
+    const code = error instanceof ReportInsertError ? error.code : undefined;
+    console.error("report.insert_failed", { code });
+    if (code === FOREIGN_KEY_VIOLATION) {
+      return failure("Kantor yang dipilih tidak melayani layanan ini.", {
+        officeId: "Pilih kantor yang melayani layanan ini.",
+      });
+    }
+    return failure("Laporan belum tersimpan. Coba kirim lagi.");
+  }
+
+  return { status: "success" };
+}

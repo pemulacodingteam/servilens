@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowCore — Enterprise Workflow Automation Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --container-max: 1120px;
+      --page-px: 24px;
+      --bg-white: #ffffff;
+      --bg-black: #000000;
+      --bg-dark-card: #08080a;
+      --bg-dark-elevated: #111114;
+      --bg-light-surface: #f7f7f8;
+      --text-primary: #0f0f11;
+      --text-secondary: #5a5a62;
+      --text-muted: #84848e;
+      --text-white: #ffffff;
+      --text-white-muted: #9a9aa4;
+      --border-light: #e7e7ea;
+      --border-dark: #1d1d22;
+      --accent-blue: #2563eb;
+      --accent-blue-bright: #3b82f6;
+      --accent-blue-dark: #1d4ed8;
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background-color: var(--bg-white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--page-px);
+      padding-right: var(--page-px);
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .announcement-bar span {
+      color: #a1a1aa;
+      margin-right: 4px;
+    }
+
+    .announcement-bar strong {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid #f0f0f2;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 4px);
+      grid-template-rows: repeat(3, 4px);
+      gap: 2px;
+      align-content: center;
+      justify-content: center;
+    }
+
+    .brand-mark i {
+      display: block;
+      width: 4px;
+      height: 4px;
+      background-color: currentColor;
+      border-radius: 1px;
+    }
+
+    .brand-mark i.muted {
+      opacity: 0.25;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4b4b53;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .header-cta {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      border: 1px solid var(--bg-black);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border-radius: 3px;
+      transition: opacity 150ms ease;
+    }
+
+    .header-cta:hover {
+      opacity: 0.88;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 6px 8px;
+      color: var(--text-primary);
+    }
+
+    /* Section Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dark {
+      color: #a1a1aa;
+    }
+
+    .eyebrow-icon {
+      width: 12px;
+      height: 12px;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    /* Typography */
+    .serif-h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(44px, 5.2vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .serif-h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(32px, 3.6vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .serif-h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(28px, 2.8vw, 36px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-white);
+      color: var(--text-primary);
+      border: 1px solid #d4d4d8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 3px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-outline:hover {
+      background-color: #f4f4f5;
+      border-color: #a1a1aa;
+    }
+
+    .btn-solid-black {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      border: 1px solid var(--bg-black);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 3px;
+      transition: opacity 150ms ease;
+    }
+
+    .btn-solid-black:hover {
+      opacity: 0.88;
+    }
+
+    .btn-solid-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-white);
+      color: var(--text-primary);
+      border: 1px solid var(--bg-white);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 3px;
+    }
+
+    .btn-dark-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--text-white);
+      border: 1px solid #3f3f46;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border-radius: 3px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 58px 0 32px;
+      text-align: center;
+      background-color: var(--bg-white);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #52525b;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-icon {
+      width: 14px;
+      height: 14px;
+      background-color: #f97316;
+      color: #ffffff;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .hero-title {
+      max-width: 660px;
+      margin: 0 auto 16px;
+    }
+
+    .hero-subtitle {
+      max-width: 440px;
+      margin: 0 auto 24px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .hero-visual-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Vibrant Blue Textured Surface */
+    .blue-canvas {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, #60a5fa 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, #93c5fd 0%, transparent 42%),
+        radial-gradient(circle at 70% 85%, #1d4ed8 0%, transparent 55%),
+        linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+    }
+
+    .blue-canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 12px 12px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .hero-ui-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 6px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+      padding: 18px;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .hero-ui-title {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #52525b;
+      margin-bottom: 10px;
+    }
+
+    .hero-ui-input-box {
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      padding: 10px 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      min-height: 60px;
+      margin-bottom: 14px;
+    }
+
+    .hero-ui-input-text {
+      font-size: 13px;
+      color: #18181b;
+      align-self: flex-start;
+    }
+
+    .hero-ui-send-btn {
+      width: 24px;
+      height: 24px;
+      background: #09090b;
+      color: #ffffff;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+    }
+
+    .hero-ui-actions-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #71717a;
+      margin-bottom: 8px;
+    }
+
+    .hero-ui-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-ui-action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid #ececee;
+      border-radius: 4px;
+      background: #fafafa;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #27272a;
+    }
+
+    .hero-ui-action-row.active {
+      border-color: #2563eb;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    .mini-badge {
+      width: 16px;
+      height: 16px;
+      background: #09090b;
+      color: #ffffff;
+      border-radius: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-portrait-card {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      min-height: 390px;
+      background-color: #1e293b;
+    }
+
+    .hero-portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-portrait-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(220, 38, 38, 0.24) 0%, rgba(37, 99, 235, 0.22) 100%);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    /* Logo Strip */
+    .logo-strip {
+      padding: 46px 0 58px;
+      background-color: var(--bg-white);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .partner-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #18181b;
+    }
+
+    .partner-logo.faded {
+      opacity: 0.35;
+    }
+
+    /* Problem Section (Dark) */
+    .problem-section {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      padding: 96px 0 104px;
+      text-align: center;
+    }
+
+    .problem-title {
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+
+    .problem-card {
+      background-color: #060608;
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 24px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .problem-icon-box {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #1e293b;
+      background: radial-gradient(circle at center, rgba(37, 99, 235, 0.16), transparent 70%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #60a5fa;
+    }
+
+    .problem-card-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 400;
+      color: var(--text-white);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    /* Solution Section */
+    .solution-section {
+      background-color: var(--bg-white);
+      padding: 100px 0 60px;
+    }
+
+    .solution-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 76px;
+    }
+
+    .feature-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 84px;
+    }
+
+    .feature-row {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .feature-row.reverse .feature-copy {
+      order: 2;
+    }
+
+    .feature-row.reverse .feature-visual {
+      order: 1;
+    }
+
+    .feature-copy {
+      max-width: 430px;
+    }
+
+    .feature-copy p {
+      margin: 14px 0 22px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #3f3f46;
+    }
+
+    .feature-list li svg {
+      width: 13px;
+      height: 13px;
+      color: #71717a;
+      flex-shrink: 0;
+    }
+
+    .feature-visual .blue-canvas {
+      aspect-ratio: 1.15 / 1;
+      padding: 32px;
+    }
+
+    /* UI Mockup 1: Support Flow Card */
+    .mockup-support-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24);
+      padding: 16px;
+      font-size: 11px;
+    }
+
+    .mockup-card-head {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #71717a;
+      text-transform: uppercase;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f1f4;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-bubble-bot {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chat-bubble-text {
+      background: #f4f4f5;
+      padding: 8px 10px;
+      border-radius: 5px;
+      color: #27272a;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .chat-bubble-user {
+      background: #09090b;
+      color: #ffffff;
+      padding: 9px 12px;
+      border-radius: 5px;
+      font-size: 11px;
+      margin-left: auto;
+      max-width: 78%;
+      margin-bottom: 10px;
+    }
+
+    .chat-status-box {
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      background: #fafafa;
+      font-size: 10px;
+      color: #52525b;
+    }
+
+    .chat-status-box strong {
+      display: block;
+      color: #18181b;
+      margin-bottom: 4px;
+    }
+
+    .chat-input-bar {
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #a1a1aa;
+      font-size: 10px;
+    }
+
+    /* UI Mockup 2: Workflow Running Card */
+    .mockup-workflow-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 6px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24);
+      padding: 18px;
+    }
+
+    .wf-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 12px 0 16px;
+    }
+
+    .wf-step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid #ececee;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #3f3f46;
+      background: #ffffff;
+    }
+
+    .wf-step-item.done {
+      border-color: #dbeafe;
+      background: #f8fbff;
+      color: #18181b;
+    }
+
+    .wf-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+
+    .wf-dot.blue {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .wf-dot.spin {
+      border: 2px solid #bfdbfe;
+      border-top-color: #2563eb;
+    }
+
+    .wf-dot.idle {
+      border: 1.5px solid #d4d4d8;
+    }
+
+    .wf-progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #71717a;
+      margin-bottom: 6px;
+    }
+
+    .wf-progress-track {
+      height: 5px;
+      background: #e4e4e7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .wf-progress-fill {
+      width: 36%;
+      height: 100%;
+      background: #2563eb;
+      border-radius: 99px;
+    }
+
+    /* UI Mockup 3: Analytics Card */
+    .mockup-analytics-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 350px;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24);
+      padding: 18px;
+    }
+
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-mini-val {
+      font-size: 16px;
+      font-weight: 600;
+      color: #09090b;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-mini-lbl {
+      font-size: 9px;
+      color: #71717a;
+    }
+
+    .bar-chart-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 68px;
+      padding: 8px 0 6px;
+      border-bottom: 1px solid #f1f1f4;
+      margin-bottom: 8px;
+    }
+
+    .bar-col {
+      flex: 1;
+      background: #bfdbfe;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .bar-col.highlight {
+      background: #2563eb;
+    }
+
+    .analytics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .analytics-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #3f3f46;
+      padding: 4px 0;
+    }
+
+    .analytics-row-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot-blue {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+
+    /* ROI Section */
+    .roi-section {
+      padding: 72px 0 96px;
+      background-color: var(--bg-white);
+    }
+
+    .roi-header {
+      margin-bottom: 36px;
+    }
+
+    .roi-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      background-color: var(--bg-white);
+    }
+
+    .roi-left {
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+    }
+
+    .roi-stats-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 36px 32px 16px;
+    }
+
+    .roi-big-num {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 1;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .roi-caption {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .roi-chart-wrap {
+      width: 100%;
+      height: 190px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .roi-right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .roi-right-top {
+      padding: 36px 32px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .roi-right-top h4 {
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 0 0 10px;
+      color: var(--text-primary);
+      max-width: 340px;
+    }
+
+    .roi-right-top p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 380px;
+    }
+
+    .roi-right-bottom {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* Capabilities Section (Dark) */
+    .capabilities-section {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      padding: 96px 0 84px;
+    }
+
+    .capabilities-header {
+      max-width: 580px;
+      margin-bottom: 52px;
+    }
+
+    .cap-grid-top {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .cap-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .cap-card {
+      background-color: #050507;
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cap-visual {
+      height: 164px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      background: radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.12) 0%, rgba(10, 10, 14, 0) 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cap-card h3 {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0 0 8px;
+      color: var(--text-white);
+    }
+
+    .cap-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-white-muted);
+    }
+
+    .cap-schematic-box {
+      border: 1px solid #27272f;
+      background: #0b0b0f;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 10px;
+      color: #d4d4d8;
+      width: 210px;
+    }
+
+    .cap-node-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border: 1px solid #222229;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      background: #101015;
+    }
+
+    .cap-node-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cap-integrations-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .int-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #23232b;
+      background: #0d0d12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a1a1aa;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .int-tile.center {
+      width: 48px;
+      height: 48px;
+      border-color: #2563eb;
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .cap-marquee-wrap {
+      margin-top: 56px;
+      border-top: 1px solid #16161a;
+      border-bottom: 1px solid #16161a;
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .cap-marquee-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      white-space: nowrap;
+      font-size: 11px;
+      color: #71717a;
+    }
+
+    .cap-marquee-row span.bright {
+      color: #d4d4d8;
+    }
+
+    /* Industry Section */
+    .industry-section {
+      background-color: var(--bg-white);
+      padding: 96px 0;
+    }
+
+    .industry-header {
+      margin-bottom: 44px;
+    }
+
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .industry-card {
+      border: 1px solid var(--border-light);
+      border-radius: 3px;
+      padding: 28px 24px;
+      background: var(--bg-white);
+    }
+
+    .industry-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .industry-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--text-primary);
+    }
+
+    .industry-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Testimonials Section (Dark) */
+    .testimonials-section {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      padding: 96px 0 104px;
+    }
+
+    .testimonials-header {
+      margin-bottom: 36px;
+    }
+
+    .case-study-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+    }
+
+    .testimonial-box {
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #050507;
+    }
+
+    .testimonial-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .testimonial-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border-dark);
+      padding: 16px;
+      color: #52525b;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .testimonial-tab:last-child {
+      border-right: none;
+    }
+
+    .testimonial-tab.active {
+      color: #ffffff;
+      background: #0c0c10;
+    }
+
+    .testimonial-tab.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-blue);
+    }
+
+    .testimonial-body {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 0.9fr;
+      min-height: 360px;
+    }
+
+    .testimonial-visual-col {
+      padding: 20px;
+      border-right: 1px solid var(--border-dark);
+    }
+
+    .testimonial-brand-tile {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      border-radius: 3px;
+      background:
+        radial-gradient(circle at 25% 25%, #60a5fa 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #1e3a8a 0%, transparent 50%),
+        linear-gradient(135deg, #0f172a 0%, #2563eb 55%, #60a5fa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .testimonial-metric-col {
+      padding: 28px 28px;
+      border-right: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testimonial-headline {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--text-white);
+      margin: 0;
+    }
+
+    .testimonial-stat-num {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      line-height: 1;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .testimonial-stat-lbl {
+      font-size: 11px;
+      color: var(--text-white-muted);
+    }
+
+    .testimonial-quote-col {
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testimonial-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .testimonial-quote-text {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #d4d4d8;
+      margin: 0 0 18px;
+    }
+
+    .testimonial-author-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .testimonial-author-role {
+      font-size: 10px;
+      color: #71717a;
+    }
+
+    /* Compliance Section */
+    .compliance-section {
+      background-color: var(--bg-white);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.6fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .compliance-badges {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .cert-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+    }
+
+    .compliance-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-light);
+    }
+
+    .compliance-card {
+      padding: 24px 20px;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 210px;
+    }
+
+    .compliance-card:last-child {
+      border-right: none;
+    }
+
+    .compliance-icon-box {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border-light);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #52525b;
+      margin-bottom: 36px;
+    }
+
+    .compliance-card h4 {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 8px;
+      color: var(--text-primary);
+    }
+
+    .compliance-card p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background-color: var(--bg-white);
+      padding: 96px 0;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.65fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .faq-subcopy {
+      margin: 28px 0 18px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 240px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 28px 18px 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .faq-item.open .faq-panel {
+      display: block;
+    }
+
+    .faq-icon {
+      font-size: 16px;
+      color: #52525b;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    /* Final CTA & Footer (Dark) */
+    .site-footer {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      padding-top: 84px;
+    }
+
+    .footer-cta-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid #18181b;
+    }
+
+    .footer-cta-right {
+      max-width: 400px;
+    }
+
+    .footer-cta-right p {
+      margin: 0 0 18px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-white-muted);
+    }
+
+    .footer-cta-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-main-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding: 64px 0 48px;
+    }
+
+    .footer-brand-name {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand-desc {
+      font-size: 11px;
+      line-height: 1.55;
+      color: #71717a;
+      max-width: 240px;
+    }
+
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #52525b;
+      margin-bottom: 14px;
+    }
+
+    .footer-link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-link-list a {
+      font-size: 12px;
+      color: #d4d4d8;
+      transition: color 150ms ease;
+    }
+
+    .footer-link-list a:hover {
+      color: #ffffff;
+    }
+
+    .footer-copyright {
+      font-size: 11px;
+      color: #71717a;
+      padding: 16px 0 36px;
+    }
+
+    .footer-copyright strong {
+      color: #d4d4d8;
+      font-weight: 500;
+    }
+
+    .footer-giant-wordmark {
+      width: 100%;
+      overflow: hidden;
+      padding-bottom: 18px;
+      user-select: none;
+    }
+
+    .dotted-wordmark-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-visual-grid,
+      .feature-row,
+      .roi-bento,
+      .compliance-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-row.reverse .feature-copy,
+      .feature-row.reverse .feature-visual {
+        order: initial;
+      }
+
+      .feature-copy {
+        max-width: 100%;
+      }
+
+      .roi-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .problem-grid,
+      .cap-grid-top,
+      .industry-grid,
+      .compliance-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonial-body {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-visual-col,
+      .testimonial-metric-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .footer-main-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .header-cta {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .site-header.nav-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 16px 24px 20px;
+        border-bottom: 1px solid var(--border-light);
+        gap: 14px;
+      }
+
+      .problem-grid,
+      .cap-grid-top,
+      .cap-grid-bottom,
+      .industry-grid,
+      .compliance-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .compliance-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+        min-height: auto;
+      }
+
+      .compliance-card:last-child {
+        border-bottom: none;
+      }
+
+      .testimonial-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-cta-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>FlowCore Raises $5M+ Seed to Build the Future</span>
+    <strong>&rarr;</strong>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#" class="brand-logo" aria-label="FlowCore Home">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i class="muted"></i><i></i>
+            <i class="muted"></i><i></i><i class="muted"></i>
+            <i></i><i class="muted"></i><i></i>
+          </span>
+          <span>FlowCore</span>
+        </a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#solution">Product</a></li>
+            <li><a href="#testimonials">Case Study</a></li>
+            <li><a href="#roi">Pricing</a></li>
+            <li>
+              <a href="#compliance">
+                Company
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <a href="#footer-cta" class="header-cta">Get Started</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="hero-badge-icon">V</span>
+          <span>Backed by Venture Lab</span>
+        </div>
+
+        <h1 class="serif-h1 hero-title">
+          Turn Your Core Product Into a<br>Platform That Scales
+        </h1>
+
+        <p class="hero-subtitle">
+          Create automated workflows that understand context, organize processes, and execute tasks reliably across your operations.
+        </p>
+
+        <div class="btn-row">
+          <a href="#footer-cta" class="btn-outline">Talk to Sales</a>
+          <a href="#solution" class="btn-solid-black">&rarr; Start for Free</a>
+        </div>
+
+        <div class="hero-visual-grid">
+          <div class="blue-canvas">
+            <div class="hero-ui-card">
+              <div class="hero-ui-title">Automate Tasks with Workflow</div>
+              <div class="hero-ui-input-box">
+                <span class="hero-ui-input-text">How</span>
+                <button class="hero-ui-send-btn" type="button" aria-label="Submit">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+              <div class="hero-ui-actions-label">ACTIONS</div>
+              <div class="hero-ui-action-list">
+                <div class="hero-ui-action-row active">
+                  <span class="mini-badge">A</span>
+                  <span>SALES LEAD QUALIFIER</span>
+                </div>
+                <div class="hero-ui-action-row">
+                  <span class="mini-badge">A</span>
+                  <span>DATA ANALYST MODULE</span>
+                </div>
+                <div class="hero-ui-action-row">
+                  <span class="mini-badge">A</span>
+                  <span>EMAIL RESPONDER</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-portrait-card">
+            <img
+              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80"
+              alt="Portrait of operations leader"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Logo Strip -->
+    <section class="logo-strip" aria-label="Partner companies">
+      <div class="container">
+        <div class="logo-row">
+          <div class="partner-logo faded">lumina</div>
+          <div class="partner-logo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <span>CraftGrid</span>
+          </div>
+          <div class="partner-logo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg>
+            <span>PulseNet</span>
+          </div>
+          <div class="partner-logo">
+            <span>swiftly</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9V3z"/></svg>
+          </div>
+          <div class="partner-logo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Zenith</span>
+          </div>
+          <div class="partner-logo faded">lumina</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+      <div class="container">
+        <div class="eyebrow eyebrow-dark">
+          <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>The Problem</span>
+        </div>
+
+        <h2 class="serif-h2 problem-title">
+          Most Organizations Operate with<br>Broken Data Pipelines, Siloed Teams,<br>and Outdated Workflows.
+        </h2>
+
+        <div class="problem-grid">
+          <article class="problem-card">
+            <div class="problem-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="problem-card-title">No Unified Task Layer</h3>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </div>
+            <h3 class="problem-card-title">Time-Consuming Tasks</h3>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="problem-card-title">Zero Process Visibility</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section" id="solution">
+      <div class="container">
+        <div class="solution-header">
+          <div class="eyebrow">
+            <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.8 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
+            <span>The Solution</span>
+          </div>
+          <h2 class="serif-h2">
+            Streamline Development, Reduce<br>Errors, and Increase Deployment<br>Speed by 10x with Enterprise-Grade<br>Workflow Infrastructure
+          </h2>
+        </div>
+
+        <div class="feature-rows">
+          <!-- Row 1 -->
+          <div class="feature-row">
+            <div class="feature-copy">
+              <div class="eyebrow">
+                <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+                <span>Workflow Builder</span>
+              </div>
+              <h3 class="serif-h3">Build and Deploy Flows<br>in Minutes</h3>
+              <p>Design intelligent workflows with a visual builder — no coding required. Define triggers, actions, and logic with an intuitive drag-and-drop interface.</p>
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>Visual no-code flow builder</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>Pre-built workflow templates</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>One-click deployment to production</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-visual">
+              <div class="blue-canvas">
+                <div class="mockup-support-card">
+                  <div class="mockup-card-head">
+                    <span>Support Module</span>
+                    <span>Active</span>
+                  </div>
+                  <div class="chat-bubble-bot">
+                    <span class="mini-badge">F</span>
+                    <div class="chat-bubble-text">Hello! Describe the workflow you want to build.</div>
+                  </div>
+                  <div class="chat-bubble-user">Handle customer order updates and returns</div>
+                  <div class="chat-status-box">
+                    <strong>Updates &amp; returns workflow</strong>
+                    Check order recommendations<br>
+                    Update order status<br>
+                    Resolved automatically
+                  </div>
+                  <div class="chat-input-bar">
+                    <span>Describe your workflow...</span>
+                    <span class="mini-badge">&rarr;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="feature-row reverse">
+            <div class="feature-copy">
+              <div class="eyebrow">
+                <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Workflow Automation</span>
+              </div>
+              <h3 class="serif-h3">Automate Complex Multi-<br>Step Workflows</h3>
+              <p>Deploy automated systems that understand your business context, coordinate complex workflows, and execute tasks with precision.</p>
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>Automated workflow orchestration</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>Context-aware task execution</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>Enterprise-grade reliability</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-visual">
+              <div class="blue-canvas">
+                <div class="mockup-workflow-card">
+                  <div class="mockup-card-head">
+                    <span>Workflow : Running</span>
+                    <span>Lead Enrichment</span>
+                  </div>
+                  <div class="wf-step-list">
+                    <div class="wf-step-item done">
+                      <span class="wf-dot blue">&#10003;</span>
+                      <span>Trigger: New Lead</span>
+                    </div>
+                    <div class="wf-step-item done">
+                      <span class="wf-dot spin"></span>
+                      <span>Enrich lead data via API</span>
+                    </div>
+                    <div class="wf-step-item">
+                      <span class="wf-dot idle"></span>
+                      <span>Score &amp; qualify lead</span>
+                    </div>
+                    <div class="wf-step-item">
+                      <span class="wf-dot idle"></span>
+                      <span>Route to sales team</span>
+                    </div>
+                    <div class="wf-step-item">
+                      <span class="wf-dot idle"></span>
+                      <span>Log activity to CRM</span>
+                    </div>
+                  </div>
+                  <div class="wf-progress-row">
+                    <span>PROGRESS</span>
+                    <span>36%</span>
+                  </div>
+                  <div class="wf-progress-track">
+                    <div class="wf-progress-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="feature-row">
+            <div class="feature-copy">
+              <div class="eyebrow">
+                <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span>Analytics &amp; Insights</span>
+              </div>
+              <h3 class="serif-h3">Monitor Performance<br>in Real Time</h3>
+              <p>Track performance metrics, identify bottlenecks, and optimize workflow efficiency with real-time analytics.</p>
+              <ul class="feature-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>Real-time performance monitoring</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>Automated bottleneck detection</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  <span>Predictive analytics insights</span>
+                </li>
+              </ul>
+            </div>
+            <div class="feature-visual">
+              <div class="blue-canvas">
+                <div class="mockup-analytics-card">
+                  <div class="mockup-card-head">
+                    <span>Analytics Overview</span>
+                    <span>Last 30d</span>
+                  </div>
+                  <div class="kpi-mini-grid">
+                    <div>
+                      <div class="kpi-mini-val">1,247</div>
+                      <div class="kpi-mini-lbl">Tasks Today</div>
+                    </div>
+                    <div>
+                      <div class="kpi-mini-val">98.4%</div>
+                      <div class="kpi-mini-lbl">Success Rate</div>
+                    </div>
+                    <div>
+                      <div class="kpi-mini-val">1.2s</div>
+                      <div class="kpi-mini-lbl">Avg Duration</div>
+                    </div>
+                  </div>
+                  <div class="bar-chart-box">
+                    <div class="bar-col" style="height: 36%;"></div>
+                    <div class="bar-col" style="height: 44%;"></div>
+                    <div class="bar-col" style="height: 55%;"></div>
+                    <div class="bar-col" style="height: 48%;"></div>
+                    <div class="bar-col" style="height: 62%;"></div>
+                    <div class="bar-col" style="height: 58%;"></div>
+                    <div class="bar-col" style="height: 74%;"></div>
+                    <div class="bar-col" style="height: 68%;"></div>
+                    <div class="bar-col" style="height: 82%;"></div>
+                    <div class="bar-col" style="height: 88%;"></div>
+                    <div class="bar-col highlight" style="height: 96%;"></div>
+                  </div>
+                  <div class="kpi-mini-lbl">Task Volume - Last 12 Months</div>
+                  <div class="analytics-list">
+                    <div class="analytics-row">
+                      <span class="analytics-row-left"><span class="dot-blue"></span>Research Flow</span>
+                      <span>342 tasks</span>
+                    </div>
+                    <div class="analytics-row">
+                      <span class="analytics-row-left"><span class="dot-blue"></span>Support Flow</span>
+                      <span>289 tasks</span>
+                    </div>
+                    <div class="analytics-row">
+                      <span class="analytics-row-left"><span class="dot-blue"></span>Analysis Flow</span>
+                      <span>156 tasks</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROI Section -->
+    <section class="roi-section" id="roi">
+      <div class="container">
+        <div class="roi-header">
+          <div class="eyebrow">
+            <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            <span>ROI</span>
+          </div>
+          <h2 class="serif-h2">Impact You Can Measure</h2>
+        </div>
+
+        <div class="roi-bento">
+          <div class="roi-left">
+            <div class="roi-stats-top">
+              <div>
+                <div class="roi-big-num">10x</div>
+                <div class="roi-caption">Faster workflow execution</div>
+              </div>
+              <div>
+                <div class="roi-big-num">80%</div>
+                <div class="roi-caption">Reduction in repetitive tasks</div>
+              </div>
+            </div>
+            <div class="roi-chart-wrap">
+              <svg viewBox="0 0 500 180" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="roiGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,165 C70,158 110,145 170,132 C240,115 290,95 360,62 C420,38 465,18 500,8 L500,180 L0,180 Z" fill="url(#roiGrad)"/>
+                <path d="M0,165 C70,158 110,145 170,132 C240,115 290,95 360,62 C420,38 465,18 500,8" fill="none" stroke="#2563eb" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="roi-right">
+            <div class="roi-right-top">
+              <h4>Automate your most complex, high-impact multi-step workflows</h4>
+              <p>Streamline multi-step processes, reduce manual effort, and improve consistency across your operations with real-time execution and control.</p>
+            </div>
+            <div class="roi-right-bottom">
+              <div class="roi-big-num">97.9%</div>
+              <div class="roi-caption">Reliable task completion across workflows.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Section (Dark) -->
+    <section class="capabilities-section">
+      <div class="container">
+        <div class="capabilities-header">
+          <div class="eyebrow eyebrow-dark">
+            <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Capabilities</span>
+          </div>
+          <h2 class="serif-h2">
+            Discover How Smart Flows Automate Real Business Workflows and Deliver Measurable Results
+          </h2>
+        </div>
+
+        <div class="cap-grid-top">
+          <article class="cap-card">
+            <div class="cap-visual">
+              <div class="cap-schematic-box" style="text-align:center;">
+                <div style="color:#60a5fa; font-weight:600; margin-bottom:6px;">DATA LAYER</div>
+                <div style="border:1px solid #27272f; padding:6px; border-radius:4px; background:#07070a;">Postgres &bull; Warehouse &bull; API</div>
+              </div>
+            </div>
+            <div>
+              <h3>Data Source</h3>
+              <p>Pull live data from any source — databases, APIs, or cloud storage — and give your workflows a unified, always-current data layer.</p>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-visual">
+              <div class="cap-schematic-box">
+                <div class="cap-node-row"><span>TRIGGER: Webhook</span><span style="color:#60a5fa;">&bull;</span></div>
+                <div class="cap-node-row"><span>ANALYZE: Process Data</span><span style="color:#60a5fa;">&bull;</span></div>
+                <div class="cap-node-row"><span>ACTION: Send Response</span><span style="color:#22c55e;">&bull;</span></div>
+              </div>
+            </div>
+            <div>
+              <h3>Visual Flow Build</h3>
+              <p>Design and configure flows visually — no code needed. Set triggers, define logic, and deploy production-ready systems in minutes.</p>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-visual">
+              <div class="cap-schematic-box">
+                <div class="cap-node-row"><span>Meeting Scheduled</span><span style="color:#22c55e;">&#10003;</span></div>
+                <div class="cap-node-row"><span>Read Context</span><span style="color:#22c55e;">&#10003;</span></div>
+                <div class="cap-node-row"><span>Send Notification</span><span style="color:#22c55e;">&#10003;</span></div>
+                <div class="cap-node-row"><span>Create Followup</span><span style="color:#60a5fa;">&bull;</span></div>
+              </div>
+            </div>
+            <div>
+              <h3>Workflow Orchestration</h3>
+              <p>Automate multi-step business processes end-to-end. Your flows handle sequencing, error recovery, and handoffs so your team stays focused.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cap-grid-bottom">
+          <article class="cap-card">
+            <div class="cap-visual">
+              <div class="cap-schematic-box" style="width:270px; text-align:center;">
+                <div class="cap-node-row" style="justify-content:center; margin-bottom:10px;">Task Input</div>
+                <div class="cap-node-row" style="justify-content:center; border-color:#2563eb; margin-bottom:10px;">Smart Router</div>
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; font-size:9px;">
+                  <div style="border:1px solid #23232b; padding:5px 2px; border-radius:3px;">Engine A</div>
+                  <div style="border:1px solid #23232b; padding:5px 2px; border-radius:3px;">Engine B</div>
+                  <div style="border:1px solid #23232b; padding:5px 2px; border-radius:3px;">Vision</div>
+                  <div style="border:1px solid #23232b; padding:5px 2px; border-radius:3px;">Audio</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3>Multi Model Routing</h3>
+              <p>Route tasks intelligently to the right engine — Model A, Model B, Vision, or Audio — based on task type and performance goals.</p>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-visual">
+              <div class="cap-integrations-strip">
+                <span class="int-tile">S</span>
+                <span class="int-tile">M</span>
+                <span class="int-tile">D</span>
+                <span class="int-tile center">FC</span>
+                <span class="int-tile">N</span>
+                <span class="int-tile">G</span>
+                <span class="int-tile">A</span>
+              </div>
+            </div>
+            <div>
+              <h3>Integration</h3>
+              <p>Connect FlowCore to the tools your team already uses — CRMs, support desks, and databases — with native integrations in just clicks.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cap-marquee-wrap" aria-hidden="true">
+          <div class="cap-marquee-row">
+            <span>Enhance experience</span>
+            <span>Streamline processes</span>
+            <span>Educate users</span>
+            <span class="bright">Offer support</span>
+            <span>Implement IT support</span>
+            <span>Help customers</span>
+            <span>Resolve issues</span>
+            <span>Provide feedback</span>
+          </div>
+          <div class="cap-marquee-row">
+            <span>Resolve issues</span>
+            <span>Provide feedback</span>
+            <span>Enhance experience</span>
+            <span class="bright">Streamline processes</span>
+            <span>Summarize emails</span>
+            <span>Prepare for calls</span>
+            <span>Implement IT support</span>
+            <span>Help customers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industry Section -->
+    <section class="industry-section">
+      <div class="container">
+        <div class="industry-header">
+          <div class="eyebrow">
+            <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            <span>Industry</span>
+          </div>
+          <h2 class="serif-h2">Solutions Across Every Sector</h2>
+        </div>
+
+        <div class="industry-grid">
+          <article class="industry-card">
+            <div class="industry-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+            </div>
+            <h3>Finance</h3>
+            <p>Automate account inquiries and fraud detection while maintaining SOC 2 compliance.</p>
+          </article>
+
+          <article class="industry-card">
+            <div class="industry-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Healthcare</h3>
+            <p>Patient scheduling, prescription refills, and care coordination with full HIPAA compliance standards.</p>
+          </article>
+
+          <article class="industry-card">
+            <div class="industry-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <h3>E-commerce</h3>
+            <p>Handle order tracking, returns processing, and product recommendations at scale during peak seasons.</p>
+          </article>
+
+          <article class="industry-card">
+            <div class="industry-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>Education</h3>
+            <p>Student enrollment support and course recommendations for learning platforms.</p>
+          </article>
+
+          <article class="industry-card">
+            <div class="industry-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 21V9h6v12"/></svg>
+            </div>
+            <h3>Enterprise</h3>
+            <p>IT helpdesk automation, employee onboarding workflows, and internal project management at scale.</p>
+          </article>
+
+          <article class="industry-card">
+            <div class="industry-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Insurance</h3>
+            <p>Claims status updates, policy inquiries, and document collection with secure data handling protocols.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section (Dark) -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="testimonials-header">
+          <div class="eyebrow eyebrow-dark">
+            <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Testimonials</span>
+          </div>
+          <h2 class="serif-h2">What People Are Saying</h2>
+          <a href="#footer-cta" class="case-study-link">&rarr; See All Case Studies</a>
+        </div>
+
+        <div class="testimonial-box">
+          <div class="testimonial-tabs" role="tablist">
+            <button class="testimonial-tab active" data-tab="0" role="tab" aria-selected="true">Zenith</button>
+            <button class="testimonial-tab" data-tab="1" role="tab" aria-selected="false">Lumina</button>
+            <button class="testimonial-tab" data-tab="2" role="tab" aria-selected="false">CraftGrid</button>
+            <button class="testimonial-tab" data-tab="3" role="tab" aria-selected="false">PulseNet</button>
+          </div>
+
+          <div class="testimonial-body" id="testimonialContent">
+            <div class="testimonial-visual-col">
+              <div class="testimonial-brand-tile" id="tBrandLogo">Zenith</div>
+            </div>
+
+            <div class="testimonial-metric-col">
+              <p class="testimonial-headline" id="tHeadline">
+                The orchestration layer simplifies complex workflows and makes easier to manage.
+              </p>
+              <div>
+                <div class="testimonial-stat-num" id="tStatNum">85%</div>
+                <div class="testimonial-stat-lbl" id="tStatLbl">Reduction in manual work</div>
+              </div>
+            </div>
+
+            <div class="testimonial-quote-col">
+              <div class="testimonial-avatar">
+                <img
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
+                  alt="Customer portrait"
+                >
+              </div>
+              <div>
+                <p class="testimonial-quote-text" id="tQuote">
+                  "FlowCore brings much-needed structure to automation workflows. The orchestration layer makes complex systems easier to understand, manage efficiently, and scale without breaking."
+                </p>
+                <div class="testimonial-author-name" id="tAuthor">Daniel Ward</div>
+                <div class="testimonial-author-role" id="tRole">Head of Partnership</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section class="compliance-section" id="compliance">
+      <div class="container">
+        <div class="compliance-grid">
+          <div>
+            <div class="eyebrow">
+              <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Compliance</span>
+            </div>
+            <h2 class="serif-h2">Enterprise-Grade<br>Security Standards</h2>
+            <div class="compliance-badges">
+              <div class="cert-circle">SOC 2</div>
+              <div class="cert-circle">GDPR</div>
+              <div class="cert-circle">HIPAA</div>
+            </div>
+          </div>
+
+          <div class="compliance-cards">
+            <article class="compliance-card">
+              <div class="compliance-icon-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <h4>End-to-End Encryption</h4>
+                <p>All data encrypted in transit and at rest using AES-256</p>
+              </div>
+            </article>
+
+            <article class="compliance-card">
+              <div class="compliance-icon-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <h4>Zero Data Retention</h4>
+                <p>Your data is never stored or used for external training</p>
+              </div>
+            </article>
+
+            <article class="compliance-card">
+              <div class="compliance-icon-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <h4>Private Deployment</h4>
+                <p>Deploy in your own VPC for complete data sovereignty</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="faq-grid">
+          <div>
+            <div class="eyebrow">
+              <svg class="eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>FAQs</span>
+            </div>
+            <h2 class="serif-h2">Have questions?<br>Find answers.</h2>
+            <p class="faq-subcopy">
+              Have more questions?<br>Reach out to our friendly support team.
+            </p>
+            <a href="#footer-cta" class="btn-outline">&rarr; Talk to Sales</a>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+              <button class="faq-trigger" type="button" aria-expanded="true">
+                <span>What Exactly Is an Automated Flow?</span>
+                <span class="faq-icon">&times;</span>
+              </button>
+              <div class="faq-panel">
+                An Automated Flow is more than just a script; it is a system designed to perform tasks autonomously. While a basic rule handles simple conditions, an automated flow can use tools, query APIs, and execute multi-step workflows (like booking a meeting or updating a CRM) to achieve a specific goal.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>What Tools Can the Workflow Connect To?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                FlowCore integrates natively with major CRMs, databases, REST/GraphQL APIs, messaging suites, and cloud storage providers.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How Do We Measure if the Workflow Is Successful?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Every workflow includes real-time completion rates, execution latency metrics, error logs, and custom conversion milestones.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>What Metrics Can We Use to Evaluate User Satisfaction?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                You can track resolution rate, average handling time, fallback frequency, and post-interaction feedback scores directly in the dashboard.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How Frequently Should We Conduct Performance Reviews?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                We recommend weekly reviews during initial rollout and monthly audits once workflows stabilize in production.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How Long Does It Take to Design and Deploy a Flow?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-panel">
+                Standard workflows using pre-built templates can be configured and deployed in under 30 minutes, while custom enterprise integrations typically take a few days.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Final CTA & Footer -->
+  <footer class="site-footer" id="footer-cta">
+    <div class="container">
+      <div class="footer-cta-row">
+        <h2 class="serif-h2">Ready to Automate<br>your Workflow?</h2>
+        <div class="footer-cta-right">
+          <p>Join leading enterprises using FlowCore to scale operations, reduce costs, and deliver results faster than ever before.</p>
+          <div class="footer-cta-btns">
+            <a href="#footer-cta" class="btn-solid-white">Talk to Sales</a>
+            <a href="#roi" class="btn-dark-outline">View Pricing</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-main-grid">
+        <div>
+          <div class="footer-brand-name">FlowCore</div>
+          <p class="footer-brand-desc">
+            Building the future of automated operations with systems that organize, act, and deliver.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Main</div>
+          <ul class="footer-link-list">
+            <li><a href="#solution">Product</a></li>
+            <li><a href="#compliance">About</a></li>
+            <li><a href="#roi">Pricing</a></li>
+            <li><a href="#testimonials">Case Study</a></li>
+            <li><a href="#solution">Blog</a></li>
+            <li><a href="#footer-cta">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Useful</div>
+          <ul class="footer-link-list">
+            <li><a href="#">Industry</a></li>
+            <li><a href="#">Teams</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#faqList">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Others</div>
+          <ul class="footer-link-list">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Waitlist</a></li>
+            <li><a href="#">404</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Social</div>
+          <ul class="footer-link-list">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">X</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-copyright">
+        &copy; 2026. Design &amp; Developed by <strong>StudioGrid</strong>
+      </div>
+    </div>
+
+    <div class="container footer-giant-wordmark" aria-hidden="true">
+      <svg class="dotted-wordmark-svg" viewBox="0 0 1120 210">
+        <defs>
+          <pattern id="dotMatrixPattern" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="1.8" fill="#4b5563" fill-opacity="0.65"/>
+            <circle cx="7" cy="7" r="1.2" fill="#2563eb" fill-opacity="0.35"/>
+          </pattern>
+        </defs>
+        <text
+          x="50%"
+          y="178"
+          text-anchor="middle"
+          font-family="Inter, sans-serif"
+          font-weight="700"
+          font-size="210"
+          letter-spacing="-8"
+          fill="url(#dotMatrixPattern)"
+        >FlowCore</text>
+      </svg>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const siteHeader = document.getElementById('siteHeader');
+    if (mobileMenuBtn && siteHeader) {
+      mobileMenuBtn.addEventListener('click', () => {
+        siteHeader.classList.toggle('nav-open');
+      });
+    }
+
+    // FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const btn = item.querySelector('.faq-trigger');
+      const icon = item.querySelector('.faq-icon');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach((el) => {
+          el.classList.remove('open');
+          el.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          el.querySelector('.faq-icon').textContent = '+';
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          icon.textContent = '×';
+        }
+      });
+    });
+
+    // Testimonial Tabs
+    const testimonialData = [
+      {
+        brand: 'Zenith',
+        headline: 'The orchestration layer simplifies complex workflows and makes easier to manage.',
+        statNum: '85%',
+        statLbl: 'Reduction in manual work',
+        quote: '"FlowCore brings much-needed structure to automation workflows. The orchestration layer makes complex systems easier to understand, manage efficiently, and scale without breaking."',
+        author: 'Daniel Ward',
+        role: 'Head of Partnership'
+      },
+      {
+        brand: 'Lumina',
+        headline: 'Real-time routing cut our ticket resolution latency across three global regions.',
+        statNum: '4.2x',
+        statLbl: 'Faster response turnaround',
+        quote: '"Deploying automated routing across our support pipeline gave our team immediate visibility and reduced repetitive triage work from day one."',
+        author: 'Sarah Jenkins',
+        role: 'VP of Operations'
+      },
+      {
+        brand: 'CraftGrid',
+        headline: 'Visual workflow building allowed product teams to ship updates without engineering bottlenecks.',
+        statNum: '92%',
+        statLbl: 'Automated task accuracy',
+        quote: '"Our operations managers can now adjust triggers, test logic, and push updates independently while staying within our security boundaries."',
+        author: 'Marcus Chen',
+        role: 'Director of Systems'
+      },
+      {
+        brand: 'PulseNet',
+        headline: 'Unified data connectors eliminated manual CSV transfers between our CRM and billing tools.',
+        statNum: '60h',
+        statLbl: 'Saved per team weekly',
+        quote: '"Connecting our database layer directly into FlowCore removed brittle scripts and gave us reliable audit trails across every workflow."',
+        author: 'Elena Rostova',
+        role: 'Chief of Staff'
+      }
+    ];
+
+    const tabs = document.querySelectorAll('.testimonial-tab');
+    const tBrandLogo = document.getElementById('tBrandLogo');
+    const tHeadline = document.getElementById('tHeadline');
+    const tStatNum = document.getElementById('tStatNum');
+    const tStatLbl = document.getElementById('tStatLbl');
+    const tQuote = document.getElementById('tQuote');
+    const tAuthor = document.getElementById('tAuthor');
+    const tRole = document.getElementById('tRole');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = Number(tab.dataset.tab);
+        const item = testimonialData[idx];
+        tabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        tBrandLogo.textContent = item.brand;
+        tHeadline.textContent = item.headline;
+        tStatNum.textContent = item.statNum;
+        tStatLbl.textContent = item.statLbl;
+        tQuote.textContent = item.quote;
+        tAuthor.textContent = item.author;
+        tRole.textContent = item.role;
+      });
+    });
+  </script>
+</body>
+</html>
