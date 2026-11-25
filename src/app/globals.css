@@ -212,19 +212,6 @@
   .decorative-image {
     pointer-events: none;
   }
-
-  /* Memudarkan 4% tepi tiap sisi supaya gambar berlatar terang menyatu dengan
-     latar halaman tanpa terlihat sebagai kotak. */
-  .fade-edges {
-    -webkit-mask-image:
-      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
-      linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
-      linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
-    mask-composite: intersect;
-  }
 }
 
 /* Gerak masuk. Hanya transform dan opacity. Preferensi "kurangi gerak" ditangani

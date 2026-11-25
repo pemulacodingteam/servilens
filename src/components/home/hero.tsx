@@ -96,16 +96,7 @@ export function Hero() {
           </ButtonLink>
         </div>
 
-        <div className="hero-rise mt-10 flex justify-center [animation-delay:260ms]">
-          <ProtectedImage
-            src={ART.heroMain}
-            width={640}
-            height={478}
-            className="fade-edges"
-          />
-        </div>
-
-        <div className="hero-rise blue-canvas isolate mt-8 min-h-[300px] max-md:p-4 md:p-10 [animation-delay:300ms]">
+        <div className="hero-rise blue-canvas isolate mt-12 min-h-[300px] max-md:p-4 md:p-10 [animation-delay:260ms]">
           <CanvasBackdrop />
           <OfficialFeesCard />
         </div>

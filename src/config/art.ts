@@ -3,7 +3,6 @@
 // ilustrasi layanan sudah transparan (latar hijau dari pembuatnya sudah dibuang).
 export const ART = {
   heroBackground: "/images/hero-background.webp",
-  heroMain: "/images/hero-main-visual.webp",
   patternBlue: "/images/pattern-section-blue.webp",
   patternDark: "/images/pattern-section-dark.webp",
   stickerLens: "/images/sticker-01-lens.webp",

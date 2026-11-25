@@ -1,5 +1,9 @@
 # Changelog
 
+## Hero lebih bersih: ilustrasi utama dihapus
+
+- Ilustrasi laptop dan kaca pembesar di hero dihapus karena landing terasa terlalu ramai. Hero kini: label SDG, judul, satu paragraf, dua tombol, lalu kartu biaya resmi di kanvas biru. Berkas `hero-main-visual.webp`, kunci `ART.heroMain`, dan kelas `.fade-edges` (hanya dipakai ilustrasi itu) ikut dihapus. Latar pola hero, stiker, dan pola section tidak diubah. Belum dijalankan oleh AI.
+
 ## Kerapian visual: baris yang menabrak di HP dan token desain
 
 - Perbaikan utama: kartu "Biaya resmi menurut peraturan" di hero. Nama layanan
