@@ -35,6 +35,13 @@ Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
 | FR-008 | Pembatas laju pengiriman laporan per jaringan | Tinggi |
 | FR-009 | Pengerasan basis data (hak bawaan, pemicu tanggal, fungsi terbatas) | Tinggi |
 | FR-007 | Deploy lewat CI, video demo, dokumentasi serah terima | Tinggi |
+| FR-010 | (Dibatalkan) Verifikasi dua langkah untuk admin, dihapus atas keputusan pemilik | - |
+| FR-011 | Pembatas laju masuk admin dan log keamanan | Tinggi |
+| FR-012 | CSP, HSTS, dan cookie sesi admin berumur pendek | Tinggi |
+| FR-013 | Pengelolaan rantai pasok: versi dipatok, pemindai rahasia, audit, Dependabot | Sedang |
+| FR-014 | Halaman kebijakan privasi | Sedang |
+| FR-015 | Proteksi akses gambar (friksi UI, bukan jaminan) | Sedang |
+| FR-016 | Performa sesuai standar Niconsite, terukur dengan Core Web Vitals | Sedang |
 
 ## Rumus Indeks Kejernihan (usulan, belum disepakati)
 Skor kelompok = persen pelapor yang membayar tidak lebih dari tarif resmi.

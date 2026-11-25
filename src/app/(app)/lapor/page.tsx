@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preconnect } from "react-dom";
 import { PageIntro } from "@/components/app/page-intro";
 import { Panel } from "@/components/app/panel";
 import { ReportForm } from "@/components/reports/report-form";
@@ -19,7 +20,11 @@ export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<{ layanan?: string | string[] }> };
 
+// Turnstile dimuat dari origin ini. Preconnect hanya di halaman yang memakainya.
+const TURNSTILE_ORIGIN = "https://challenges.cloudflare.com";
+
 export default async function ReportPage({ searchParams }: Props) {
+  preconnect(TURNSTILE_ORIGIN);
   const { layanan } = await searchParams;
   const initialServiceSlug =
     typeof layanan === "string" && getServiceBySlug(layanan) ? layanan : "";

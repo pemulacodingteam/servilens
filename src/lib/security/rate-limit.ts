@@ -12,10 +12,16 @@ const UNKNOWN_CLIENT = "tidak-diketahui";
 type HeaderReader = { get(name: string): string | null };
 
 // Cloudflare mengisi cf-connecting-ip dan menimpa nilai kiriman klien.
-// x-forwarded-for hanya cadangan untuk pengembangan lokal.
-export function readClientIp(headers: HeaderReader): string {
+// x-forwarded-for hanya cadangan untuk pengembangan lokal: di produksi header
+// itu bisa dipalsukan klien, jadi diabaikan dan pengirim tanpa header
+// Cloudflare berbagi satu kuota.
+export function readClientIp(
+  headers: HeaderReader,
+  nodeEnv?: string,
+): string {
   const direct = headers.get("cf-connecting-ip")?.trim();
   if (direct && isPlausibleIp(direct)) return direct;
+  if (nodeEnv === "production") return UNKNOWN_CLIENT;
 
   const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   if (forwarded && isPlausibleIp(forwarded)) return forwarded;
@@ -58,6 +64,47 @@ export async function consumeReportQuota(
   });
   if (error) {
     console.error("report.quota_failed", { code: error.code });
+    return false;
+  }
+  return data === true;
+}
+
+export type RateLimitRule = {
+  bucket: string;
+  limit: number;
+  windowSeconds: number;
+};
+
+// Masuk admin: longgar per jaringan, ketat per akun. Batas akun sengaja tidak
+// terlalu kecil supaya orang lain tidak mudah mengunci admin dari luar.
+export const LOGIN_IP_RULE: RateLimitRule = {
+  bucket: "login-ip",
+  limit: 20,
+  windowSeconds: 900,
+};
+export const LOGIN_ACCOUNT_RULE: RateLimitRule = {
+  bucket: "login-acct",
+  limit: 10,
+  windowSeconds: 900,
+};
+
+// Gagal tertutup: galat basis data dianggap kuota habis.
+export async function consumeRateLimit(
+  client: SupabaseClient,
+  rule: RateLimitRule,
+  keyHash: string,
+): Promise<boolean> {
+  const { data, error } = await client.rpc("consume_rate_limit", {
+    p_bucket: rule.bucket,
+    p_key_hash: keyHash,
+    p_limit: rule.limit,
+    p_window_seconds: rule.windowSeconds,
+  });
+  if (error) {
+    console.error("rate_limit.failed", {
+      bucket: rule.bucket,
+      code: error.code,
+    });
     return false;
   }
   return data === true;

@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { hashClient, readClientIp, resolveSalt } from "./rate-limit";
+import {
+  consumeRateLimit,
+  hashClient,
+  LOGIN_ACCOUNT_RULE,
+  LOGIN_IP_RULE,
+  readClientIp,
+  resolveSalt,
+} from "./rate-limit";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 function headers(values: Record<string, string>) {
   return { get: (name: string) => values[name.toLowerCase()] ?? null };
@@ -27,6 +35,20 @@ describe("readClientIp", () => {
     expect(readClientIp(headers({ "cf-connecting-ip": "2001:db8::1" }))).toBe(
       "2001:db8::1",
     );
+  });
+
+  it("mengabaikan x-forwarded-for di produksi karena bisa dipalsukan", () => {
+    const spoofed = headers({ "x-forwarded-for": "198.51.100.1" });
+    expect(readClientIp(spoofed, "production")).toBe("tidak-diketahui");
+    expect(
+      readClientIp(
+        headers({
+          "cf-connecting-ip": "203.0.113.7",
+          "x-forwarded-for": "198.51.100.1",
+        }),
+        "production",
+      ),
+    ).toBe("203.0.113.7");
   });
 
   it("menolak nilai yang bukan IP dan jatuh ke penanda tidak dikenal", () => {
@@ -65,5 +87,66 @@ describe("resolveSalt", () => {
 
   it("memberi garam pengembangan di luar produksi", () => {
     expect(resolveSalt(undefined, "development")).not.toBeNull();
+  });
+});
+
+describe("aturan batas masuk admin", () => {
+  it("lebih ketat per akun daripada per jaringan", () => {
+    expect(LOGIN_ACCOUNT_RULE.limit).toBeLessThan(LOGIN_IP_RULE.limit);
+  });
+
+  it("memakai ember yang berbeda dan lolos pola kolom basis data", () => {
+    const buckets = [LOGIN_IP_RULE, LOGIN_ACCOUNT_RULE].map(
+      (rule) => rule.bucket,
+    );
+    expect(new Set(buckets).size).toBe(buckets.length);
+    for (const bucket of buckets) expect(bucket).toMatch(/^[a-z0-9:_-]{1,40}$/);
+  });
+});
+
+function fakeClient(
+  result: { data: unknown; error: { code?: string } | null },
+  calls: unknown[] = [],
+) {
+  return {
+    rpc: (name: string, args: unknown) => {
+      calls.push({ name, args });
+      return Promise.resolve(result);
+    },
+  } as unknown as SupabaseClient;
+}
+
+describe("consumeRateLimit", () => {
+  const hash = "a".repeat(64);
+
+  it("meneruskan ember, batas, dan jendela ke fungsi basis data", async () => {
+    const calls: unknown[] = [];
+    const allowed = await consumeRateLimit(
+      fakeClient({ data: true, error: null }, calls),
+      LOGIN_ACCOUNT_RULE,
+      hash,
+    );
+    expect(allowed).toBe(true);
+    expect(calls).toEqual([
+      {
+        name: "consume_rate_limit",
+        args: {
+          p_bucket: LOGIN_ACCOUNT_RULE.bucket,
+          p_key_hash: hash,
+          p_limit: LOGIN_ACCOUNT_RULE.limit,
+          p_window_seconds: LOGIN_ACCOUNT_RULE.windowSeconds,
+        },
+      },
+    ]);
+  });
+
+  it("menolak bila kuota habis", async () => {
+    const client = fakeClient({ data: false, error: null });
+    expect(await consumeRateLimit(client, LOGIN_IP_RULE, hash)).toBe(false);
+  });
+
+  it("gagal tertutup bila basis data galat", async () => {
+    const client = fakeClient({ data: true, error: { code: "XX000" } });
+    expect(await consumeRateLimit(client, LOGIN_IP_RULE, hash)).toBe(false);
   });
 });

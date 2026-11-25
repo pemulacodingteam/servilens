@@ -1,5 +1,33 @@
 # Changelog
 
+## Animasi landing page dan FAQ
+- Hero: urutan masuk (fade dan naik) per elemen, hanya CSS, sekali putar. Kartu layanan: panah bergeser dan berubah biru saat hover.
+- Scroll reveal (`Reveal`) untuk judul dan isi bagian Masalah (stagger 90 ms), Cara kerja, dan FAQ. Elemen yang sudah terlihat saat dimuat tidak disembunyikan, dan tanpa JavaScript konten tetap tampil.
+- FAQ diganti accordion tombol (`FaqAccordion`): buka tutup halus lewat `grid-template-rows` dan opacity, ikon plus berputar menjadi minus, `aria-expanded`, `aria-controls`, dan panel tertutup `inert`. Satu pertanyaan terbuka sekaligus, yang pertama terbuka awal.
+- Tombol memberi umpan balik tekan (scale 0,98).
+- Semua gerak mati lewat aturan `prefers-reduced-motion: reduce`. Tes baru `motion.test.ts`.
+- Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
+## Hapus MFA, proteksi gambar, dan standar performa
+- Verifikasi dua langkah (TOTP) dihapus atas keputusan pemilik karena merepotkan. Rute `/admin/mfa`, panel pendaftaran, aksi MFA, skema dan aturan batas MFA dihapus. Sesi admin kini cukup email dan kata sandi, tetap wajib terdaftar di `admin_users`. Migrasi tidak diubah (ember `mfa-acct` tidak dipakai lagi dan tidak berbahaya).
+- Proteksi gambar (Niconsite Image Access Protection Standard): komponen `ProtectedImage` dan `LazyProtectedImage` memakai `background-image` dengan `role="img"` dan `aria-label` (atau `aria-hidden` bila dekoratif), overlay transparan, `user-select: none`, `-webkit-user-drag: none`. Semua `next/image` dan `<img>` diganti. CSS global `img` ikut dimatikan drag dan seleksinya. Konteks menu tidak dimatikan.
+- Performa (Niconsite Performance Standard): foto "Cara kerja" dan logo footer dimuat lazy lewat IntersectionObserver, ruang dipesan dengan `aspect-ratio`, format foto dialihkan ke WebP, `prefers-reduced-motion: reduce` dihormati, `preconnect` ke Turnstile hanya di `/lapor`, `public/_headers` untuk cache aset statis tanpa hash. Anggaran dan target di `docs/PERFORMANCE.md`.
+- Tes baru: atribut gambar, larangan `<img>` dan `next/image` di luar komponen terlindungi, aturan CSS, header cache. Tes MFA dihapus dan diganti penjaga sesi.
+- Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
+## Penerapan Niconsite Security Standard
+- Panel admin: verifikasi dua langkah TOTP (kemudian dihapus, lihat entri teratas).
+- Masuk admin dibatasi laju per jaringan dan per akun (hash bergaram), diperiksa sebelum kata sandi. Verifikasi kode dibatasi per akun. Percobaan gagal dan ditolak dicatat ke log tanpa email, kata sandi, atau IP.
+- Cookie sesi admin: Max-Age 3600 detik dan Path `/admin` (sebelumnya mengikuti bawaan pustaka, sekitar 400 hari).
+- Migrasi kelima: tabel `rate_limit_hits`, fungsi `consume_rate_limit`, dan pemicu yang menolak laporan untuk kantor nonaktif. Hak hanya untuk `service_role`.
+- `readClientIp` mengabaikan `x-forwarded-for` di produksi.
+- `next.config.ts`: Content-Security-Policy produksi (masih dengan `'unsafe-inline'`, lihat `docs/SECURITY.md`) dan HSTS satu tahun dengan `includeSubDomains`.
+- Dependensi dipatok ke versi persis (sebelumnya `^`). `package-lock.json` disesuaikan di entri akar saja.
+- `scripts/scan-secrets.mjs` (`npm run scan:secrets`) ikut `verify:quick`. CI: job `audit`, checkout tanpa menyimpan kredensial. `.github/dependabot.yml` ditambahkan.
+- Halaman `/privasi`, tautan di footer, dan entri sitemap.
+- Tes baru: aturan batas, `consumeRateLimit`, masukan MFA, penjaga aal2 dan urutan batas laju, CSP dan HSTS, migrasi kelima.
+- Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
 ## Langkah 7: siap deploy ke Cloudflare
 - `.github/workflows/deploy.yml`: pada push ke `main`, job verify (`npm ci`, format check, typecheck, lint, tes) harus lulus dulu, lalu job deploy (OpenNext build dan deploy). Token Cloudflare hanya dari GitHub Secrets.
 - `wrangler.jsonc`: blok `vars` berisi nilai publik Supabase (URL dan kunci publishable). Rahasia tidak pernah ditulis di file, diisi sebagai Secret di Worker.

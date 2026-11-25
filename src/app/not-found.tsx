@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProtectedImage } from "@/components/ui/protected-image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -7,12 +7,11 @@ export default function NotFound() {
   return (
     <main className="flex flex-1 items-center py-24">
       <Container>
-        <Image
+        <ProtectedImage
           src="/brand/servilens-logo.webp"
-          alt="Logo Servilens"
+          label="Logo Servilens"
           width={200}
           height={144}
-          unoptimized
           className="mb-8"
         />
         <Eyebrow className="mb-3.5">Kode 404</Eyebrow>

@@ -18,7 +18,7 @@ export function ButtonLink({
 }: Props) {
   return (
     <a
-      className={`inline-flex min-h-11 items-center gap-2 rounded-[3px] border px-5 py-2.5 text-sm font-semibold transition-[background-color,border-color,opacity] duration-150 [-webkit-tap-highlight-color:transparent] ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center gap-2 rounded-[3px] border px-5 py-2.5 text-sm font-semibold transition-[background-color,border-color,opacity,transform] duration-150 active:scale-[0.98] [-webkit-tap-highlight-color:transparent] ${VARIANTS[variant]} ${className}`}
       {...props}
     />
   );

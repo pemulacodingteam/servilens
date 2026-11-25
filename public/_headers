@@ -1,0 +1,8 @@
+# Aset statis tanpa hash di nama file. Tanpa "immutable" supaya penggantian
+# gambar tetap sampai ke pengunjung dalam sehari. Aset /_next/static/ sudah
+# ber-hash dan dikelola oleh build.
+/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

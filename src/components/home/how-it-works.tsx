@@ -1,8 +1,9 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
 import { ArrowRight, Check } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/reveal";
 import { MockCard } from "@/components/ui/mock-card";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
 
@@ -48,7 +49,7 @@ const STEPS: readonly Step[] = [
       "Biaya dan estimasi waktu resmi",
       "Sumber peraturan dan tanggalnya",
     ],
-    photo: "/images/langkah-1.jpg",
+    photo: "/images/langkah-1.webp",
     mock: (
       <MockCard title="Isi halaman layanan" badge="Per layanan">
         <ul className="flex flex-col gap-[7px]">
@@ -76,7 +77,7 @@ const STEPS: readonly Step[] = [
       "Lama proses dari awal sampai selesai",
       "Tanpa nama, tanpa nomor identitas",
     ],
-    photo: "/images/langkah-2.jpg",
+    photo: "/images/langkah-2.webp",
     mock: (
       <MockCard title="Isi form laporan" badge="Tanpa akun">
         <div className="mb-3 flex flex-col gap-1.5">
@@ -102,7 +103,7 @@ const STEPS: readonly Step[] = [
       "Hanya tampil bila laporan sudah cukup",
       "Sumber ketentuan dan laporan bisa dicek",
     ],
-    photo: "/images/langkah-3.jpg",
+    photo: "/images/langkah-3.webp",
     mock: (
       <MockCard
         title="Syarat tampilnya indeks"
@@ -131,12 +132,12 @@ export function HowItWorks() {
   return (
     <section id="cara-kerja" className="scroll-mt-[calc(var(--anchor-gap)_-_100px)] bg-white pb-[60px] pt-[100px]">
       <Container>
-        <div className="mx-auto mb-[76px] max-w-[720px] text-center">
+        <Reveal className="mx-auto mb-[76px] max-w-[720px] text-center">
           <Eyebrow className="mb-3.5">Cara kerja</Eyebrow>
           <h2 className="display-2">
             Tiga langkah dari aturan resmi sampai indeks yang bisa dibaca
           </h2>
-        </div>
+        </Reveal>
         <div className="flex flex-col gap-[84px]">
           {STEPS.map((step, index) => (
             <div
@@ -146,39 +147,41 @@ export function HowItWorks() {
               <div
                 className={`max-w-[430px] max-desk:max-w-none ${index % 2 === 1 ? "desk:order-2" : ""}`}
               >
-                <Eyebrow className="mb-3.5">
-                  Langkah {index + 1} &middot; {step.eyebrow}
-                </Eyebrow>
-                <h3 className="display-3">{step.title}</h3>
-                <p className="mb-[22px] mt-3.5 text-base leading-[1.6] text-ink-soft">
-                  {step.body}
-                </p>
-                <ul className="flex flex-col gap-2.5">
-                  {step.points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-center gap-2.5 text-sm font-medium text-[#3f3f46]"
-                    >
-                      <ArrowRight size={13} className="shrink-0 text-[#71717a]" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
+                <Reveal>
+                  <Eyebrow className="mb-3.5">
+                    Langkah {index + 1} &middot; {step.eyebrow}
+                  </Eyebrow>
+                  <h3 className="display-3">{step.title}</h3>
+                  <p className="mb-[22px] mt-3.5 text-base leading-[1.6] text-ink-soft">
+                    {step.body}
+                  </p>
+                  <ul className="flex flex-col gap-2.5">
+                    {step.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-center gap-2.5 text-sm font-medium text-[#3f3f46]"
+                      >
+                        <ArrowRight size={13} className="shrink-0 text-[#71717a]" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
               </div>
               <div className={index % 2 === 1 ? "desk:order-1" : ""}>
+                <Reveal delay={120}>
                 <div className="blue-canvas aspect-[1.15/1] max-md:aspect-auto max-md:min-h-[360px] p-8">
-                  {/* Foto bersifat suasana (alt kosong). Bila file belum ada,
-                      kanvas biru tetap tampil utuh. */}
-                  <Image
+                  {/* Foto bersifat suasana (dekoratif, disembunyikan dari pembaca
+                      layar) dan dimuat lazy. Bila file belum ada, kanvas biru
+                      tetap tampil utuh. */}
+                  <LazyProtectedImage
                     src={step.photo}
-                    alt=""
                     fill
-                    unoptimized
-                    sizes="(min-width: 961px) 560px, 100vw"
-                    className="object-cover opacity-40 mix-blend-luminosity"
+                    className="opacity-40 mix-blend-luminosity"
                   />
                   {step.mock}
                 </div>
+                </Reveal>
               </div>
             </div>
           ))}

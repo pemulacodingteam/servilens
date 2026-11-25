@@ -1,0 +1,68 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
+
+describe("gerak landing page", () => {
+  const css = read("src/app/globals.css");
+
+  it("keyframes masuk hanya memakai opacity dan transform", () => {
+    const block = /@keyframes rise\s*\{[\s\S]*?\n\}\n/.exec(css)?.[0] ?? "";
+    expect(block).toContain("opacity");
+    expect(block).toContain("transform");
+    expect(block).not.toMatch(/\b(top|left|width|height|margin|padding)\s*:/);
+  });
+
+  it("reveal hanya aktif lewat atribut sehingga konten aman tanpa JavaScript", () => {
+    expect(css).toContain('[data-reveal="hidden"]');
+    expect(css).not.toMatch(/\.reveal\s*\{[^}]*opacity:\s*0/);
+  });
+
+  it("kurangi gerak mematikan durasi dan jeda animasi dan transisi", () => {
+    const reduce = css.slice(css.indexOf("prefers-reduced-motion: reduce"));
+    for (const rule of [
+      "animation-duration",
+      "animation-delay",
+      "transition-duration",
+      "transition-delay",
+    ]) {
+      expect(reduce).toContain(rule);
+    }
+  });
+
+  it("reveal tidak menyembunyikan elemen yang sudah terlihat", () => {
+    const source = read("src/components/ui/reveal.tsx");
+    expect(source).toContain("getBoundingClientRect");
+    expect(source).toContain("IntersectionObserver");
+    expect(source).toContain("observer.disconnect()");
+  });
+});
+
+describe("FAQ accordion", () => {
+  const source = read("src/components/home/faq-accordion.tsx");
+
+  it("aksesibel: tombol, aria-expanded, aria-controls, region, inert", () => {
+    for (const token of [
+      'type="button"',
+      "aria-expanded={open}",
+      "aria-controls={panelId}",
+      'role="region"',
+      "aria-labelledby={buttonId}",
+      "inert={!open}",
+    ]) {
+      expect(source).toContain(token);
+    }
+  });
+
+  it("satu pertanyaan terbuka sekaligus dan bisa ditutup", () => {
+    expect(source).toContain("useState<number | null>(0)");
+    expect(source).toContain("setOpenIndex(open ? null : index)");
+  });
+
+  it("buka tutup dianimasikan", () => {
+    expect(source).toContain("grid-rows-[1fr]");
+    expect(source).toContain("grid-rows-[0fr]");
+    expect(source).toContain("transition-[grid-template-rows,opacity]");
+  });
+});

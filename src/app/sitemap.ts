@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/layanan",
     "/lapor",
     "/indeks",
+    "/privasi",
     ...getServices().map((service) => `/layanan/${service.slug}`),
   ];
   return paths.map((path) => ({ url: `${base}${path}` }));

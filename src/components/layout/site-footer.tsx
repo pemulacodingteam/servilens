@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { FOOTER_ITEMS, SITE } from "@/config/site";
@@ -42,12 +42,11 @@ export function SiteFooter() {
               Competition {SITE.event}.
             </p>
             <div className="mt-5 flex items-center gap-3">
-              <Image
+              <LazyProtectedImage
                 src="/brand/pemula-coding.webp"
-                alt="Logo Tim Pemula Coding"
+                label="Logo Tim Pemula Coding"
                 width={96}
                 height={96}
-                unoptimized
                 className="rounded-xl"
               />
               <p className="text-[13px] leading-[1.5] text-[#a1a1aa]">

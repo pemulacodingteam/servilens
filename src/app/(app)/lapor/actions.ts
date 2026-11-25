@@ -79,7 +79,8 @@ export async function submitReport(
   }
 
   const client = createAdminClient();
-  const ipHash = await hashClient(readClientIp(await headers()), salt);
+  const clientIp = readClientIp(await headers(), process.env.NODE_ENV);
+  const ipHash = await hashClient(clientIp, salt);
   if (!(await consumeReportQuota(client, ipHash))) {
     return failure(
       "Terlalu banyak laporan dari jaringan ini. Coba lagi dalam satu jam.",

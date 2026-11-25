@@ -22,6 +22,7 @@ export const FOOTER_ITEMS = [
   { label: "Lapor", href: "/lapor" },
   { label: "Indeks", href: "/indeks" },
   ...NAV_ITEMS,
+  { label: "Privasi", href: "/privasi" },
 ] as const;
 
 // Jalan masuk ke area aplikasi (tampilan dashboard). Warga tidak perlu akun,

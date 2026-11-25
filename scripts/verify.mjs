@@ -7,6 +7,7 @@ const scripts = pkg.scripts ?? {};
 
 const stages = [
   { name: "Format check", script: "format:check" },
+  { name: "Secret scan", script: "scan:secrets" },
   { name: "Typecheck", script: "typecheck" },
   { name: "Lint", script: "lint" },
   { name: "Unit tests", script: "test" },

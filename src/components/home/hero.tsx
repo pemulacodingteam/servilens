@@ -21,7 +21,7 @@ function ServicePickerCard() {
           <li key={service.slug}>
             <Link
               href={`/layanan/${service.slug}`}
-              className="flex min-h-11 items-center justify-between gap-3 rounded-[4px] border border-[#ececee] bg-[#fafafa] px-2.5 py-2 text-[#27272a] transition-colors duration-150 hover:border-blue hover:bg-white"
+              className="group flex min-h-11 items-center justify-between gap-3 rounded-[4px] border border-[#ececee] bg-[#fafafa] px-2.5 py-2 text-[#27272a] transition-colors duration-150 hover:border-blue hover:bg-white"
             >
               <span className="min-w-0">
                 <span className="block text-xs font-semibold uppercase tracking-[0.04em]">
@@ -33,7 +33,7 @@ function ServicePickerCard() {
               </span>
               <span
                 aria-hidden="true"
-                className="inline-flex size-6 shrink-0 items-center justify-center rounded-[3px] bg-[#09090b] text-white"
+                className="inline-flex size-6 shrink-0 items-center justify-center rounded-[3px] bg-[#09090b] text-white transition-[background-color,transform] duration-200 ease-out group-hover:translate-x-0.5 group-hover:bg-blue"
               >
                 <ArrowRight size={11} strokeWidth={2.5} />
               </span>
@@ -96,18 +96,18 @@ export function Hero() {
   return (
     <section className="bg-white pb-8 pt-[58px] text-center">
       <Container>
-        <p className="mb-[18px] text-xs font-semibold uppercase tracking-[0.07em] text-[#52525b]">
+        <p className="hero-rise mb-[18px] text-xs font-semibold uppercase tracking-[0.07em] text-[#52525b]">
           SDG 16 &middot; Lembaga yang kuat dan transparan
         </p>
-        <h1 className="display-1 mx-auto mb-4 max-w-[660px]">
+        <h1 className="hero-rise display-1 mx-auto mb-4 max-w-[660px] [animation-delay:60ms]">
           Ukur seberapa jernih layanan publik di kotamu.
         </h1>
-        <p className="mx-auto mb-6 max-w-[520px] text-base leading-[1.6] text-ink-soft">
+        <p className="hero-rise mx-auto mb-6 max-w-[520px] text-base leading-[1.6] text-ink-soft [animation-delay:130ms]">
           Servilens membandingkan ketentuan resmi (biaya, waktu, dokumen) dengan
           pengalaman warga yang baru saja mengurus, lalu mengubah selisihnya
           menjadi Indeks Kejernihan.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <div className="hero-rise flex flex-wrap items-center justify-center gap-2.5 [animation-delay:200ms]">
           <ButtonLink href="/lapor" variant="outline">
             Laporkan pengalamanmu
           </ButtonLink>
@@ -117,7 +117,7 @@ export function Hero() {
           </ButtonLink>
         </div>
 
-        <div className="mt-11 grid items-stretch gap-4 desk:grid-cols-[1.65fr_1fr]">
+        <div className="hero-rise mt-11 grid items-stretch gap-4 [animation-delay:300ms] desk:grid-cols-[1.65fr_1fr]">
           <div className="blue-canvas">
             <ServicePickerCard />
           </div>

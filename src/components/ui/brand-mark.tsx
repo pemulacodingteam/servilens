@@ -1,16 +1,13 @@
-import Image from "next/image";
+import { ProtectedImage } from "./protected-image";
 
 // Ikon tanpa tulisan. Nama situs selalu ditulis sebagai teks di sebelahnya,
 // jadi gambar ini dekoratif.
 export function BrandMark({ size = 28 }: { size?: number }) {
   return (
-    <Image
+    <ProtectedImage
       src="/brand/servilens-mark.webp"
-      alt=""
       width={size}
       height={size}
-      unoptimized
-      aria-hidden="true"
       className="shrink-0"
     />
   );

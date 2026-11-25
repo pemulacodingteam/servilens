@@ -43,6 +43,8 @@
 
 @layer base {
   :root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
     /* Tinggi header lengket. Dipakai untuk scroll-padding supaya tujuan tautan
        (#anchor, fokus, refresh dengan hash) tidak tertutup header. */
     --header-h: 4.0625rem;
@@ -66,6 +68,26 @@
     html {
       scroll-behavior: smooth;
     }
+  }
+
+  /* Pengguna yang meminta gerak dikurangi tidak diberi transisi atau animasi. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+
+  /* Friksi UI saja: gambar tidak bisa diseleksi atau di-drag. Teks di sekitarnya
+     tetap bisa diseleksi dan disalin. */
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
   body {
@@ -127,4 +149,60 @@
     opacity: 0.45;
     pointer-events: none;
   }
+
+  /* Gambar yang dilindungi dari klik kanan dan drag (lihat protected-image.tsx).
+     Overlay transparan tidak menangkap pointer. */
+  .protected-image {
+    position: relative;
+    display: block;
+    background-repeat: no-repeat;
+    background-position: center;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+
+  .protected-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Gambar dekoratif tidak perlu menerima interaksi. */
+  .decorative-image {
+    pointer-events: none;
+  }
+}
+
+/* Gerak masuk. Hanya transform dan opacity. Preferensi "kurangi gerak" ditangani
+   aturan global di @layer base (durasi dibuat hampir nol, hasil akhir tetap). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero: urutan masuk lewat animation-delay di tiap elemen. Hanya CSS. */
+.hero-rise {
+  animation: rise 550ms var(--ease-out-expo) both;
+}
+
+/* Reveal saat scroll (lihat components/ui/reveal.tsx). Tanpa atribut ini
+   elemen tampil normal, jadi konten tidak hilang bila JavaScript gagal. */
+[data-reveal] {
+  transition:
+    opacity 650ms var(--ease-out-expo),
+    transform 650ms var(--ease-out-expo);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
 }

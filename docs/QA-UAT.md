@@ -36,6 +36,34 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Kirim 11 laporan dari satu jaringan dalam satu jam | Laporan ke-11 ditolak dengan pesan "Terlalu banyak laporan" |
 | Buka `/robots.txt` | Memuat `Disallow: /admin` |
 
+## Keamanan (setelah kelima migrasi dijalankan)
+
+| Aksi | Hasil yang diharapkan |
+| --- | --- |
+| Masuk admin dengan email dan kata sandi benar | Langsung masuk ke `/admin`, tidak ada langkah kode |
+| Buka `/admin` tanpa masuk | Diarahkan ke `/admin/masuk`, tidak ada data laporan |
+| Buka `/admin/mfa` | Halaman tidak ditemukan (404) |
+| Salah kata sandi 11 kali berturut-turut untuk satu email | Percobaan ke-11 menampilkan "Terlalu banyak percobaan masuk" |
+| Cek cookie sesi di DevTools, Application | HttpOnly, Secure, SameSite Lax, Path `/admin`, kedaluwarsa sekitar satu jam |
+| Buka `/lapor`, DevTools Console | Turnstile tampil, tidak ada galat "Refused to ..." dari CSP |
+| Lihat header respons halaman publik | Ada `Content-Security-Policy` dan `Strict-Transport-Security` dengan `max-age=31536000` |
+| Tutup situs di bingkai (iframe) dari halaman lain | Ditolak (`frame-ancestors 'none'`) |
+| Kirim laporan ke kantor yang sudah dinonaktifkan (lewat permintaan manual) | Ditolak, laporan tidak tersimpan |
+| Klik kanan logo footer dan logo di header | Tidak ada menu "Open image in new tab" atau "Save image as" |
+| Seret (drag) logo footer ke tab baru atau desktop | Tidak bisa di-drag |
+| Seleksi teks di sekitar gambar (Ctrl+A) | Teks terseleksi, gambar tidak |
+| Pembaca layar membaca logo footer dan logo 404 | Terbaca sebagai gambar dengan nama yang benar. Ikon header tidak dibacakan |
+| Aktifkan "Reduce motion" di OS lalu hover tombol | Tidak ada transisi terlihat |
+| Gulir ke bagian Cara kerja dengan DevTools Network (Img) | Foto baru diminta mendekati layar, bukan saat halaman dibuka |
+| Lighthouse mobile dan Web Vitals di halaman beranda | LCP sampai 2,5 detik, INP sampai 200 ms, CLS sampai 0,1 (target, catat hasil nyata) |
+| Muat ulang beranda | Teks hero muncul berurutan dalam sekitar setengah detik, tanpa lompatan tata letak |
+| Gulir ke bagian Masalah, Cara kerja, FAQ | Elemen naik dan memudar masuk sekali, baris Masalah berurutan |
+| Klik pertanyaan FAQ yang lain | Yang lama menutup, yang baru membuka halus, ikon plus berputar jadi minus |
+| FAQ dengan keyboard (Tab, Enter, Space) | Tombol bisa difokus dan dioperasikan, isi panel tertutup tidak bisa difokus |
+| Aktifkan "Reduce motion" di OS lalu muat ulang | Semua elemen langsung tampil tanpa gerak, FAQ tetap bisa dibuka |
+| Hover kartu layanan di hero | Panah bergeser sedikit dan berubah biru |
+| Buka `/privasi` dari footer | Halaman terbuka dan isinya sesuai perilaku aplikasi |
+
 ## Tampilan aplikasi warga dan dashboard admin
 
 | Aksi | Hasil yang diharapkan |
@@ -61,6 +89,6 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Buka `/admin` tanpa masuk | Diarahkan ke `/admin/masuk` |
 | Masuk admin, Tolak lalu Pulihkan | Status berubah, `/admin/riwayat` bertambah |
 | Buka `/robots.txt` dan `/sitemap.xml` | Ada, memuat alamat produksi (bukan localhost) |
-| Lihat header respons (DevTools, Network) | Ada `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`. `/admin` ber-`Cache-Control: no-store` |
+| Lihat header respons (DevTools, Network) | Ada `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`. `/admin` ber-`Cache-Control: no-store` |
 | Buka dari HP lebar 375px | Tidak ada geser samping, tombol mudah ditekan |
 | Hapus data uji di SQL Editor | `reports` dan `admin_audit_log` kosong sebelum tautan dikumpulkan |

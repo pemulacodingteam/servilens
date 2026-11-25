@@ -5,6 +5,12 @@ import { getAuthEnv } from "@/lib/env";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
+// Sesi admin berakhir mutlak satu jam, sama dengan umur token akses. Tanpa
+// ini pustaka memberi cookie berumur sekitar 400 hari. Path dibatasi karena
+// hanya area admin yang membaca sesi.
+export const ADMIN_COOKIE_MAX_AGE_SECONDS = 3600;
+export const ADMIN_COOKIE_PATH = "/admin";
+
 // Klien sesi admin. Memakai kunci publik, jadi tunduk pada RLS dan hanya
 // dipakai untuk memeriksa siapa yang masuk. Cookie sesi selalu HttpOnly.
 export async function createSupabaseServerClient() {
@@ -20,11 +26,16 @@ export async function createSupabaseServerClient() {
         setAll: (items: CookieToSet[]) => {
           try {
             for (const { name, value, options } of items) {
+              // Penghapusan cookie (maxAge 0) harus tetap menghapus.
+              const removing =
+                options.maxAge !== undefined && options.maxAge <= 0;
               cookieStore.set(name, value, {
                 ...options,
                 httpOnly: true,
                 secure: process.env.NODE_ENV === "production",
                 sameSite: "lax",
+                path: ADMIN_COOKIE_PATH,
+                maxAge: removing ? 0 : ADMIN_COOKIE_MAX_AGE_SECONDS,
               });
             }
           } catch {

@@ -50,4 +50,26 @@ describe("konfigurasi deploy", () => {
     expect(config).toContain("/admin/:path*");
     expect(config).toContain("no-store");
   });
+
+  it("CSP produksi melarang objek, base tag, bingkai luar, dan eval", () => {
+    const config = read("next.config.ts");
+    expect(config).toContain("Content-Security-Policy");
+    for (const directive of [
+      "default-src 'self'",
+      "object-src 'none'",
+      "base-uri 'none'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+      "upgrade-insecure-requests",
+    ]) {
+      expect(config).toContain(directive);
+    }
+    expect(config).not.toContain("unsafe-eval");
+    expect(config).toContain('process.env.NODE_ENV === "production"');
+  });
+
+  it("HSTS berlaku satu tahun termasuk subdomain", () => {
+    const config = read("next.config.ts");
+    expect(config).toContain("max-age=31536000; includeSubDomains");
+  });
 });
