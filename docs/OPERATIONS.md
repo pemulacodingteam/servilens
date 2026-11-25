@@ -32,6 +32,14 @@ Tanpa Turnstile (langkah 5 sampai 7), form laporan di produksi sengaja menolak s
 
 Cadangan manual bila CI bermasalah: `npx wrangler login`, lalu `npm run deploy`.
 
+Bila repo juga tersambung ke Cloudflare Workers Builds (Workers & Pages, servilens, Settings, Builds), isi perintahnya seperti ini, jangan biarkan bawaan `npm run build` dan `npx wrangler deploy`:
+
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx opennextjs-cloudflare deploy`
+- Build variable: `NEXT_PUBLIC_SITE_URL` (sama dengan langkah 7b)
+
+Alasannya, `next build` saja tidak membuat folder `.open-next`, sehingga deploy gagal dengan pesan "Could not find compiled Open Next config". Jangan mengubah script `build` di `package.json` menjadi `opennextjs-cloudflare build`, karena perintah itu memanggil script `build` dan akan berulang tanpa akhir. Pakai satu jalur deploy saja (GitHub Actions atau Workers Builds) supaya tidak ada dua deploy bersamaan.
+
 Pembersihan data uji:
 ```sql
 delete from public.admin_audit_log;
