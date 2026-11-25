@@ -2,11 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/app/page-intro";
 import { Panel } from "@/components/app/panel";
+import { SegmentedBar } from "@/components/app/segmented-bar";
 import { StatCard } from "@/components/app/stat-card";
 import { OfficeStatsCard } from "@/components/stats/office-stats-card";
+import { BAND_TONE } from "@/components/stats/band-style";
+import { Reveal } from "@/components/ui/reveal";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
 import { getServices } from "@/lib/services/queries";
-import { buildOfficeStats, type OfficeStats } from "@/lib/stats/clarity";
+import {
+  BAND_LABEL,
+  buildOfficeStats,
+  countByBand,
+  type OfficeStats,
+} from "@/lib/stats/clarity";
 import {
   countApprovedReports,
   fetchOfficeNames,
@@ -143,18 +151,34 @@ function Content({ data }: { data: Loaded }) {
           label="Kantor terukur"
           value={String(offices.length)}
           note="Sudah punya cukup laporan"
+          delay={0}
         />
         <StatCard
           label="Laporan dihitung"
           value={String(countedReports)}
           note="Dari kantor yang sudah tampil"
+          delay={70}
         />
         <StatCard
           label="Laporan terkumpul"
           value={String(totalReports)}
           note="Semua yang masuk, termasuk yang belum tampil"
+          delay={140}
         />
       </section>
+
+      <Reveal>
+        <Panel id="sebaran-kantor" title="Sebaran kantor menurut kategori">
+          <SegmentedBar
+            unit="kantor"
+            segments={countByBand(offices).map(({ band, count }) => ({
+              label: BAND_LABEL[band],
+              value: count,
+              tone: BAND_TONE[band],
+            }))}
+          />
+        </Panel>
+      </Reveal>
 
       <section aria-labelledby="per-kantor-title">
         <h2
@@ -164,8 +188,12 @@ function Content({ data }: { data: Loaded }) {
           Per kantor
         </h2>
         <div className="grid grid-cols-1 gap-3.5 wide:grid-cols-2">
-          {offices.map((office) => (
-            <OfficeStatsCard key={office.officeId} office={office} />
+          {offices.map((office, index) => (
+            <OfficeStatsCard
+              key={office.officeId}
+              office={office}
+              index={index}
+            />
           ))}
         </div>
       </section>

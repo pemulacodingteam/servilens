@@ -4,7 +4,9 @@ import { moderateReportAction } from "@/app/admin/(panel)/actions";
 import { ActionButton } from "@/components/admin/action-button";
 import { PageIntro } from "@/components/app/page-intro";
 import { Panel } from "@/components/app/panel";
+import { SegmentedBar } from "@/components/app/segmented-bar";
 import { StatCard } from "@/components/app/stat-card";
+import { Reveal } from "@/components/ui/reveal";
 import { formatDateTimeJakarta } from "@/lib/admin/format";
 import {
   fetchModerationSummary,
@@ -88,11 +90,25 @@ export default async function AdminReportsPage({ searchParams }: Props) {
             <h2 id="ringkasan-title" className="sr-only">
               Ringkasan
             </h2>
-            <StatCard label="Total laporan" value={String(data.summary.total)} note="Semua yang pernah masuk" />
-            <StatCard label="Disetujui" value={String(data.summary.approved)} note="Ikut dihitung di indeks" />
-            <StatCard label="Ditolak" value={String(data.summary.rejected)} note="Tidak dihitung di indeks" />
-            <StatCard label="24 jam terakhir" value={String(data.summary.last24h)} note="Laporan baru" />
+            <StatCard label="Total laporan" value={String(data.summary.total)} note="Semua yang pernah masuk" delay={0} />
+            <StatCard label="Disetujui" value={String(data.summary.approved)} note="Ikut dihitung di indeks" delay={70} />
+            <StatCard label="Ditolak" value={String(data.summary.rejected)} note="Tidak dihitung di indeks" delay={140} />
+            <StatCard label="24 jam terakhir" value={String(data.summary.last24h)} note="Laporan baru" delay={210} />
           </section>
+
+          {data.summary.approved + data.summary.rejected > 0 ? (
+            <Reveal>
+              <Panel id="komposisi-laporan" title="Komposisi laporan">
+                <SegmentedBar
+                  unit="laporan"
+                  segments={[
+                    { label: "Disetujui", value: data.summary.approved, tone: "success" },
+                    { label: "Ditolak", value: data.summary.rejected, tone: "danger" },
+                  ]}
+                />
+              </Panel>
+            </Reveal>
+          ) : null}
 
           <ReportsTable params={params} page={data.page} />
         </>
@@ -150,8 +166,8 @@ function ReportsTable({ params, page }: { params: ListParams; page: ReportPage }
               </tr>
             </thead>
             <tbody>
-              {page.rows.map((row) => (
-                <ReportRow key={row.id} row={row} officeName={page.officeNames[row.office_id] ?? "Kantor tidak dikenal"} />
+              {page.rows.map((row, index) => (
+                <ReportRow key={row.id} row={row} index={index} officeName={page.officeNames[row.office_id] ?? "Kantor tidak dikenal"} />
               ))}
             </tbody>
           </table>
@@ -163,7 +179,11 @@ function ReportsTable({ params, page }: { params: ListParams; page: ReportPage }
   );
 }
 
-function ReportRow({ row, officeName }: { row: AdminReportRow; officeName: string }) {
+// Fade masuk berurutan, dibatasi supaya halaman panjang tidak menunggu lama.
+const ROW_STAGGER_MS = 25;
+const ROW_STAGGER_MAX_STEPS = 12;
+
+function ReportRow({ row, officeName, index }: { row: AdminReportRow; officeName: string; index: number }) {
   const serviceName = getServiceBySlug(row.service_slug)?.name ?? row.service_slug;
   const overOfficial =
     row.official_fee_idr !== null && row.paid_amount_idr > row.official_fee_idr;
@@ -171,7 +191,10 @@ function ReportRow({ row, officeName }: { row: AdminReportRow; officeName: strin
   const target = `laporan ${officeName}, ${serviceName}`;
 
   return (
-    <tr className="border-b border-app-border-subtle align-top last:border-b-0">
+    <tr
+      style={{ animationDelay: `${Math.min(index, ROW_STAGGER_MAX_STEPS) * ROW_STAGGER_MS}ms` }}
+      className="row-in border-b border-app-border-subtle align-top transition-colors duration-150 last:border-b-0 hover:bg-app-subtle"
+    >
       <td className="py-2.5 pr-3 text-xs text-app-text-2">{formatDateTimeJakarta(row.created_at)}</td>
       <td className="py-2.5 pr-3">
         <p className="font-medium text-app-text">{officeName}</p>

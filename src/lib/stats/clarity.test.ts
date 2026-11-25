@@ -3,6 +3,7 @@ import {
   buildOfficeStats,
   clarityBand,
   clarityScore,
+  countByBand,
 } from "./clarity";
 import type { StatRow } from "./schema";
 
@@ -94,5 +95,25 @@ describe("buildOfficeStats", () => {
 
   it("aman untuk data kosong", () => {
     expect(buildOfficeStats({ rows: [], officeNames, serviceNames })).toEqual([]);
+  });
+});
+
+describe("countByBand", () => {
+  it("menghitung kantor per pita dengan urutan tetap", () => {
+    expect(
+      countByBand([
+        { band: "keruh" },
+        { band: "jernih" },
+        { band: "jernih" },
+      ]),
+    ).toEqual([
+      { band: "jernih", count: 2 },
+      { band: "agak-keruh", count: 0 },
+      { band: "keruh", count: 1 },
+    ]);
+  });
+
+  it("tetap mengembalikan tiga pita bernilai nol bila tidak ada kantor", () => {
+    expect(countByBand([]).map((entry) => entry.count)).toEqual([0, 0, 0]);
   });
 });

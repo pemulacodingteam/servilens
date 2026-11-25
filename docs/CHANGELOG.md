@@ -1,5 +1,23 @@
 # Changelog
 
+## Grafik dan gerak dashboard
+- `/indeks`: skor kantor kini cincin SVG (`ScoreRing`) yang tergambar dari kosong sampai nilainya, angka di tengah naik bersamaan. Panel baru "Sebaran kantor menurut kategori" memakai bilah bersegmen (`SegmentedBar`) yang tumbuh dari kiri. Sebaran dihitung `countByBand`, selalu tiga pita berurutan.
+- `/admin`: panel "Komposisi laporan" (disetujui dan ditolak) memakai `SegmentedBar` yang sama. Baris tabel masuk memudar berurutan (maksimal 12 langkah) dan memberi latar tipis saat hover.
+- Kartu ringkasan dan kartu kantor: border dan bayangan berubah halus saat hover, tanpa transform karena `rise-in` memakai fill both.
+- Warna semantik dipusatkan di `components/app/tone.ts` dan `components/stats/band-style.ts` (sebelumnya peta warna ada di dalam kartu kantor).
+- Cincin dan bilah menunggu kartunya muncul (reveal). Mati total pada mode kurangi gerak. Cincin dekoratif, skor tetap dibaca lewat teks. Pengecualian performa `stroke-dashoffset` dicatat di `PERFORMANCE.md`.
+- Tes baru: `countByBand`, keyframes `ring` dan `fade`, penjaga `ScoreRing` dan hover kartu. Tidak ada dependensi, skema, atau env baru.
+- Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
+## Animasi dashboard
+- Bilah indeks per layanan tumbuh dari kiri (transform saja, bertahap per baris). Bila kartu menunggu reveal, animasi ditahan sampai kartu muncul.
+- Angka skor dan ringkasan naik dari 0 (`CountUp`), nilai akhir tetap ada di HTML dan di teks pembaca layar.
+- Kartu ringkasan dan judul halaman masuk berurutan, kartu kantor muncul saat digulir. Kerangka loading berdenyut halus.
+- Berlaku di `/indeks` dan panel admin. Mati total pada mode kurangi gerak. Belum dicek di browser.
+
+## Rapikan judul hero
+- Judul hero lebih tebal (bold), tracking dilonggarkan, ukuran 40 sampai 60 px, lebar maksimal 920 px, dan `text-balance` supaya baris seimbang tanpa satu kata yatim. Paragraf memakai `text-pretty`. Tetap rata tengah. Belum dicek di browser.
+
 ## Animasi landing page dan FAQ
 - Hero: urutan masuk (fade dan naik) per elemen, hanya CSS, sekali putar. Kartu layanan: panah bergeser dan berubah biru saat hover.
 - Scroll reveal (`Reveal`) untuk judul dan isi bagian Masalah (stagger 90 ms), Cara kerja, dan FAQ. Elemen yang sudah terlihat saat dimuat tidak disembunyikan, dan tanpa JavaScript konten tetap tampil.

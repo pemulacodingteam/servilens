@@ -2,7 +2,7 @@ type Props = { eyebrow?: string; title: string; description?: string };
 
 export function PageIntro({ eyebrow, title, description }: Props) {
   return (
-    <header className="max-w-[720px]">
+    <header className="rise-in max-w-[720px]">
       {eyebrow ? (
         <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-app-muted">
           {eyebrow}

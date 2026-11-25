@@ -66,3 +66,48 @@ describe("FAQ accordion", () => {
     expect(source).toContain("transition-[grid-template-rows,opacity]");
   });
 });
+
+describe("gerak dashboard", () => {
+  const css = read("src/app/globals.css");
+
+  it("bilah indeks hanya memakai transform dan tertahan saat kartu belum muncul", () => {
+    const block = /@keyframes grow\s*\{[\s\S]*?\n\}\n/.exec(css)?.[0] ?? "";
+    expect(block).toContain("transform");
+    expect(block).not.toMatch(/\bwidth\s*:/);
+    expect(css).toContain('[data-reveal="hidden"] .bar-grow');
+    expect(css).toContain("animation-play-state: paused");
+  });
+
+  it("angka naik tidak berjalan pada mode kurangi gerak dan memuat nilai akhir untuk pembaca layar", () => {
+    const source = read("src/components/ui/count-up.tsx");
+    expect(source).toContain("prefers-reduced-motion: reduce");
+    expect(source).toContain('className="sr-only"');
+    expect(source).toContain("String(value)");
+  });
+
+  it("cincin skor menganimasikan stroke-dashoffset saja dan tertahan saat kartu belum muncul", () => {
+    const block = /@keyframes ring\s*\{[\s\S]*?\n\}\n/.exec(css)?.[0] ?? "";
+    expect(block).toContain("stroke-dashoffset");
+    expect(block).not.toMatch(/\b(width|height|top|left|margin|padding)\s*:/);
+    expect(css).toContain('[data-reveal="hidden"] .ring-draw');
+  });
+
+  it("fade baris tabel hanya memakai opacity", () => {
+    const block = /@keyframes fade\s*\{[\s\S]*?\n\}\n/.exec(css)?.[0] ?? "";
+    expect(block).toContain("opacity");
+    expect(block).not.toContain("transform");
+  });
+
+  it("cincin skor tidak digambar untuk skor 0 dan dekoratif untuk pembaca layar", () => {
+    const source = read("src/components/stats/score-ring.tsx");
+    expect(source).toContain("clamped > 0");
+    expect(source).toContain('aria-hidden="true"');
+    expect(source).toContain("pathLength={100}");
+  });
+
+  it("hover kartu ringkasan tidak memakai transform karena rise-in menahannya", () => {
+    const source = read("src/components/app/stat-card.tsx");
+    expect(source).toContain("hover:shadow-card-hover");
+    expect(source).not.toMatch(/hover:-?translate/);
+  });
+});

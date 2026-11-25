@@ -31,6 +31,14 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Klik Pulihkan | Status kembali Disetujui, Riwayat bertambah |
 | Buka `/admin/kantor`, nonaktifkan satu kantor | Kantor itu hilang dari form `/lapor` dan dari `/indeks`, laporan lama tetap ada |
 | Saringan Ditolak dan tombol Berikutnya | Daftar sesuai saringan, halaman berganti, tombol bisa dipakai keyboard |
+| Buka `/indeks` (setelah ada data) | Cincin skor di tiap kartu kantor tergambar dari kosong sampai nilainya, angka di tengah naik bersamaan. Warna cincin sama dengan label (hijau, kuning, merah) |
+| Buka `/indeks`, lihat panel sebaran | Bilah bersegmen tumbuh dari kiri, legenda memuat jumlah kantor per kategori. Segmen yang berjumlah 0 tidak tampil di bilah |
+| Gulir ke kartu kantor di bawah layar | Cincin dan bilah mulai tergambar saat kartu muncul, bukan sebelumnya |
+| Hover kartu ringkasan dan kartu kantor | Border dan bayangan berubah halus, kartu tidak bergeser |
+| Buka `/admin` | Panel komposisi menampilkan bilah disetujui dan ditolak. Baris tabel muncul memudar berurutan, hover baris memberi latar tipis |
+| Aktifkan "Reduce motion" di OS lalu muat ulang `/indeks` dan `/admin` | Cincin, bilah, dan baris langsung tampil penuh tanpa gerak |
+| Pembaca layar di kartu kantor | Skor dan label terbaca sebagai teks, cincin tidak dibacakan |
+| Lebar 375px di `/indeks` dan `/admin` | Tidak ada geser samping, legenda bilah membungkus rapi |
 | Lebar 375px di `/admin` | Tabel menggulir di dalam kotaknya, halaman tidak bergeser ke samping |
 | Klik Keluar lalu tombol Back browser | Tidak bisa melihat data admin, diarahkan ke login |
 | Kirim 11 laporan dari satu jaringan dalam satu jam | Laporan ke-11 ditolak dengan pesan "Terlalu banyak laporan" |

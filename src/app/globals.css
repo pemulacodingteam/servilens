@@ -38,6 +38,7 @@
   --color-app-success-text: #047857;
 
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.03);
+  --shadow-card-hover: 0 6px 18px rgba(16, 24, 40, 0.07);
   --shadow-drawer: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 
@@ -190,8 +191,59 @@
 }
 
 /* Hero: urutan masuk lewat animation-delay di tiap elemen. Hanya CSS. */
-.hero-rise {
+.hero-rise,
+.rise-in {
   animation: rise 550ms var(--ease-out-expo) both;
+}
+
+/* Bilah indeks tumbuh dari kiri. Lebar akhir sudah ada di style, jadi tidak ada
+   pergeseran tata letak. Bila kartunya menunggu reveal, animasi ditahan dulu
+   dan baru jalan saat kartu muncul. */
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.bar-grow {
+  transform-origin: left;
+  animation: grow 900ms var(--ease-out-expo) both;
+}
+
+/* Cincin skor menggambar busur dari kosong sampai nilainya. Satu pengecualian
+   dari aturan "hanya transform dan opacity": stroke-dashoffset pada satu
+   lingkaran SVG kecil, tanpa efek ke tata letak. Nilai awal lewat --ring-score
+   (diisi ScoreRing), nilai akhir adalah bawaan elemen (offset 0). */
+@keyframes ring {
+  from {
+    stroke-dashoffset: var(--ring-score);
+  }
+}
+
+.ring-draw {
+  animation: ring 1100ms var(--ease-out-expo) both;
+}
+
+/* Baris tabel masuk dengan fade saja, berurutan lewat animation-delay. */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.row-in {
+  animation: fade 400ms ease-out both;
+}
+
+[data-reveal="hidden"] .bar-grow,
+[data-reveal="hidden"] .ring-draw {
+  animation-play-state: paused;
 }
 
 /* Reveal saat scroll (lihat components/ui/reveal.tsx). Tanpa atribut ini

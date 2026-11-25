@@ -21,6 +21,7 @@ Target ini adalah sasaran untuk diukur, bukan janji. Skor Lighthouse bukan satu-
 ## Yang sudah diterapkan di kode
 - Gambar dengan `aspect-ratio` sehingga ruangnya dipesan, foto dan logo di bawah fold dimuat lazy (`LazyProtectedImage`).
 - Animasi masuk (`hero-rise`, `Reveal`) hanya `transform` dan `opacity`. Satu pengecualian: buka tutup FAQ memakai `grid-template-rows` karena tinggi auto tidak bisa ditransisikan, cakupannya kecil (satu panel, 300 ms). Hero memakai opacity awal 0 sampai 550 ms, ukur dampaknya ke LCP.
+- Pengecualian kedua: cincin skor (`ScoreRing`) menganimasikan `stroke-dashoffset` pada satu lingkaran SVG kecil per kartu kantor. Hanya repaint, tanpa efek ke tata letak. Fade baris tabel admin (`row-in`) hanya `opacity`.
 - Animasi lain hanya `transform`, `opacity`, dan warna. `prefers-reduced-motion: reduce` mematikan transisi dan animasi.
 - Turnstile dimuat `afterInteractive`, hanya di `/lapor`, dengan `preconnect` ke originnya dan ruang `min-h-[65px]` agar tidak menggeser tata letak.
 - `public/_headers`: cache satu hari dengan stale-while-revalidate untuk `/brand/*` dan `/images/*` (tanpa `immutable` karena nama berkas tanpa hash).

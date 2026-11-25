@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CountUp } from "@/components/ui/count-up";
 import { ArrowRight } from "@/components/ui/icons";
 
 type Props = {
@@ -7,15 +8,28 @@ type Props = {
   note: string;
   href?: string;
   linkLabel?: string;
+  // Jeda masuk dalam milidetik untuk stagger antar kartu. Hover hanya mengubah
+  // border dan bayangan: animasi rise-in (fill both) menahan transform.
+  delay?: number;
 };
 
-export function StatCard({ label, value, note, href, linkLabel }: Props) {
+export function StatCard({
+  label,
+  value,
+  note,
+  href,
+  linkLabel,
+  delay = 0,
+}: Props) {
   return (
-    <article className="flex min-w-0 flex-col justify-between overflow-hidden rounded-[10px] border border-app-border bg-white shadow-card">
+    <article
+      style={{ animationDelay: `${delay}ms` }}
+      className="rise-in flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[10px] border border-app-border bg-white shadow-card transition-[border-color,box-shadow] duration-200 hover:border-app-border-control hover:shadow-card-hover"
+    >
       <div className="px-3.5 pb-3 pt-[13px]">
         <p className="mb-2 text-xs font-medium text-app-text-2">{label}</p>
         <p className="mb-1.5 text-[27px] font-bold leading-[1.08] tracking-[-0.02em] text-app-text tabular-nums">
-          {value}
+          {/^\d+$/.test(value) ? <CountUp value={Number(value)} /> : value}
         </p>
         <p className="text-xs text-app-muted">{note}</p>
       </div>

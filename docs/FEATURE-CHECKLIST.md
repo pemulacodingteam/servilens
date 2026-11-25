@@ -22,6 +22,7 @@ Verifikasi baru PASS setelah pemilik proyek menjalankan pemeriksaan dan melapor.
 | FR-015 | Proteksi akses gambar | IMPLEMENTED | NOT RUN | `ProtectedImage` dan `LazyProtectedImage`. Hanya friksi UI. Cek klik kanan dan drag di browser |
 | FR-016 | Standar performa | IMPLEMENTED | NOT RUN | Lazy gambar, reduced motion, cache aset statis, preconnect Turnstile. Ukur Lighthouse dan CrUX sendiri, lihat `PERFORMANCE.md` |
 | FR-017 | Animasi landing page dan FAQ accordion | IMPLEMENTED | NOT RUN | Cek di browser, termasuk mode kurangi gerak dan keyboard |
+| FR-018 | Grafik dan gerak dashboard | IMPLEMENTED | NOT RUN | Cincin skor per kantor, bilah sebaran kantor di `/indeks`, bilah komposisi laporan di `/admin`, hover kartu dan baris tabel. Cek di browser dan mode kurangi gerak |
 | BR-001 | Logo, favicon, gambar OG | IMPLEMENTED | NOT RUN | Cek tampilan di tab browser dan pratinjau tautan |
 
 ## Menunggu manusia

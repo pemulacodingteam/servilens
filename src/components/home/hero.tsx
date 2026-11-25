@@ -99,10 +99,10 @@ export function Hero() {
         <p className="hero-rise mb-[18px] text-xs font-semibold uppercase tracking-[0.07em] text-[#52525b]">
           SDG 16 &middot; Lembaga yang kuat dan transparan
         </p>
-        <h1 className="hero-rise display-1 mx-auto mb-4 max-w-[660px] [animation-delay:60ms]">
+        <h1 className="hero-rise display-1 mx-auto mb-5 max-w-[920px] text-balance text-[clamp(40px,4.8vw,60px)] font-bold leading-[1.08] tracking-[-0.025em] [animation-delay:60ms]">
           Ukur seberapa jernih layanan publik di kotamu.
         </h1>
-        <p className="hero-rise mx-auto mb-6 max-w-[520px] text-base leading-[1.6] text-ink-soft [animation-delay:130ms]">
+        <p className="hero-rise mx-auto mb-7 max-w-[560px] text-pretty text-base leading-[1.65] text-ink-soft [animation-delay:130ms]">
           Servilens membandingkan ketentuan resmi (biaya, waktu, dokumen) dengan
           pengalaman warga yang baru saja mengurus, lalu mengubah selisihnya
           menjadi Indeks Kejernihan.
