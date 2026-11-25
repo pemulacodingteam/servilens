@@ -4,6 +4,7 @@ const VARIANTS = {
   outline:
     "border-[#d4d4d8] bg-white text-ink hover:border-[#a1a1aa] hover:bg-[#f4f4f5] active:bg-[#ececee]",
   black: "border-black bg-black text-white hover:opacity-90 active:opacity-75",
+  white: "border-white bg-white text-black hover:opacity-90 active:opacity-75",
 } as const;
 
 type Props = ComponentPropsWithoutRef<"a"> & {

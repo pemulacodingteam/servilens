@@ -32,6 +32,14 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Buka `/admin/kantor`, nonaktifkan satu kantor | Kantor itu hilang dari form `/lapor` dan dari `/indeks`, laporan lama tetap ada |
 | Saringan Ditolak dan tombol Berikutnya | Daftar sesuai saringan, halaman berganti, tombol bisa dipakai keyboard |
 | Buka `/indeks` (setelah ada data) | Cincin skor di tiap kartu kantor tergambar dari kosong sampai nilainya, angka di tengah naik bersamaan. Warna cincin sama dengan label (hijau, kuning, merah) |
+| Buka `/indeks` lebar 1280px (perlu data) | Urutan: Ringkasan (4 kartu dengan mini grafik), Kejernihan layanan (gauge kiri, grafik blok kanan), Rincian skor (heatmap dan donat), Per kantor, Cara menghitung. Susunan mirip `design/servilens_dashboard.html` |
+| Perhatikan gauge skor gabungan | Busur tergambar dari kiri sampai nilainya, angka naik bersamaan, warna sesuai kategori |
+| Arahkan kursor ke kolom di grafik blok | Kolom tersorot dan kartu rincian (kantor, layanan, sesuai tarif, di atas tarif, skor) ikut berganti |
+| Tab ke kolom grafik blok dengan keyboard, Enter | Kolom bisa difokus, rincian berganti, pembaca layar membacakan "N dari M pelapor membayar sesuai tarif" |
+| Lihat heatmap skor per kantor | Tiap kantor satu baris, sel terisi sebanyak skor dibagi 10, warna sesuai kategori, nama dan skor tetap berupa teks |
+| Lihat donat sebaran kantor | Irisan menggambar bergiliran, rincian Jernih, Agak keruh, Keruh sama dengan jumlah kantor di tiap kategori |
+| Klik "Lihat per kantor" dan "Cara menghitung" di kartu ringkasan | Halaman menggulir halus ke bagian tujuan, judul tidak tertutup bilah atas |
+| Lebar 375px dan 768px di `/indeks` | Kartu ringkasan 1 lalu 2 kolom, kartu gabungan menumpuk, heatmap bisa digeser lokal tanpa geser samping halaman |
 | Buka `/indeks`, lihat panel sebaran | Bilah bersegmen tumbuh dari kiri, legenda memuat jumlah kantor per kategori. Segmen yang berjumlah 0 tidak tampil di bilah |
 | Gulir ke kartu kantor di bawah layar | Cincin dan bilah mulai tergambar saat kartu muncul, bukan sebelumnya |
 | Hover kartu ringkasan dan kartu kantor | Border dan bayangan berubah halus, kartu tidak bergeser |
@@ -99,4 +107,4 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Buka `/robots.txt` dan `/sitemap.xml` | Ada, memuat alamat produksi (bukan localhost) |
 | Lihat header respons (DevTools, Network) | Ada `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`. `/admin` ber-`Cache-Control: no-store` |
 | Buka dari HP lebar 375px | Tidak ada geser samping, tombol mudah ditekan |
-| Hapus data uji di SQL Editor | `reports` dan `admin_audit_log` kosong sebelum tautan dikumpulkan |
+| Hapus data uji di SQL Editor (`scripts/demo-data-cleanup.sql` bila memakai `demo-data.sql`) | `reports` dan `admin_audit_log` kosong sebelum tautan dikumpulkan |

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { CountUp } from "@/components/ui/count-up";
 import { ArrowRight } from "@/components/ui/icons";
 
@@ -8,6 +9,8 @@ type Props = {
   note: string;
   href?: string;
   linkLabel?: string;
+  // Mini grafik dekoratif di kanan angka (aria-hidden), angka tetap ada sebagai teks.
+  chart?: ReactNode;
   // Jeda masuk dalam milidetik untuk stagger antar kartu. Hover hanya mengubah
   // border dan bayangan: animasi rise-in (fill both) menahan transform.
   delay?: number;
@@ -19,6 +22,7 @@ export function StatCard({
   note,
   href,
   linkLabel,
+  chart,
   delay = 0,
 }: Props) {
   return (
@@ -28,10 +32,19 @@ export function StatCard({
     >
       <div className="px-3.5 pb-3 pt-[13px]">
         <p className="mb-2 text-xs font-medium text-app-text-2">{label}</p>
-        <p className="mb-1.5 text-[27px] font-bold leading-[1.08] tracking-[-0.02em] text-app-text tabular-nums">
-          {/^\d+$/.test(value) ? <CountUp value={Number(value)} /> : value}
-        </p>
-        <p className="text-xs text-app-muted">{note}</p>
+        <div className="flex items-end justify-between gap-2">
+          <div className="min-w-0">
+            <p className="mb-1.5 text-[27px] font-bold leading-[1.08] tracking-[-0.02em] text-app-text tabular-nums">
+              {/^\d+$/.test(value) ? <CountUp value={Number(value)} /> : value}
+            </p>
+            <p className="text-xs text-app-muted">{note}</p>
+          </div>
+          {chart ? (
+            <div aria-hidden="true" className="shrink-0">
+              {chart}
+            </div>
+          ) : null}
+        </div>
       </div>
       {href && linkLabel ? (
         <Link

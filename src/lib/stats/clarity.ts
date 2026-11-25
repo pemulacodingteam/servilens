@@ -24,19 +24,34 @@ export function clarityBand(score: number): ClarityBand {
   return "keruh";
 }
 
-const BAND_ORDER: readonly ClarityBand[] = ["jernih", "agak-keruh", "keruh"];
+export type OverallStats = {
+  score: number;
+  band: ClarityBand;
+  reportCount: number;
+  compliantCount: number;
+  overCount: number;
+};
 
-export type BandCount = { band: ClarityBand; count: number };
-
-// Jumlah kantor per pita, selalu tiga entri berurutan dari jernih ke keruh
-// supaya urutan legenda grafik stabil walau ada pita yang kosong.
-export function countByBand(
-  offices: readonly { band: ClarityBand }[],
-): BandCount[] {
-  return BAND_ORDER.map((band) => ({
-    band,
-    count: offices.filter((office) => office.band === band).length,
-  }));
+// Skor gabungan semua kantor yang sudah terukur, berbobot jumlah laporan.
+// Null bila belum ada laporan terhitung.
+export function summarizeOffices(
+  offices: readonly OfficeStats[],
+): OverallStats | null {
+  const reportCount = sum(offices.map((office) => office.reportCount));
+  const overCount = sum(
+    offices.flatMap((office) =>
+      office.groups.map((group) => group.overOfficialCount),
+    ),
+  );
+  const score = clarityScore(reportCount - overCount, reportCount);
+  if (score === null) return null;
+  return {
+    score,
+    band: clarityBand(score),
+    reportCount,
+    compliantCount: reportCount - overCount,
+    overCount,
+  };
 }
 
 export type GroupStat = {

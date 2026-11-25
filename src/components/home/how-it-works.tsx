@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { MockCard } from "@/components/ui/mock-card";
@@ -11,13 +10,11 @@ type Step = {
   eyebrow: string;
   title: string;
   body: string;
-  points: readonly string[];
-  photo: string;
   mock: ReactNode;
 };
 
 const FIELD =
-  "flex items-center justify-between rounded-[4px] border border-[#e4e4e7] bg-[#fafafa] px-2.5 py-2 text-[10px] text-[#71717a]";
+  "flex items-center justify-between rounded-[4px] border border-[#e4e4e7] bg-[#fafafa] px-2.5 py-2 text-[11px] text-[#71717a]";
 
 const OFFICIAL_ROWS = [
   "Dokumen persyaratan",
@@ -35,28 +32,21 @@ const REPORT_FIELDS = [
 const INDEX_RULES = [
   "Dihitung per kantor, layanan, dan jenis biaya",
   "Hanya laporan yang lolos anti-spam",
-  "Tanpa nama petugas dan data pelapor",
-  "Tampil setelah laporannya cukup",
+  "Skor = persen pelapor yang membayar sesuai tarif",
 ] as const;
 
 const STEPS: readonly Step[] = [
   {
     eyebrow: "Ketentuan resmi",
     title: "Lihat aturan sebelum datang ke kantor",
-    body: "Setiap layanan menampilkan dokumen, biaya, dan waktu menurut peraturan, lengkap dengan sumber yang bisa dicek.",
-    points: [
-      "Checklist dokumen per layanan",
-      "Biaya dan estimasi waktu resmi",
-      "Sumber peraturan dan tanggalnya",
-    ],
-    photo: "/images/langkah-1.webp",
+    body: "Setiap layanan menampilkan dokumen, biaya, dan waktu menurut peraturan, lengkap dengan sumber dan tanggal tinjau.",
     mock: (
       <MockCard title="Isi halaman layanan" badge="Per layanan">
         <ul className="flex flex-col gap-[7px]">
           {OFFICIAL_ROWS.map((row) => (
             <li
               key={row}
-              className="flex items-center gap-2 rounded-[4px] border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-[11px] text-[#18181b]"
+              className="flex items-center gap-2 rounded-[4px] border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-xs text-[#18181b]"
             >
               <span className="inline-flex size-3.5 items-center justify-center rounded-full bg-[#dbeafe] text-blue">
                 <Check size={9} strokeWidth={3} />
@@ -71,13 +61,7 @@ const STEPS: readonly Step[] = [
   {
     eyebrow: "Pengalaman warga",
     title: "Laporkan pengalaman tanpa akun",
-    body: "Setelah mengurus, warga mengisi tiga hal singkat. Tidak ada data pribadi pelapor dan tidak ada nama petugas.",
-    points: [
-      "Biaya yang benar-benar dibayar",
-      "Lama proses dari awal sampai selesai",
-      "Tanpa nama, tanpa nomor identitas",
-    ],
-    photo: "/images/langkah-2.webp",
+    body: "Setelah mengurus, warga mengisi tiga hal singkat tanpa membuat akun. Tidak ada data pribadi pelapor dan tidak ada nama petugas.",
     mock: (
       <MockCard title="Isi form laporan" badge="Tanpa akun">
         <div className="mb-3 flex flex-col gap-1.5">
@@ -97,13 +81,7 @@ const STEPS: readonly Step[] = [
   {
     eyebrow: "Indeks Kejernihan",
     title: "Baca selisihnya sebagai indeks",
-    body: "Sistem menghitung jarak antara ketentuan resmi dan laporan warga. Skor tinggi berarti jernih, skor rendah berarti keruh.",
-    points: [
-      "Indeks per kantor dan per layanan",
-      "Hanya tampil bila laporan sudah cukup",
-      "Sumber ketentuan dan laporan bisa dicek",
-    ],
-    photo: "/images/langkah-3.webp",
+    body: "Skor adalah persen pelapor yang membayar sesuai tarif resmi atau lebih murah. Makin tinggi skornya, makin jernih layanannya.",
     mock: (
       <MockCard
         title="Syarat tampilnya indeks"
@@ -114,7 +92,7 @@ const STEPS: readonly Step[] = [
           {INDEX_RULES.map((rule) => (
             <li
               key={rule}
-              className="flex items-center gap-2 rounded-[4px] border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-[11px] text-[#18181b]"
+              className="flex items-center gap-2 rounded-[4px] border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-xs text-[#18181b]"
             >
               <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-[#dbeafe] text-blue">
                 <Check size={9} strokeWidth={3} />
@@ -130,19 +108,22 @@ const STEPS: readonly Step[] = [
 
 export function HowItWorks() {
   return (
-    <section id="cara-kerja" className="scroll-mt-[calc(var(--anchor-gap)_-_100px)] bg-white pb-[60px] pt-[100px]">
+    <section
+      id="cara-kerja"
+      className="scroll-mt-[calc(var(--anchor-gap)_-_100px)] bg-white pb-16 pt-24 max-md:pt-16"
+    >
       <Container>
-        <Reveal className="mx-auto mb-[76px] max-w-[720px] text-center">
+        <Reveal className="mx-auto mb-16 max-w-[720px] text-center">
           <Eyebrow className="mb-3.5">Cara kerja</Eyebrow>
           <h2 className="display-2">
             Tiga langkah dari aturan resmi sampai indeks yang bisa dibaca
           </h2>
         </Reveal>
-        <div className="flex flex-col gap-[84px]">
+        <div className="flex flex-col gap-16 max-md:gap-12">
           {STEPS.map((step, index) => (
             <div
               key={step.eyebrow}
-              className="grid items-center gap-16 max-desk:gap-10 desk:grid-cols-[1fr_1.08fr]"
+              className="grid items-center gap-16 max-desk:gap-8 desk:grid-cols-[1fr_1.08fr]"
             >
               <div
                 className={`max-w-[430px] max-desk:max-w-none ${index % 2 === 1 ? "desk:order-2" : ""}`}
@@ -152,35 +133,16 @@ export function HowItWorks() {
                     Langkah {index + 1} &middot; {step.eyebrow}
                   </Eyebrow>
                   <h3 className="display-3">{step.title}</h3>
-                  <p className="mb-[22px] mt-3.5 text-base leading-[1.6] text-ink-soft">
+                  <p className="mt-3.5 text-base leading-[1.6] text-ink-soft">
                     {step.body}
                   </p>
-                  <ul className="flex flex-col gap-2.5">
-                    {step.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-center gap-2.5 text-sm font-medium text-[#3f3f46]"
-                      >
-                        <ArrowRight size={13} className="shrink-0 text-[#71717a]" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
                 </Reveal>
               </div>
               <div className={index % 2 === 1 ? "desk:order-1" : ""}>
                 <Reveal delay={120}>
-                <div className="blue-canvas aspect-[1.15/1] max-md:aspect-auto max-md:min-h-[360px] p-8">
-                  {/* Foto bersifat suasana (dekoratif, disembunyikan dari pembaca
-                      layar) dan dimuat lazy. Bila file belum ada, kanvas biru
-                      tetap tampil utuh. */}
-                  <LazyProtectedImage
-                    src={step.photo}
-                    fill
-                    className="opacity-40 mix-blend-luminosity"
-                  />
-                  {step.mock}
-                </div>
+                  <div className="blue-canvas min-h-[300px] p-8 max-md:p-4 desk:min-h-[340px]">
+                    {step.mock}
+                  </div>
                 </Reveal>
               </div>
             </div>

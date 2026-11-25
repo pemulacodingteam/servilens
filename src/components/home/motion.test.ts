@@ -110,4 +110,30 @@ describe("gerak dashboard", () => {
     expect(source).toContain("hover:shadow-card-hover");
     expect(source).not.toMatch(/hover:-?translate/);
   });
+
+  it("grafik dashboard baru: batang naik pakai transform, donat pakai dasharray, semua tertahan sebelum reveal", () => {
+    const rise = /@keyframes grow-y\s*\{[\s\S]*?\n\}\n/.exec(css)?.[0] ?? "";
+    expect(rise).toContain("transform");
+    expect(rise).not.toMatch(/\b(height|width|top|left)\s*:/);
+
+    const seg = /@keyframes seg\s*\{[\s\S]*?\n\}\n/.exec(css)?.[0] ?? "";
+    expect(seg).toContain("stroke-dasharray");
+
+    for (const cls of [".bar-rise", ".seg-draw", ".block-in"]) {
+      expect(css).toContain(`[data-reveal="hidden"] ${cls}`);
+    }
+  });
+
+  it("kolom grafik blok bisa dioperasikan keyboard dan pembaca layar", () => {
+    const source = read("src/components/stats/report-blocks.tsx");
+    for (const token of [
+      'type="button"',
+      "aria-pressed={selected}",
+      "aria-label={",
+      'aria-live="polite"',
+      "onFocus=",
+    ]) {
+      expect(source).toContain(token);
+    }
+  });
 });

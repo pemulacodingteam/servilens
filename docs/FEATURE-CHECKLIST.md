@@ -22,7 +22,9 @@ Verifikasi baru PASS setelah pemilik proyek menjalankan pemeriksaan dan melapor.
 | FR-015 | Proteksi akses gambar | IMPLEMENTED | NOT RUN | `ProtectedImage` dan `LazyProtectedImage`. Hanya friksi UI. Cek klik kanan dan drag di browser |
 | FR-016 | Standar performa | IMPLEMENTED | NOT RUN | Lazy gambar, reduced motion, cache aset statis, preconnect Turnstile. Ukur Lighthouse dan CrUX sendiri, lihat `PERFORMANCE.md` |
 | FR-017 | Animasi landing page dan FAQ accordion | IMPLEMENTED | NOT RUN | Cek di browser, termasuk mode kurangi gerak dan keyboard |
-| FR-018 | Grafik dan gerak dashboard | IMPLEMENTED | NOT RUN | Cincin skor per kantor, bilah sebaran kantor di `/indeks`, bilah komposisi laporan di `/admin`, hover kartu dan baris tabel. Cek di browser dan mode kurangi gerak |
+| FR-018 | Dashboard `/indeks` mengikuti `design/servilens_dashboard.html` | IMPLEMENTED | NOT RUN | Empat kartu KPI dengan mini grafik, kartu gabungan (gauge skor dan grafik blok interaktif), heatmap skor per kantor, donat sebaran, lalu kartu per kantor dengan cincin skor. Bilah komposisi di `/admin`. Tanpa angka pembanding minggu lalu karena belum ada riwayat. Cek di browser dan mode kurangi gerak |
+| FR-019 | Grafik blok `/indeks`: tata letak sejajar kartu, urutkan, panah keyboard, unduh CSV, rincian tarif dan durasi | IMPLEMENTED | NOT RUN | Cek di browser lebar 1121 px ke atas dan bawahnya, unduhan CSV di bawah CSP, fokus keyboard |
+| FR-020 | Rapikan landing dan dashboard (alur satu section satu tugas, tanpa pesan berulang, satu aksi utama) | IMPLEMENTED | NOT RUN | Cek hero di HP, kartu biaya resmi, tombol footer, KPI tiga kolom, heatmap lebar penuh. Ukur Lighthouse mobile |
 | BR-001 | Logo, favicon, gambar OG | IMPLEMENTED | NOT RUN | Cek tampilan di tab browser dan pratinjau tautan |
 
 ## Menunggu manusia

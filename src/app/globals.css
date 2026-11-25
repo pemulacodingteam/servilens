@@ -39,6 +39,7 @@
 
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.03);
   --shadow-card-hover: 0 6px 18px rgba(16, 24, 40, 0.07);
+  --shadow-tooltip: 0 8px 24px rgba(15, 23, 42, 0.09);
   --shadow-drawer: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 
@@ -241,8 +242,39 @@
   animation: fade 400ms ease-out both;
 }
 
+/* Grafik dashboard lain. Batang naik dari dasar (transform saja), irisan donat
+   menggambar lewat stroke-dasharray (pengecualian kecil seperti cincin, lihat
+   docs/PERFORMANCE.md), blok memudar masuk berurutan lewat animation-delay. */
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.bar-rise {
+  transform-origin: bottom;
+  animation: grow-y 700ms var(--ease-out-expo) both;
+}
+
+@keyframes seg {
+  from {
+    stroke-dasharray: 0 200;
+  }
+}
+
+.seg-draw {
+  animation: seg 900ms var(--ease-out-expo) both;
+}
+
+.block-in {
+  animation: fade 450ms ease-out both;
+}
+
 [data-reveal="hidden"] .bar-grow,
-[data-reveal="hidden"] .ring-draw {
+[data-reveal="hidden"] .ring-draw,
+[data-reveal="hidden"] .bar-rise,
+[data-reveal="hidden"] .seg-draw,
+[data-reveal="hidden"] .block-in {
   animation-play-state: paused;
 }
 

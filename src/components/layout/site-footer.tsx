@@ -1,16 +1,11 @@
 import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
+import { ArrowRight } from "@/components/ui/icons";
 import { FOOTER_ITEMS, SITE } from "@/config/site";
 import { CopyrightYear } from "./copyright-year";
 import { DottedWordmark } from "./dotted-wordmark";
-
-const NOTES = [
-  "Bukan situs resmi instansi",
-  "Ketentuan dari sumber publik, bertanggal",
-  "Tanpa data pribadi pelapor",
-  "Tanpa nama petugas",
-] as const;
 
 // Hanya cadangan sebelum hidrasi, tahun aktif dihitung di browser.
 const FALLBACK_YEAR = new Date().getFullYear();
@@ -22,24 +17,22 @@ export function SiteFooter() {
   return (
     <footer className="bg-black pt-[84px] text-white">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-[#18181b] pb-[72px] md:flex-row md:items-end">
-          <h2 className="display-2">
-            Dari aturan di atas kertas ke praktik di loket.
+        <div className="flex flex-col items-start justify-between gap-8 border-b border-[#18181b] pb-16 md:flex-row md:items-end">
+          <h2 className="display-2 max-w-[560px]">
+            Pernah mengurus layanan publik? Ceritakan biayanya.
           </h2>
-          <div className="max-w-[400px]">
-            <p className="text-[15px] leading-[1.6] text-[#a1a1aa]">
-              Servilens mengukur selisih antara ketentuan resmi dan pengalaman
-              warga, supaya layanan publik bisa dibandingkan dengan data.
-            </p>
-          </div>
+          <ButtonLink href="/lapor" variant="white">
+            Laporkan pengalamanmu
+            <ArrowRight size={12} />
+          </ButtonLink>
         </div>
 
-        <div className="grid gap-8 pb-12 pt-16 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-8 pb-12 pt-14 md:grid-cols-[1.5fr_1fr]">
           <div>
             <div className="mb-2.5 text-[17px] font-semibold">{SITE.name}</div>
             <p className="max-w-[280px] text-[13px] leading-[1.6] text-[#a1a1aa]">
-              {SITE.tagline}. Karya {SITE.team} untuk Web Application
-              Competition {SITE.event}.
+              {SITE.tagline}. Karya untuk Web Application Competition{" "}
+              {SITE.event}.
             </p>
             <div className="mt-5 flex items-center gap-3">
               <LazyProtectedImage
@@ -67,16 +60,6 @@ export function SiteFooter() {
                   >
                     {item.label}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <div className={COLUMN_TITLE}>Catatan</div>
-            <ul className="flex flex-col gap-[9px]">
-              {NOTES.map((note) => (
-                <li key={note} className="text-sm text-[#d4d4d8]">
-                  {note}
                 </li>
               ))}
             </ul>

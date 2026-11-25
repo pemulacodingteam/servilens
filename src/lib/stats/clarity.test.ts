@@ -3,7 +3,7 @@ import {
   buildOfficeStats,
   clarityBand,
   clarityScore,
-  countByBand,
+  summarizeOffices,
 } from "./clarity";
 import type { StatRow } from "./schema";
 
@@ -98,22 +98,29 @@ describe("buildOfficeStats", () => {
   });
 });
 
-describe("countByBand", () => {
-  it("menghitung kantor per pita dengan urutan tetap", () => {
-    expect(
-      countByBand([
-        { band: "keruh" },
-        { band: "jernih" },
-        { band: "jernih" },
-      ]),
-    ).toEqual([
-      { band: "jernih", count: 2 },
-      { band: "agak-keruh", count: 0 },
-      { band: "keruh", count: 1 },
-    ]);
+describe("summarizeOffices", () => {
+  const officeNames = { [OFFICE_A]: "Kantor A", [OFFICE_B]: "Kantor B" };
+  const serviceNames = { skck: "SKCK" };
+
+  it("menggabungkan semua kantor dengan bobot jumlah laporan", () => {
+    const offices = buildOfficeStats({
+      rows: [
+        row({ office_id: OFFICE_A, report_count: 10, over_official_count: 0 }),
+        row({ office_id: OFFICE_B, report_count: 10, over_official_count: 5 }),
+      ],
+      officeNames,
+      serviceNames,
+    });
+    expect(summarizeOffices(offices)).toEqual({
+      score: 75,
+      band: "agak-keruh",
+      reportCount: 20,
+      compliantCount: 15,
+      overCount: 5,
+    });
   });
 
-  it("tetap mengembalikan tiga pita bernilai nol bila tidak ada kantor", () => {
-    expect(countByBand([]).map((entry) => entry.count)).toEqual([0, 0, 0]);
+  it("mengembalikan null bila tidak ada kantor", () => {
+    expect(summarizeOffices([])).toBeNull();
   });
 });

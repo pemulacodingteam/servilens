@@ -10,6 +10,7 @@ type Props = {
 export function Panel({ id, title, children, className = "" }: Props) {
   return (
     <section
+      id={id}
       aria-labelledby={`${id}-title`}
       className={`min-w-0 rounded-[10px] border border-app-border bg-white px-4 py-3.5 shadow-card ${className}`}
     >

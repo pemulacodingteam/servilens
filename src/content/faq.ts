@@ -1,10 +1,5 @@
 export const FAQ_ITEMS = [
   {
-    question: "Apa itu Servilens?",
-    answer:
-      "Servilens adalah alat ukur transparansi layanan publik. Ia menampilkan ketentuan resmi (biaya, waktu, dokumen), lalu membandingkannya dengan pengalaman warga yang baru saja mengurus.",
-  },
-  {
     question: "Apakah ini situs resmi pemerintah?",
     answer:
       "Bukan. Servilens adalah karya mahasiswa dan tidak mewakili instansi mana pun. Setiap ketentuan resmi akan disertai sumber peraturan dan tanggalnya supaya bisa dicek sendiri.",
@@ -17,7 +12,7 @@ export const FAQ_ITEMS = [
   {
     question: "Bagaimana Indeks Kejernihan dihitung?",
     answer:
-      "Indeks menghitung selisih antara ketentuan resmi dan laporan warga untuk biaya, waktu, dan dokumen. Skor tinggi berarti praktik di lapangan dekat dengan aturan.",
+      "Skor adalah persen pelapor yang membayar sesuai tarif resmi atau lebih murah. Tiap kombinasi kantor, layanan, dan jenis biaya dihitung sendiri. Lama proses hanya ditampilkan sebagai angka tengah dan belum ikut dinilai.",
   },
   {
     question: "Apakah saya perlu akun untuk melapor?",

@@ -1,11 +1,49 @@
 # Changelog
 
+## Per kantor dan Cara menghitung lebih rapi
+- Kartu per kantor disusun ulang: kepala memuat cincin skor, nama, jumlah laporan, dan lencana pita dalam satu baris (tidak ada lagi ruang kosong di tengah). Tiap kelompok layanan memuat judul dan skor, bilah, lalu empat angka dalam kotak kecil: sesuai tarif, tarif resmi, median dibayar (oranye bila di atas tarif), median proses. Kalimat panjang dihapus.
+- Grid kartu memakai `auto-fit` (minimal 360 px) sehingga tiga kantor tampil satu baris dan tidak ada kartu yatim di kolom kedua.
+- Panel "Cara menghitung" disusun ulang dari daftar kalimat menjadi: kotak rumus, legenda tiga pita warna dengan rentang skor, tiga catatan singkat berjudul, dan satu catatan penutup. Isi aturan tidak berubah.
+- Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
+## Rapikan landing dan dashboard mengikuti General Website Quality Standard
+Landing:
+- Hero hanya menyatakan penawaran sekali. Dua kartu (daftar layanan dan biaya resmi) yang memuat tarif sama digabung jadi satu kartu "Biaya resmi menurut peraturan" yang juga menjadi jalan masuk ke tiap layanan (HERO-10, STRUCT-14). Satu aksi utama "Laporkan pengalamanmu", satu aksi sekunder "Lihat Indeks Kejernihan" (CTA-11, CTA-13). Tombol "Buka aplikasi" tetap hanya di header.
+- Teks hero dan FAQ diperbaiki agar sesuai rumus sebenarnya (persen pelapor yang membayar sesuai tarif resmi atau lebih murah, lama proses belum dinilai).
+- "Masalah" hanya memuat masalah, tanpa jawaban yang diulang di "Cara kerja". Judul tidak lagi mengulang tiga butir di bawahnya.
+- "Cara kerja": daftar poin yang mengulang isi paragraf dan kartu contoh dihapus. Foto latar yang filenya belum ada (menghasilkan 404) dihapus beserta `public/images/README.md`. Teks kartu contoh dibesarkan.
+- FAQ: pertanyaan "Apa itu Servilens?" dihapus karena mengulang hero.
+- Footer: blok pitch yang mengulang hero diganti ajakan penutup dengan label dan tujuan yang sama dengan aksi utama hero. Kolom "Catatan" dihapus karena mengulang pengumuman atas dan FAQ. Varian tombol `white` ditambahkan.
+Dashboard `/indeks`:
+- Kartu KPI dari empat jadi tiga. "Skor gabungan" dihapus karena sudah jadi sorotan di kartu Kejernihan layanan. Grid tiga kolom mulai lebar desk.
+- Kartu "Sebaran kantor" (donat) dihapus karena mengulang lencana tiap kantor. Heatmap tampil selebar halaman di bagian "Perbandingan kantor".
+- Kode yang tidak lagi dipakai dihapus: `BandDonutCard`, `MiniShareBars`, `MiniSparkline`, `sparkPaths`, `countByBand` beserta tesnya.
+- Teks pengantar dan "Cara menghitung" diringkas, isi dan angka tetap sama.
+- Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
+## Grafik blok lebih rapat dan fitur eksplorasi
+- Grafik blok "Laporan per layanan": kolom kini melebar mengisi ruang (lebar minimal 56 px, maksimal 120 px) dan kartu rincian menjadi kolom grid sendiri di sebelah kanan, bukan lagi melayang absolut. Ruang kosong antara grafik dan kartu hilang, di layar sempit kartu tetap turun ke bawah grafik.
+- Kartu rincian kini memuat tarif resmi, median dibayar (oranye bila di atas tarif), median durasi, dan lencana pita (Jernih, Agak keruh, Keruh). Semua dari data yang sudah dimuat halaman.
+- Urutkan kolom: bawaan, skor terendah, laporan terbanyak. Skala tinggi blok tidak berubah saat diurutkan.
+- Navigasi keyboard: tombol panah kiri dan kanan, Home, End memindah fokus antar kolom.
+- Unduh CSV dari grafik (data agregat saja, tanpa data pelapor). Sel diawali `=`, `+`, `-`, `@` dinetralkan agar tidak terbaca sebagai rumus. Logika murni di `lib/stats/columns.ts` dengan tes.
+- Tinggi area blok grafik tidak lagi dikunci 10 x 8 px: sumbu dan blok meregang setinggi kartu rincian di sampingnya (tinggi minimal tetap sama), sehingga tidak ada ruang kosong di bawah grafik pada lebar wide. Label kolom diberi tinggi tetap 16 px supaya sumbu sejajar dengan blok.
+- Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
+## Dashboard indeks mengikuti desain
+- `/indeks` disusun ulang mengikuti `design/servilens_dashboard.html`: bagian Ringkasan (empat kartu KPI dengan mini grafik: batang skor per kantor, donat sesuai vs di atas tarif, tiga kolom porsi laporan, garis skor antar kelompok), Kejernihan layanan (kartu gabungan: gauge setengah lingkaran skor gabungan di kiri, grafik blok laporan per kelompok di kanan), Rincian skor (heatmap skor per kantor dan donat sebaran kantor), lalu Per kantor dan Cara menghitung seperti sebelumnya.
+- Grafik blok (`ReportBlocks`, client component) interaktif: kolom adalah tombol (hover, fokus, klik) dan kartu rincian menampilkan angka pasti. Bawaan memilih kelompok dengan skor terendah. Satu blok satu laporan, atau mewakili beberapa laporan bila kolom lebih dari 10 blok.
+- Tidak ada angka "vs minggu lalu" karena riwayat belum disimpan. Tidak ada query atau skema baru, semua dari data yang sudah dimuat halaman. Skor gabungan memakai bobot jumlah laporan (`summarizeOffices`).
+- Logika grafik dipisah ke `lib/stats/chart.ts` (busur donat, skala blok, kurva garis) dengan tes. `Panel` kini memberi `id` pada section supaya bisa jadi tujuan tautan `#cara-menghitung`. Panel sebaran bilah di `/indeks` diganti donat, `SegmentedBar` tetap dipakai di `/admin`.
+- Tidak ada dependensi, skema, atau env baru. Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
+
 ## Grafik dan gerak dashboard
 - `/indeks`: skor kantor kini cincin SVG (`ScoreRing`) yang tergambar dari kosong sampai nilainya, angka di tengah naik bersamaan. Panel baru "Sebaran kantor menurut kategori" memakai bilah bersegmen (`SegmentedBar`) yang tumbuh dari kiri. Sebaran dihitung `countByBand`, selalu tiga pita berurutan.
 - `/admin`: panel "Komposisi laporan" (disetujui dan ditolak) memakai `SegmentedBar` yang sama. Baris tabel masuk memudar berurutan (maksimal 12 langkah) dan memberi latar tipis saat hover.
 - Kartu ringkasan dan kartu kantor: border dan bayangan berubah halus saat hover, tanpa transform karena `rise-in` memakai fill both.
 - Warna semantik dipusatkan di `components/app/tone.ts` dan `components/stats/band-style.ts` (sebelumnya peta warna ada di dalam kartu kantor).
 - Cincin dan bilah menunggu kartunya muncul (reveal). Mati total pada mode kurangi gerak. Cincin dekoratif, skor tetap dibaca lewat teks. Pengecualian performa `stroke-dashoffset` dicatat di `PERFORMANCE.md`.
+- Skrip data uji untuk melihat grafik: `scripts/demo-data.sql` (menambah laporan palsu bertanda kunci khusus) dan `scripts/demo-data-cleanup.sql` (menghapus hanya data itu). Jalankan manual di SQL Editor, hapus sebelum tautan dikumpulkan.
 - Tes baru: `countByBand`, keyframes `ring` dan `fade`, penjaga `ScoreRing` dan hover kartu. Tidak ada dependensi, skema, atau env baru.
 - Belum dijalankan oleh AI. Verifikasi menunggu pemilik proyek.
 
