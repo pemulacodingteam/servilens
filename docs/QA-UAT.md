@@ -31,7 +31,7 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Isi sebagian, ketuk Layanan di bawah (HP), lalu kembali ke Lapor                    | Isian masih ada                                                                                  |
 | Isi sebagian, pindah ke tab browser lain, kembali                                   | Isian masih ada                                                                                  |
 | Isi sebagian, tutup tab, buka `/lapor` lagi                                         | Isian masih ada                                                                                  |
-| Ganti layanan setelah memilih kantor                                                | Kantor dan jenis biaya kosong lagi. Tanggal, biaya, dan lama proses tetap                        |
+| Ganti layanan setelah memilih kantor                                                | Kantor dan keperluan kosong lagi. Tanggal, biaya, dan lama proses tetap                        |
 | Buka `/lapor?layanan=skck` saat draf berisi layanan lain                            | Layanan SKCK terpilih. Tanggal, biaya, dan lama proses dari draf tetap                           |
 | Kirim isian yang salah                                                              | Galat tampil, isian tidak hilang, refresh tetap memulihkannya                                    |
 | Kirim laporan sampai muncul "Terima kasih"                                          | Draf terhapus: ketuk Kirim laporan lain, form kosong. Refresh tetap kosong                       |

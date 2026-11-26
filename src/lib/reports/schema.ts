@@ -10,7 +10,7 @@ import { daysBetween } from "./dates";
 export const FIELD_MESSAGES = {
   serviceSlug: "Pilih layanan.",
   officeId: "Pilih kantor.",
-  feeVariant: "Pilih jenis biaya.",
+  feeVariant: "Pilih keperluan.",
   paidAmountIdr: "Isi biaya dengan angka rupiah, mulai dari 0.",
   durationMinutes: "Isi lama proses dengan angka lebih dari 0.",
   experiencedOn: "Pilih tanggal mengurus dalam 365 hari terakhir.",

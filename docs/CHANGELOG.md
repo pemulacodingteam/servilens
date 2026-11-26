@@ -1,5 +1,11 @@
 # Changelog
 
+## Bahasa lebih mudah dipahami warga
+
+- "Jenis biaya" diganti "Keperluan" di form, pesan galat, Indeks, Privasi, dan FAQ (contoh: layanan Perpanjangan SIM, keperluan SIM A). Nama kolom data (`fee_variant`) tidak berubah.
+- "Median" jadi "Umumnya" (disertai penjelasan nilai tengah), "pita" jadi "kategori", "Kantor terukur" jadi "Kantor dinilai", "Primer dan Sekunder" jadi "Sumber utama dan Sumber pendukung", "Estimasi" jadi "Perkiraan", "Unduh CSV" jadi "Unduh data". Header kolom berkas unduhan ikut diganti.
+- "Anti-spam" jadi pemeriksaan "bukan robot", dan istilah teknis (validasi di server, hash, garam rahasia, kunci acak) diganti kalimat biasa di FAQ dan Privasi. Belum dijalankan oleh AI.
+
 ## Draf form laporan dan dashboard HP seperti aplikasi
 
 - Draf form `/lapor`: layanan, kantor, jenis biaya, tanggal, biaya, lama proses, dan satuan disimpan otomatis di `localStorage` perangkat, jadi tidak hilang saat refresh, pindah tab, atau pindah menu. Logika murni ada di `src/lib/reports/draft.ts` (validasi ulang isi penyimpanan, kedaluwarsa tujuh hari, pembersihan nilai yang layanan atau kantornya sudah tidak ada) dan akses penyimpanan di `draft-storage.ts`. Draf dihapus setelah laporan terkirim atau lewat tombol Kosongkan isian. Layanan dari alamat `?layanan=` menang atas draf. Kunci pengiriman ikut tersimpan supaya kirim ulang setelah jawaban server hilang tidak membuat laporan ganda.

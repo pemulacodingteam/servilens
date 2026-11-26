@@ -26,7 +26,7 @@ const FIELD =
 const OFFICIAL_ROWS = [
   "Dokumen persyaratan",
   "Biaya resmi",
-  "Estimasi waktu",
+  "Perkiraan waktu",
   "Sumber aturan dan tanggalnya",
 ] as const;
 
@@ -37,8 +37,8 @@ const REPORT_FIELDS = [
 ] as const;
 
 const INDEX_RULES = [
-  "Dihitung per kantor, layanan, dan jenis biaya",
-  "Hanya laporan yang lolos anti-spam",
+  "Dihitung per kantor, layanan, dan keperluan",
+  "Hanya laporan yang lolos pemeriksaan bukan robot",
   "Skor = persen pelapor yang membayar sesuai tarif",
 ] as const;
 

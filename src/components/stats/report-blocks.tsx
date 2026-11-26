@@ -120,7 +120,7 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
             </select>
           </label>
           <button type="button" onClick={downloadCsv} className={BUTTON_SECONDARY}>
-            Unduh CSV
+            Unduh data
           </button>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -251,12 +251,12 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
               value={formatFee(active.officialFeeIdr)}
             />
             <PlainRow
-              label="Median dibayar"
+              label="Umumnya dibayar"
               value={formatFee(active.medianPaidIdr)}
               warn={active.medianPaidIdr > active.officialFeeIdr}
             />
             <PlainRow
-              label="Median durasi"
+              label="Umumnya proses"
               value={formatDuration(active.medianDurationMinutes)}
             />
           </dl>

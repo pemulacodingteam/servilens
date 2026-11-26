@@ -95,7 +95,7 @@ export default async function IndexPage() {
               seluruh pelapor, dikali 100.
             </p>
             <p className="mt-2 text-xs leading-relaxed text-app-muted">
-              Tiap kombinasi kantor, layanan, dan jenis biaya dihitung sendiri.
+              Tiap kombinasi kantor, layanan, dan keperluan dihitung sendiri.
               Skor kantor adalah gabungan semuanya.
             </p>
           </div>
@@ -111,7 +111,7 @@ export default async function IndexPage() {
               </li>
             ))}
             <li className="text-xs leading-normal text-app-muted">
-              Batas pita ditetapkan tim Servilens, bukan standar pemerintah.
+              Batas kategori ditetapkan tim Servilens, bukan standar pemerintah.
             </li>
           </ul>
         </div>
@@ -136,11 +136,12 @@ export default async function IndexPage() {
           </div>
           <div>
             <dt className="text-sm font-semibold text-app-text">
-              Median dan lama proses
+              Arti angka “umumnya”
             </dt>
             <dd className="mt-1 text-xs leading-relaxed text-app-muted">
-              Median adalah nilai tengah. Lama proses hanya ditampilkan dan
-              belum ikut menentukan skor.
+              Umumnya berarti nilai tengah: separuh pelapor membayar atau
+              menunggu lebih dari itu, separuh kurang. Lama proses hanya
+              ditampilkan dan belum ikut menentukan skor.
             </dd>
           </div>
         </dl>
@@ -163,7 +164,7 @@ function Content({ data }: { data: Loaded }) {
       <Panel id="belum-ada" title="Belum ada indeks yang bisa ditampilkan">
         <p className="max-w-[560px] text-sm leading-relaxed text-app-muted">
           Sampai sekarang baru {totalReports} laporan yang masuk. Skor muncul
-          setelah satu kantor, layanan, dan jenis biaya punya minimal{" "}
+          setelah satu kantor, layanan, dan keperluan punya minimal{" "}
           {MIN_REPORTS_FOR_STATS} laporan. Sebelum itu tidak ada angka yang
           ditampilkan, supaya tidak menyesatkan.
         </p>

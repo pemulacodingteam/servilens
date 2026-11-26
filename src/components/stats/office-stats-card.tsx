@@ -112,12 +112,12 @@ function GroupBlock({
         />
         <Stat label="Tarif resmi" value={formatFee(group.officialFeeIdr)} />
         <Stat
-          label="Median dibayar"
+          label="Umumnya dibayar"
           value={formatFee(group.medianPaidIdr)}
           warn={paidAboveOfficial}
         />
         <Stat
-          label="Median proses"
+          label="Umumnya proses"
           value={formatDuration(group.medianDurationMinutes)}
         />
       </dl>

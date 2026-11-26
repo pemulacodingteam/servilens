@@ -53,8 +53,8 @@ export async function submitReport(
     parsed.data.feeVariant,
   );
   if (officialFeeIdr === null) {
-    return failure("Jenis biaya tidak dikenal.", {
-      feeVariant: "Pilih jenis biaya.",
+    return failure("Keperluan tidak dikenal.", {
+      feeVariant: "Pilih keperluan.",
     });
   }
 
@@ -72,7 +72,7 @@ export async function submitReport(
     nodeEnv: process.env.NODE_ENV,
   });
   if (!human) {
-    return failure("Verifikasi anti-spam gagal. Selesaikan lalu kirim lagi.");
+    return failure("Pemeriksaan \"bukan robot\" gagal. Selesaikan lalu kirim lagi.");
   }
 
   const salt = resolveSalt(env.RATE_LIMIT_SALT, process.env.NODE_ENV);

@@ -45,8 +45,8 @@ const CSV_HEADER = [
   "Total laporan",
   "Skor (%)",
   "Tarif resmi (Rp)",
-  "Median dibayar (Rp)",
-  "Median durasi (menit)",
+  "Umumnya dibayar (Rp)",
+  "Umumnya proses (menit)",
 ];
 
 // Sel diawali = + - @ bisa dibaca spreadsheet sebagai rumus, jadi diberi

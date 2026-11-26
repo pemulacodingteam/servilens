@@ -241,7 +241,7 @@ function ReportFormBody({
 
     const needsCaptcha = turnstileSiteKey !== "";
     if (needsCaptcha && !captchaTokenRef.current) {
-      setLocalError("Selesaikan verifikasi anti-spam dulu.");
+      setLocalError("Selesaikan pemeriksaan \"bukan robot\" dulu.");
       summaryRef.current?.focus();
       return;
     }
@@ -371,7 +371,7 @@ function ReportFormBody({
 
         <Field
           id="feeVariant"
-          label="Jenis biaya"
+          label="Keperluan"
           error={fieldErrors.feeVariant}
         >
           <select
@@ -391,7 +391,7 @@ function ReportFormBody({
             <option value="">
               {values.serviceSlug === ""
                 ? "Pilih layanan dulu"
-                : "Pilih jenis biaya"}
+                : "Pilih keperluan"}
             </option>
             {service?.feeLabels.map((label) => (
               <option key={label} value={label}>

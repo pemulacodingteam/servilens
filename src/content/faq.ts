@@ -12,12 +12,12 @@ export const FAQ_ITEMS = [
   {
     question: "Bagaimana Indeks Kejernihan dihitung?",
     answer:
-      "Skor adalah persen pelapor yang membayar sesuai tarif resmi atau lebih murah. Tiap kombinasi kantor, layanan, dan jenis biaya dihitung sendiri. Lama proses hanya ditampilkan sebagai angka tengah dan belum ikut dinilai.",
+      "Skor adalah persen pelapor yang membayar sesuai tarif resmi atau lebih murah. Tiap kombinasi kantor, layanan, dan keperluan dihitung sendiri. Lama proses hanya ditampilkan sebagai angka yang umum terjadi dan belum ikut dinilai.",
   },
   {
     question: "Apakah saya perlu akun untuk melapor?",
     answer:
-      "Tidak. Laporan dikirim tanpa akun dan tanpa data pribadi pelapor. Form dilindungi anti-spam dan divalidasi di server.",
+      "Tidak. Laporan dikirim tanpa akun dan tanpa data pribadi pelapor. Form dilindungi pemeriksaan \"bukan robot\" agar tidak dibanjiri laporan palsu.",
   },
   {
     question: "Apakah nama petugas ditampilkan?",

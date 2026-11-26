@@ -21,7 +21,7 @@ export const BAND_SUMMARY: Record<
 > = {
   jernih: {
     headline: "Layanan publik tergolong jernih",
-    copy: "Sebagian besar pelapor membayar sesuai tarif resmi di kantor yang sudah terukur.",
+    copy: "Sebagian besar pelapor membayar sesuai tarif resmi di kantor yang sudah dinilai.",
   },
   "agak-keruh": {
     headline: "Ada pelapor yang membayar di atas tarif",

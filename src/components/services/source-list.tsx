@@ -1,7 +1,7 @@
 import { formatDateId } from "@/lib/format";
 import type { Source } from "@/lib/services/schema";
 
-const KIND_LABEL = { primer: "Primer", sekunder: "Sekunder" } as const;
+const KIND_LABEL = { primer: "Sumber utama", sekunder: "Sumber pendukung" } as const;
 const KIND_STYLE = {
   primer: "bg-app-tint text-app-primary",
   sekunder: "bg-app-input text-app-text-2",
@@ -48,7 +48,7 @@ export function SourceList({ sources }: { sources: readonly Source[] }) {
         ))}
       </ul>
       <p className="mt-3 text-xs leading-normal text-app-muted">
-        Primer: peraturan atau standar pelayanan resmi. Sekunder: media atau
+        Sumber utama: peraturan atau standar pelayanan resmi. Sumber pendukung: media atau
         ulasan hukum yang merangkum aturan.
       </p>
     </>

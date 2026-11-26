@@ -23,10 +23,10 @@ export default function PrivacyPage() {
       <Panel id="data-laporan" title="Isi laporan">
         <p className={BODY}>Satu laporan hanya memuat:</p>
         <ul className={`${BODY} ${LIST} mt-2`}>
-          <li>layanan, kantor, dan jenis biaya yang kamu pilih,</li>
+          <li>layanan, kantor, dan keperluan yang kamu pilih,</li>
           <li>biaya yang kamu bayar dan lama prosesnya,</li>
           <li>tanggal kamu mengurus,</li>
-          <li>kunci acak yang mencegah laporan ganda dari klik dua kali.</li>
+          <li>kode acak yang mencegah laporan ganda dari klik dua kali.</li>
         </ul>
         <p className={`${BODY} mt-2`}>
           Tidak ada nama, email, nomor telepon, nama petugas, maupun kolom teks
@@ -35,20 +35,21 @@ export default function PrivacyPage() {
         </p>
       </Panel>
 
-      <Panel id="pembatas-laju" title="Pembatas pengiriman">
+      <Panel id="pembatas-laju" title="Batas jumlah laporan">
         <p className={BODY}>
           Untuk mencegah pengiriman massal, jumlah laporan per jaringan
-          dibatasi. Yang disimpan hanya hash satu arah dari alamat IP yang
-          dicampur garam rahasia, bukan alamat IP aslinya, dan barisnya dihapus
+          dibatasi. Yang disimpan hanya kode acak yang dibuat dari alamat IP dan
+          tidak bisa dikembalikan menjadi alamat aslinya. Kode itu dihapus
           setelah dua hari.
         </p>
       </Panel>
 
-      <Panel id="anti-spam" title="Pemeriksaan anti-spam">
+      <Panel id="anti-spam" title="Pemeriksaan bukan robot">
         <p className={BODY}>
-          Form laporan memakai Cloudflare Turnstile untuk membedakan manusia
-          dari bot. Pemeriksaan ini berjalan di browser dan diproses Cloudflare
-          sesuai kebijakan privasi mereka.
+          Form laporan memakai Cloudflare Turnstile untuk memastikan
+          pengirimnya manusia, bukan program otomatis. Pemeriksaan ini
+          berjalan di browser dan diproses Cloudflare sesuai kebijakan privasi
+          mereka.
         </p>
       </Panel>
 
@@ -63,14 +64,14 @@ export default function PrivacyPage() {
       <Panel id="draf" title="Draf di perangkatmu">
         <p className={BODY}>
           Saat kamu mengisi form laporan, isiannya disimpan sementara di
-          penyimpanan browser perangkatmu supaya tidak hilang bila halaman
+          penyimpanan di browser perangkatmu supaya tidak hilang bila halaman
           dimuat ulang atau kamu berpindah menu. Isiannya tidak dikirim ke
           server sebelum kamu menekan Kirim laporan.
         </p>
         <ul className={`${BODY} ${LIST} mt-2`}>
           <li>
-            hanya berisi pilihan layanan, kantor, jenis biaya, tanggal, biaya,
-            lama proses, dan kunci acak,
+            hanya berisi pilihan layanan, kantor, keperluan, tanggal, biaya,
+            lama proses, dan kode acak,
           </li>
           <li>
             dihapus setelah laporan terkirim, lewat tombol Kosongkan isian, atau

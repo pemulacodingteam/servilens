@@ -23,7 +23,7 @@ Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
 - Angka laporan hanya berasal dari warga yang mengisi form. Sebelum ada cukup
   laporan, halaman publik menyatakan belum ada data dan tidak menampilkan skor.
 - Tanpa teks bebas, tanpa data pribadi pelapor, tanpa nama petugas.
-- Indeks per kantor, layanan, dan jenis biaya baru tampil bila ada minimal 5
+- Indeks per kantor, layanan, dan keperluan baru tampil bila ada minimal 5
   laporan yang disetujui.
 
 ## Kebutuhan
