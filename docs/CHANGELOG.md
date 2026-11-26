@@ -1,5 +1,7 @@
 # Changelog
 
+cek123
+
 ## Navigasi HP: bilah di bawah layar
 
 - Di HP (di bawah 769px) laci samping diganti bilah navigasi tetap di bawah layar, tiga tab: Layanan, Lapor, Indeks (komponen `AppBottomNav`, label pendek dari `shortLabel` di `app-nav.ts`, nama lengkap tetap jadi nama aksesibel). Tinggi 56px, mendukung area aman bawah, item aktif memakai `aria-current`.
