@@ -22,12 +22,12 @@ export function DottedWordmark() {
         x="50%"
         y="200"
         textAnchor="middle"
-        fontFamily="'Plus Jakarta Sans Variable', sans-serif"
         fontWeight="700"
         fontSize="220"
         textLength="1080"
         lengthAdjust="spacing"
         fill="url(#dot-matrix)"
+        style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
       >
         {SITE.name}
       </text>

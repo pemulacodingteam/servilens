@@ -14,6 +14,14 @@ describe("gerak landing page", () => {
     expect(block).not.toMatch(/\b(top|left|width|height|margin|padding)\s*:/);
   });
 
+  it("hero tidak disembunyikan oleh animasi masuk (hanya transform)", () => {
+    const block =
+      /@keyframes rise-soft\s*\{[\s\S]*?\n\}\n/.exec(css)?.[0] ?? "";
+    expect(block).toContain("transform");
+    expect(block).not.toContain("opacity");
+    expect(css).toMatch(/\.hero-rise\s*\{[^}]*rise-soft/);
+  });
+
   it("reveal hanya aktif lewat atribut sehingga konten aman tanpa JavaScript", () => {
     expect(css).toContain('[data-reveal="hidden"]');
     expect(css).not.toMatch(/\.reveal\s*\{[^}]*opacity:\s*0/);

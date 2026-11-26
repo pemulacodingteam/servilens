@@ -42,6 +42,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: false,
+  // CSS Tailwind hanya sekitar 11 KB terkompresi. Disisipkan ke HTML supaya
+  // tidak ada permintaan CSS yang memblokir render dan rantai HTML, CSS, font
+  // jadi lebih pendek. Aman terhadap CSP karena style-src sudah 'unsafe-inline'.
+  experimental: {
+    inlineCss: true,
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

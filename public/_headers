@@ -1,8 +1,9 @@
-# Aset statis tanpa hash di nama file. Tanpa "immutable" supaya penggantian
-# gambar tetap sampai ke pengunjung dalam sehari. Aset /_next/static/ sudah
-# ber-hash dan dikelola oleh build.
+# Aset statis tanpa hash di nama file. Semua rujukan lewat assetUrl()
+# (src/config/assets.ts) yang menambah ?v=, jadi mengganti isi berkas cukup
+# dengan menaikkan ASSET_VERSION. Karena itu cache setahun aman dipakai.
+# Aset /_next/static/ sudah ber-hash dan dikelola oleh build.
 /brand/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=31536000, immutable
 
 /images/*
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/plus-jakarta-sans";
 import { AnchorRealign } from "@/components/layout/anchor-realign";
+import { fontSans } from "@/config/fonts";
 import { SITE } from "@/config/site";
 import "./globals.css";
 
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="id"
       data-scroll-behavior="smooth"
-      className="h-full antialiased"
+      className={`${fontSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
         {children}

@@ -95,7 +95,7 @@ describe("aturan gambar di kode sumber", () => {
     }
   });
 
-  it("aset statis tanpa hash tidak diberi immutable", () => {
+  it("cache setahun immutable hanya aman karena semua rujukan aset berversi", () => {
     const headers = readFileSync(
       join(process.cwd(), "public", "_headers"),
       "utf8",
@@ -106,6 +106,20 @@ describe("aturan gambar di kode sumber", () => {
       .split("\n")
       .filter((line) => line.includes("Cache-Control"));
     expect(rules.length).toBe(2);
-    for (const rule of rules) expect(rule).not.toContain("immutable");
+    for (const rule of rules) {
+      expect(rule).toContain("max-age=31536000");
+      expect(rule).toContain("immutable");
+    }
+
+    const rawReference = /["'`]\/(brand|images)\//;
+    for (const file of files) {
+      if (file.endsWith("assets.ts")) continue;
+      const offenders = readFileSync(file, "utf8")
+        .split("\n")
+        .filter(
+          (line) => rawReference.test(line) && !line.includes("assetUrl("),
+        );
+      expect(offenders, file).toEqual([]);
+    }
   });
 });

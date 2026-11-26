@@ -1,5 +1,14 @@
 # Changelog
 
+## Perbaikan PageSpeed: CSS inline, font preload, cache aset setahun
+
+- CSS disisipkan ke HTML (`experimental.inlineCss`), menghapus permintaan CSS yang memblokir render (estimasi hemat 300 ms) dan memperpendek rantai HTML, CSS, font.
+- Font dipindah dari impor CSS `@fontsource` ke `next/font/local` (`src/config/fonts.ts`): subset latin, preload otomatis, fallback Arial dengan metrik disesuaikan. Token `--font-sans` kini memakai `var(--font-jakarta)`, dan wordmark titik di footer ikut.
+- Cache `/brand/*` dan `/images/*` dinaikkan dari satu hari ke satu tahun `immutable`. Semua rujukan aset kini lewat `assetUrl()` (`src/config/assets.ts`, `?v=ASSET_VERSION`). Tes cache diganti: memeriksa header baru dan menolak rujukan aset tanpa versi.
+- `servilens-mark.webp` diperkecil dari 192 px (16 KB) ke 96 px (sekitar 5 KB), sesuai ukuran tampil.
+- Animasi hero memakai keyframes `rise-soft` (hanya transform) sehingga konten hero tidak mulai dari opacity 0. Tes gerak ditambah.
+- Perubahan environment variable atau skema data: tidak ada. Belum dibuild dan belum dijalankan oleh AI, jalankan `npm run verify` sebelum deploy.
+
 ## Standar visual: hover kartu dihapus, token warna
 
 - Kartu ringkasan, kartu kantor, dan baris tabel admin tidak lagi berubah border, bayangan, atau latar saat kursor menyentuhnya. Token `shadow-card-hover` dihapus. Animasi grafik dan dashboard (bilah tumbuh, cincin dan donat menggambar, batang naik, blok memudar, angka naik, reveal saat gulir) tidak diubah.

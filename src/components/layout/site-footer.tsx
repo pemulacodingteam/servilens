@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { ArrowRight } from "@/components/ui/icons";
 import { ART } from "@/config/art";
+import { assetUrl } from "@/config/assets";
 import { FOOTER_ITEMS, SITE } from "@/config/site";
 import { CopyrightYear } from "./copyright-year";
 import { DottedWordmark } from "./dotted-wordmark";
@@ -45,7 +46,7 @@ export function SiteFooter() {
             </p>
             <div className="mt-5 flex items-center gap-3">
               <LazyProtectedImage
-                src="/brand/pemula-coding.webp"
+                src={assetUrl("/brand/pemula-coding.webp")}
                 label="Logo Tim Pemula Coding"
                 width={96}
                 height={96}

@@ -2,7 +2,7 @@
 
 Semua berkas WebP, dipasang lewat `ProtectedImage` atau `LazyProtectedImage` (friksi UI, bukan jaminan). Jangan taruh gambar privat di folder `public/`. Nama berkas dan pemetaan layanan ada di `src/config/art.ts`.
 
-Dibuat dengan prompt Gemini. Stiker dan ilustrasi layanan awalnya berlatar hijau `#00FF00`, lalu dibuang jadi transparan. Bila mengganti gambar, pakai nama berkas yang sama dan tetap WebP, maksimal 60 KB.
+Dibuat dengan prompt Gemini. Stiker dan ilustrasi layanan awalnya berlatar hijau `#00FF00`, lalu dibuang jadi transparan. Bila mengganti gambar, pakai nama berkas yang sama dan tetap WebP, maksimal 60 KB, lalu naikkan `ASSET_VERSION` di `src/config/assets.ts` supaya pengunjung tidak memakai versi lama dari cache.
 
 | Berkas                          | Ukuran                | Dipakai di                                |
 | ------------------------------- | --------------------- | ----------------------------------------- |

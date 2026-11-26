@@ -2,13 +2,14 @@ import { ProtectedImage } from "@/components/ui/protected-image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { assetUrl } from "@/config/assets";
 
 export default function NotFound() {
   return (
     <main className="flex flex-1 items-center py-24">
       <Container>
         <ProtectedImage
-          src="/brand/servilens-logo.webp"
+          src={assetUrl("/brand/servilens-logo.webp")}
           label="Logo Servilens"
           width={200}
           height={144}
