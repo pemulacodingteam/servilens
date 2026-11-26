@@ -8,9 +8,9 @@ const REVIEWED_ON = "2026-11-24";
 
 const PP_76_2020_SOURCE = {
   title: "Lampiran PP Nomor 76 Tahun 2020 (tarif PNBP Polri)",
-  publisher: "JDIH Sekretariat Kabinet",
+  publisher: "JDIH Kementerian Keuangan",
   kind: "primer",
-  url: "https://jdih.setkab.go.id//puu/buka_puu/176306/Lampiran_PP_Nomor_76_Tahun_2020.pdf",
+  url: "https://jdih.kemenkeu.go.id/api/download/4f94fbec-2af5-4cd5-ab44-6c37147b27ec/76TAHUN2020PP.pdf",
   reviewedOn: REVIEWED_ON,
 } as const;
 
@@ -34,9 +34,9 @@ const LOCAL_DOCUMENTS_NOTE =
 
 const PERPRES_96_2018_SOURCE = {
   title: "Peraturan Presiden Nomor 96 Tahun 2018",
-  publisher: "JDIH Sekretariat Kabinet",
+  publisher: "Sekretariat Kabinet",
   kind: "primer",
-  url: "https://jdih.setkab.go.id/PUUdoc/175657/Perpres%20Nomor%2096%20Tahun%202018.pdf",
+  url: "https://setkab.go.id/wp-content/uploads/2018/10/Perpres-Nomor-96-Tahun-2018-2.pdf",
   reviewedOn: CIVIL_REGISTRY_REVIEWED_ON,
 } as const;
 
@@ -44,7 +44,7 @@ const OMBUDSMAN_FREE_FEE_SOURCE = {
   title: "Mudahnya penduduk mendapat KTP-el (memuat penjelasan Pasal 79A)",
   publisher: "Ombudsman Republik Indonesia",
   kind: "sekunder",
-  url: "https://ombudsman.go.id/news/download/artikel--mudahnya-penduduk-mendapat-ktp-el",
+  url: "https://ombudsman.go.id/artikel/r/artikel--mudahnya-penduduk-mendapat-ktp-el",
   reviewedOn: REVIEWED_ON,
 } as const;
 
