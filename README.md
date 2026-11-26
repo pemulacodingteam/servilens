@@ -10,12 +10,15 @@ Karya **Tim Pemula Coding** untuk Web Application Competition **Techcomfest 2027
 
 ## Daftar isi
 
+- [Filosofi nama](#filosofi-nama)
+- [Tema dan solusi](#tema-dan-solusi)
+- [Sejauh mana berfungsi](#sejauh-mana-berfungsi)
+- [Desain UI dan UX](#desain-ui-dan-ux)
+- [Teknologi](#teknologi)
 - [Masalah yang diselesaikan](#masalah-yang-diselesaikan)
 - [Cara kerja](#cara-kerja)
-- [Fitur](#fitur)
 - [Halaman di aplikasi](#halaman-di-aplikasi)
 - [Privasi dan prinsip data](#privasi-dan-prinsip-data)
-- [Teknologi](#teknologi)
 - [Menjalankan di komputer sendiri](#menjalankan-di-komputer-sendiri)
 - [Menyiapkan basis data](#menyiapkan-basis-data)
 - [Memeriksa kualitas kode](#memeriksa-kualitas-kode)
@@ -24,6 +27,88 @@ Karya **Tim Pemula Coding** untuk Web Application Competition **Techcomfest 2027
 - [Keamanan](#keamanan)
 - [Dokumentasi lain](#dokumentasi-lain)
 - [Status dan batasan](#status-dan-batasan)
+
+## Filosofi nama
+
+**Servilens** adalah gabungan dua kata: **servis** dan **lensa**.
+
+- **Servis** adalah layanan publik, hal-hal yang diurus warga setiap hari: SIM, kartu keluarga, SKCK, KTP-el. Layanan yang baik semestinya mudah dipahami sebelum didatangi.
+- **Lensa** adalah alat untuk melihat dengan jelas. Lensa tidak mengubah apa yang ada di depannya, tetapi membuat yang buram menjadi terang dan yang jauh menjadi dekat.
+
+Servilens bekerja seperti lensa itu. Ia tidak menghakimi siapa pun. Ia hanya menaruh dua gambar berdampingan, **aturan resmi** dan **pengalaman warga**, lalu memperlihatkan selisihnya.
+
+Karena itu skornya bernama **Indeks Kejernihan**. Seperti air, layanan bisa **jernih** (praktik di lapangan sama dengan aturan), **agak keruh**, atau **keruh**. Pilihan kata ini sejalan dengan semangat Techcomfest 2027, "Dive into the Ultimate Tech Core of Digital Innovation": menyelam sampai ke inti layanan publik, dengan lensa yang membuat dasarnya terlihat.
+
+## Tema dan solusi
+
+| Hal                  | Isi                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Sub-tema             | Sub-Tema 1: Smart Governance and Public Service (Web Innovation for Efficient and Transparent Public Services)    |
+| SDG terkait          | SDG 16, Peace, Justice, and Strong Institutions (target 16.6 institusi yang transparan dan 16.10 akses informasi) |
+| Fokus yang dijawab   | Transparansi, akuntabilitas, dan efisiensi pelayanan publik                                                       |
+| Wilayah              | Malang Raya: Kota Malang, Kabupaten Malang, dan Kota Batu                                                         |
+| Layanan yang dicakup | Perpanjangan SIM, Kartu Keluarga, SKCK, KTP Elektronik, Akta Kelahiran, Surat Keterangan Pindah                   |
+
+**Masalahnya.** Warga sering tiba di loket tanpa tahu biaya resmi, lama proses yang wajar, dan dokumen yang harus dibawa. Tanpa pembanding, selisih biaya sulit disadari dan tidak ada data antar kantor.
+
+**Solusinya.** Servilens menyatukan tiga hal di satu tempat: ketentuan resmi lengkap dengan sumber dan tanggal tinjau, laporan pengalaman warga tanpa akun, dan Indeks Kejernihan per kantor dan per layanan.
+
+**Dampaknya.**
+
+- Warga datang dengan informasi yang benar, sehingga lebih sulit dirugikan oleh ketidaktahuan.
+- Pengelola dan publik punya data pembanding antar kantor, bukan sekadar kesan.
+- Indeks hanya menilai kantor dan layanan, bukan individu, dan baru tampil bila ada cukup laporan, sehingga tidak menuduh berdasarkan satu cerita.
+
+## Sejauh mana berfungsi
+
+Semua fitur di bawah sudah dibangun di dalam kode dan dilengkapi tes otomatis (Vitest) untuk logika intinya. Status implementasi dan verifikasi tiap fitur dicatat apa adanya di [`docs/FEATURE-CHECKLIST.md`](docs/FEATURE-CHECKLIST.md).
+
+| Fitur               | Yang bisa dilakukan                                                                                                                           | Halaman       |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Katalog layanan     | Melihat biaya resmi, dokumen, estimasi waktu, dan sumber aturan beserta tanggal tinjau untuk enam layanan                                     | `/layanan`    |
+| Laporan pengalaman  | Mengirim biaya yang dibayar, lama proses, dan kantor tanpa akun, dengan anti-spam Turnstile, validasi di server, dan batas 10 laporan per jam | `/lapor`      |
+| Indeks Kejernihan   | Skor per kantor, layanan, dan jenis biaya, tampil bila ada minimal 5 laporan disetujui. Sebelum itu halaman menyatakan data belum tersedia    | `/indeks`     |
+| Dashboard statistik | Kartu ringkasan, gauge skor, grafik blok interaktif (urutkan, keyboard, unduh CSV), heatmap per kantor, donat sebaran, dan kartu per kantor   | `/indeks`     |
+| Moderasi admin      | Menolak atau memulihkan laporan, mengaktifkan atau menonaktifkan kantor, dan melihat riwayat audit                                            | `/admin`      |
+| Perlindungan        | Hak basis data hanya untuk server, pembatas laju laporan dan login admin, CSP dan HSTS, cookie admin berumur satu jam                         | seluruh situs |
+| Kinerja             | Gambar WebP dengan ruang dipesan dan lazy load, satu font variabel self-host, cache aset statis, skrip pihak ketiga hanya di `/lapor`         | seluruh situs |
+
+Soal kinerja: angka Core Web Vitals belum diukur di hosting nyata, jadi README ini tidak mencantumkan skor. Target dan anggarannya ada di [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md).
+
+## Desain UI dan UX
+
+**Gagasan visual.** Antarmuka dibuat tenang dan mudah dibaca, seperti lensa yang bersih: latar terang, satu warna utama biru, dan warna hijau, kuning, merah yang hanya muncul sebagai makna (jernih, agak keruh, keruh), selalu disertai teks atau angka agar tidak bergantung pada warna saja.
+
+**Pengalaman penggunaan.**
+
+- **Tanpa akun untuk warga.** Dari landing page, satu tombol membawa langsung ke daftar layanan. Mengirim laporan hanya butuh tiga isian singkat.
+- **Satu section, satu tugas.** Landing page mengalir dari masalah, cara kerja, lalu FAQ, dengan satu aksi utama di tiap bagian.
+- **Dua kerangka yang sesuai perangkat.** Di desktop ada sidebar dengan tiga menu (Layanan, Lapor, Indeks). Di HP, sidebar diganti bilah navigasi tetap di bawah layar yang mudah dijangkau ibu jari.
+- **Data dibaca bertahap.** Dashboard `/indeks` dimulai dari ringkasan, lalu kejernihan layanan, perbandingan kantor, dan rincian per kantor. Grafik dekoratif tidak menggantikan teks: angka yang sama selalu ada sebagai teks.
+- **Gerak seperlunya.** Animasi grafik dan masuk halus membantu mata mengikuti data, hover hanya pada elemen yang bisa diklik, dan semuanya mati otomatis bila pengguna memilih "kurangi gerak".
+
+**Konsistensi dan aksesibilitas.**
+
+- Token desain bernama di `src/app/globals.css` untuk warna, radius, bayangan, dan ukuran teks. Aturannya di [`docs/DESIGN.md`](docs/DESIGN.md).
+- Font Plus Jakarta Sans, teks tidak lebih kecil dari 12 piksel, kolom isian 16 piksel di HP supaya tidak memperbesar halaman sendiri.
+- Target sentuh utama sedikitnya 44 piksel di HP, fokus keyboard selalu terlihat, struktur semantik dengan label dan pesan galat yang terhubung ke kolomnya.
+- Tata letak responsif tanpa gulir horizontal di tingkat halaman, dari lebar 320 piksel sampai layar lebar.
+
+## Teknologi
+
+| Bagian        | Yang dipakai                            | Alasan dipilih                                                                   |
+| ------------- | --------------------------------------- | -------------------------------------------------------------------------------- |
+| Kerangka web  | Next.js (App Router) dan React          | Render di server untuk halaman publik yang cepat, aksi server untuk form laporan |
+| Bahasa        | TypeScript                              | Tipe yang ketat mencegah kesalahan data pada angka biaya dan skor                |
+| Tampilan      | Tailwind CSS v4, font Plus Jakarta Sans | Token desain konsisten dan ukuran CSS kecil                                      |
+| Basis data    | Supabase (PostgreSQL)                   | Skema dan migrasi tertulis, hak akses dikunci ke server                          |
+| Validasi      | Zod                                     | Satu skema untuk memeriksa masukan di batas server                               |
+| Anti-spam     | Cloudflare Turnstile                    | Pengganti CAPTCHA yang tidak mengganggu pengguna                                 |
+| Hosting       | Cloudflare Workers lewat OpenNext       | Dekat dengan pengguna dan biaya awal rendah                                      |
+| Tes           | Vitest                                  | Menguji rumus indeks, validasi, dan aturan keamanan                              |
+| CI dan deploy | GitHub Actions                          | Setiap push ke `main` diperiksa lalu dideploy otomatis                           |
+
+Grafik dibuat dari SVG dan CSS tanpa pustaka grafik, sehingga tidak ada dependensi tambahan untuk visualisasi data.
 
 ## Masalah yang diselesaikan
 
@@ -42,27 +127,6 @@ Servilens menjawabnya dengan menaruh **aturan resmi** dan **laporan warga** berd
 3. **Baca selisihnya sebagai indeks.** Sistem menghitung jarak antara aturan resmi dan laporan warga, per kantor dan per layanan. Indeks hanya tampil bila laporannya sudah cukup (minimal 5 laporan yang disetujui).
 
 Layanan yang tersedia saat ini: **Perpanjangan SIM**, **Kartu Keluarga**, **SKCK**, **KTP Elektronik**, **Akta Kelahiran**, dan **Surat Keterangan Pindah**, di Kota Malang, Kabupaten Malang, dan Kota Batu.
-
-## Fitur
-
-**Untuk warga (tanpa akun)**
-
-- Katalog layanan dengan biaya resmi, dokumen, dan sumber aturan.
-- Form laporan pengalaman yang dilindungi anti-spam (Cloudflare Turnstile) dan divalidasi di server.
-- Halaman indeks dan statistik publik per kantor dan layanan.
-- Halaman kebijakan privasi.
-
-**Untuk pengelola (admin)**
-
-- Moderasi laporan: tolak atau pulihkan laporan yang mencurigakan.
-- Aktifkan atau nonaktifkan kantor.
-- Riwayat audit: setiap perubahan tercatat dalam transaksi yang sama.
-
-**Pengalaman penggunaan**
-
-- Animasi halus di landing page dan FAQ, yang otomatis mati bila pengguna memilih "kurangi gerak" di perangkatnya.
-- Tampilan responsif dan bisa dipakai dengan keyboard dan pembaca layar.
-- Gambar publik dipasang dengan cara yang menyulitkan penyalinan sembarangan (hanya hambatan ringan, bukan jaminan).
 
 ## Halaman di aplikasi
 
@@ -83,20 +147,6 @@ Layanan yang tersedia saat ini: **Perpanjangan SIM**, **Kartu Keluarga**, **SKCK
 - **Belum cukup data, belum ada skor.** Selama laporan belum mencapai batas minimal, halaman publik menyatakan data belum tersedia dan tidak menampilkan skor.
 - **Pelapor tidak dikenali.** Tanpa akun, tanpa nama petugas, tanpa teks bebas. Alamat IP tidak disimpan mentah, hanya hash bergaram untuk membatasi jumlah laporan.
 - **Tidak menilai individu.** Indeks hanya dihitung per kantor dan per layanan.
-
-## Teknologi
-
-| Bagian        | Yang dipakai                            |
-| ------------- | --------------------------------------- |
-| Kerangka web  | Next.js (App Router) dan React          |
-| Bahasa        | TypeScript                              |
-| Tampilan      | Tailwind CSS v4, font Plus Jakarta Sans |
-| Basis data    | Supabase (PostgreSQL)                   |
-| Validasi      | Zod                                     |
-| Anti-spam     | Cloudflare Turnstile                    |
-| Hosting       | Cloudflare Workers lewat OpenNext       |
-| Tes           | Vitest                                  |
-| CI dan deploy | GitHub Actions                          |
 
 ## Menjalankan di komputer sendiri
 
