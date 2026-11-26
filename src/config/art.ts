@@ -2,8 +2,6 @@
 // komponen tidak menyalin path sendiri-sendiri. Semua WebP; stiker dan
 // ilustrasi layanan sudah transparan (latar hijau dari pembuatnya sudah dibuang).
 export const ART = {
-  heroBackground: "/images/hero-background.webp",
-  patternBlue: "/images/pattern-section-blue.webp",
   patternDark: "/images/pattern-section-dark.webp",
   stickerLens: "/images/sticker-01-lens.webp",
   stickerDroplet: "/images/sticker-02-droplet.webp",

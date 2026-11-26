@@ -1,5 +1,10 @@
 # Changelog
 
+## Latar hero putih dan kanvas biru gradien
+
+- Latar hero kini putih polos. Pola titik dan garis sirkuit di belakang hero (`hero-background.webp`) dihapus.
+- Kanvas biru (hero dan tiga langkah "Cara kerja") kini hanya gradien CSS bertumpuk mengikuti `design/servilens_landingpage.html`. Pola titik `::before` dan gambar `pattern-section-blue.webp` dihapus, begitu juga komponen `CanvasBackdrop` dan kunci `ART.heroBackground` serta `ART.patternBlue`. Latar gelap section "Masalah" dan stiker tidak diubah. Ditinjau secara statis, belum dijalankan oleh AI.
+
 ## Hero lebih bersih: ilustrasi utama dihapus
 
 - Ilustrasi laptop dan kaca pembesar di hero dihapus karena landing terasa terlalu ramai. Hero kini: label SDG, judul, satu paragraf, dua tombol, lalu kartu biaya resmi di kanvas biru. Berkas `hero-main-visual.webp`, kunci `ART.heroMain`, dan kelas `.fade-edges` (hanya dipakai ilustrasi itu) ikut dihapus. Latar pola hero, stiker, dan pola section tidak diubah. Belum dijalankan oleh AI.

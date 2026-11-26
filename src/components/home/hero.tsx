@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { CanvasBackdrop } from "@/components/ui/canvas-backdrop";
 import { ArrowRight } from "@/components/ui/icons";
-import { ProtectedImage } from "@/components/ui/protected-image";
-import { ART } from "@/config/art";
 import { formatDateId, formatFeeRange } from "@/lib/format";
 import { getLatestReviewDate, getServices } from "@/lib/services/queries";
 
@@ -66,15 +63,7 @@ function OfficialFeesCard() {
 // Daftar biaya hanya satu kartu sebagai bukti, bukan pengulangan penawaran.
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-ice pb-12 pt-[58px] text-center max-md:pt-10">
-      {/* Pola hiasan dimulai di sisi visual, bukan di belakang judul, dan
-          disembunyikan di HP karena titik-titiknya akan menabrak teks. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[380px] -z-10 mx-auto hidden aspect-[1376/694] max-w-[1920px] md:block"
-      >
-        <ProtectedImage src={ART.heroBackground} fill fit="cover" />
-      </div>
+    <section className="relative isolate overflow-hidden bg-white pb-12 pt-[58px] text-center max-md:pt-10">
       <Container>
         <p className="hero-rise mb-[18px] text-xs font-semibold uppercase tracking-[0.07em] text-ink-subtle">
           SDG 16 &middot; Lembaga yang kuat dan transparan
@@ -97,7 +86,6 @@ export function Hero() {
         </div>
 
         <div className="hero-rise blue-canvas isolate mt-12 min-h-[300px] max-md:p-4 md:p-10 [animation-delay:260ms]">
-          <CanvasBackdrop />
           <OfficialFeesCard />
         </div>
       </Container>

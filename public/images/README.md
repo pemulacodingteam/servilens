@@ -6,8 +6,6 @@ Dibuat dengan prompt Gemini. Stiker dan ilustrasi layanan awalnya berlatar hijau
 
 | Berkas                          | Ukuran                | Dipakai di                                |
 | ------------------------------- | --------------------- | ----------------------------------------- |
-| `hero-background.webp`          | 1376 x 694            | Latar hero (md ke atas)                   |
-| `pattern-section-blue.webp`     | 1376 x 768            | Latar kanvas biru (hero dan "Cara kerja") |
 | `pattern-section-dark.webp`     | 1376 x 768            | Latar section "Masalah"                   |
 | `service-perpanjangan-sim.webp` | 512 x 512, transparan | Kartu dan header layanan                  |
 | `service-kartu-keluarga.webp`   | 512 x 512, transparan | Kartu dan header layanan                  |
@@ -23,5 +21,5 @@ Belum ada ilustrasi untuk `ktp-el`, `akta-kelahiran`, dan `surat-pindah`. Kartun
 
 Catatan:
 
-- `hero-background.webp` sudah dipotong (pita biru di bawah dibuang). Warna dasarnya `#f3f9fe`, sama dengan token `--color-ice`.
+- Latar hero putih polos dan kanvas biru memakai gradien CSS (`.blue-canvas` di `globals.css`), jadi tidak ada gambar latar untuk keduanya.
 - Ilustrasi tidak memuat teks, logo, atau lambang instansi apa pun.

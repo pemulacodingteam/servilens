@@ -3,7 +3,6 @@ import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
-import { CanvasBackdrop } from "@/components/ui/canvas-backdrop";
 import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
 import { MockCard } from "@/components/ui/mock-card";
 import { ART } from "@/config/art";
@@ -155,7 +154,6 @@ export function HowItWorks() {
               <div className={index % 2 === 1 ? "desk:order-1" : ""}>
                 <Reveal delay={120}>
                   <div className="blue-canvas isolate min-h-[300px] p-8 max-md:p-4 desk:min-h-[340px]">
-                    <CanvasBackdrop />
                     {step.mock}
                     <LazyProtectedImage
                       src={step.sticker.src}
