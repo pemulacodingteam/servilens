@@ -29,13 +29,13 @@ export function AdminNav({ variant }: { variant: "side" | "tabs" }) {
         {ITEMS.map((item) => {
           const active = pathname === item.href;
           const base = side
-            ? "flex h-[34px] items-center gap-2.5 rounded-lg border px-2.5 text-xs font-medium transition-colors duration-150"
+            ? "flex h-[34px] items-center gap-2.5 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150"
             : "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border px-3 text-body-sm font-medium transition-colors duration-150";
           const tone = active
             ? side
-              ? "border-[#eef0f6] bg-app-active text-app-primary"
+              ? "border-app-border-active bg-app-active text-app-primary"
               : "border-transparent bg-app-tint text-app-primary"
-            : "border-transparent text-[#525866] hover:bg-app-subtle hover:text-app-text";
+            : "border-transparent text-app-nav hover:bg-app-subtle hover:text-app-text";
 
           return (
             <li key={item.href} className="shrink-0">

@@ -9,10 +9,10 @@ import { AppIcon } from "./app-icon";
 import { matchNav, toAriaCurrent } from "./nav-match";
 
 const NAV_ITEM =
-  "flex h-[34px] items-center gap-2.5 rounded-lg border border-transparent px-2.5 text-xs font-medium transition-colors duration-150";
+  "flex h-[34px] items-center gap-2.5 rounded-md border border-transparent px-2.5 text-xs font-medium transition-colors duration-150";
 const NAV_ITEM_IDLE =
-  "text-[#525866] hover:bg-app-subtle hover:text-app-text active:bg-app-subtle";
-const NAV_ITEM_ACTIVE = "border-[#eef0f6] bg-app-active text-app-primary";
+  "text-app-nav hover:bg-app-subtle hover:text-app-text active:bg-app-subtle";
+const NAV_ITEM_ACTIVE = "border-app-border-active bg-app-active text-app-primary";
 
 // Hanya untuk layar lebar. Di HP navigasinya ada di AppBottomNav.
 export function AppSidebar() {

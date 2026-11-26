@@ -5,14 +5,14 @@ export type Tone = "primary" | "success" | "warning" | "danger";
 
 export const TONE_BG: Record<Tone, string> = {
   primary: "bg-app-primary",
-  success: "bg-[#12b76a]",
-  warning: "bg-[#f79009]",
-  danger: "bg-[#f04438]",
+  success: "bg-tone-success",
+  warning: "bg-tone-warning",
+  danger: "bg-tone-danger",
 };
 
 export const TONE_STROKE: Record<Tone, string> = {
   primary: "stroke-app-primary",
-  success: "stroke-[#12b76a]",
-  warning: "stroke-[#f79009]",
-  danger: "stroke-[#f04438]",
+  success: "stroke-tone-success",
+  warning: "stroke-tone-warning",
+  danger: "stroke-tone-danger",
 };

@@ -260,7 +260,7 @@ function ReportRow({
       style={{
         animationDelay: `${Math.min(index, ROW_STAGGER_MAX_STEPS) * ROW_STAGGER_MS}ms`,
       }}
-      className="row-in border-b border-app-border-subtle align-top transition-colors duration-150 last:border-b-0 hover:bg-app-subtle"
+      className="row-in border-b border-app-border-subtle align-top last:border-b-0"
     >
       <td className="py-2.5 pr-3 text-xs text-app-text-2">
         {formatDateTimeJakarta(row.created_at)}
@@ -282,7 +282,7 @@ function ReportRow({
             : `Resmi ${formatRupiah(row.official_fee_idr)}`}
         </p>
         {overOfficial ? (
-          <p className="mt-1 inline-block rounded-full bg-[#fffaeb] px-2 py-px text-xs font-semibold text-[#93370d]">
+          <p className="mt-1 inline-block rounded-full bg-warn-bg px-2 py-px text-xs font-semibold text-warn-strong">
             Di atas tarif resmi
           </p>
         ) : null}

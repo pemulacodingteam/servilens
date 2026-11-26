@@ -32,8 +32,8 @@ const GAP_PX = 3;
 const SORT_MODES = Object.keys(SORT_LABEL) as SortMode[];
 
 const CELL_GOOD = "bg-app-primary";
-const CELL_OVER = "bg-[#f79009]";
-const CELL_EMPTY = "bg-[#f4f5f8]";
+const CELL_OVER = "bg-tone-warning";
+const CELL_EMPTY = "bg-app-track";
 
 // Grafik blok laporan per kelompok (kantor, layanan, jenis biaya). Satu blok
 // satu laporan, atau satu blok mewakili beberapa laporan bila kolomnya terlalu

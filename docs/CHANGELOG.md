@@ -1,5 +1,12 @@
 # Changelog
 
+## Standar visual: hover kartu dihapus, token warna
+
+- Kartu ringkasan, kartu kantor, dan baris tabel admin tidak lagi berubah border, bayangan, atau latar saat kursor menyentuhnya. Token `shadow-card-hover` dihapus. Animasi grafik dan dashboard (bilah tumbuh, cincin dan donat menggambar, batang naik, blok memudar, angka naik, reveal saat gulir) tidak diubah.
+- Hover tersisa hanya pada elemen yang bisa diklik (tombol, tautan, item navigasi, kartu layanan, kolom grafik blok) dan hanya mengubah warna. Efek tekan berskala pada `ButtonLink` serta panah yang bergeser pada kartu layanan dan kartu hero dihapus.
+- Hex acak di komponen diganti token bernama di `globals.css` (netral aplikasi, netral landing, warna data grafik, peringatan). Radius `rounded-lg` pada navigasi dan kotak isi diseragamkan ke `rounded-md`.
+- Tes hover kartu diperbarui menjadi pemeriksaan bahwa kartu tidak punya efek hover. Ditinjau secara statis, belum dijalankan oleh AI.
+
 ## Navigasi HP: bilah di bawah layar
 
 - Di HP (di bawah 769px) laci samping diganti bilah navigasi tetap di bawah layar, tiga tab: Layanan, Lapor, Indeks (komponen `AppBottomNav`, label pendek dari `shortLabel` di `app-nav.ts`, nama lengkap tetap jadi nama aksesibel). Tinggi 56px, mendukung area aman bawah, item aktif memakai `aria-current`.

@@ -21,7 +21,7 @@ type Step = {
 };
 
 const FIELD =
-  "flex items-center justify-between rounded-control border border-[#e4e4e7] bg-[#fafafa] px-2.5 py-2 text-xs text-ink-faint";
+  "flex items-center justify-between rounded-control border border-line-card bg-paper px-2.5 py-2 text-xs text-ink-faint";
 
 const OFFICIAL_ROWS = [
   "Dokumen persyaratan",
@@ -54,9 +54,9 @@ const STEPS: readonly Step[] = [
           {OFFICIAL_ROWS.map((row) => (
             <li
               key={row}
-              className="flex items-center gap-2 rounded-control border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-xs text-[#18181b]"
+              className="flex items-center gap-2 rounded-control border border-blue-tint bg-blue-wash px-2.5 py-[7px] text-xs text-ink-deep"
             >
-              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-[#dbeafe] text-blue">
+              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-blue-tint text-blue">
                 <Check size={9} strokeWidth={3} />
               </span>
               {row}
@@ -80,7 +80,7 @@ const STEPS: readonly Step[] = [
             </div>
           ))}
         </div>
-        <div className="flex items-center justify-between rounded-control bg-[#09090b] px-3 py-2 text-xs font-semibold uppercase tracking-[0.05em] text-white">
+        <div className="flex items-center justify-between rounded-control bg-ink-black px-3 py-2 text-xs font-semibold uppercase tracking-[0.05em] text-white">
           Kirim laporan
           <ArrowRight size={11} />
         </div>
@@ -105,9 +105,9 @@ const STEPS: readonly Step[] = [
           {INDEX_RULES.map((rule) => (
             <li
               key={rule}
-              className="flex items-center gap-2 rounded-control border border-[#dbeafe] bg-[#f8fbff] px-2.5 py-[7px] text-xs text-[#18181b]"
+              className="flex items-center gap-2 rounded-control border border-blue-tint bg-blue-wash px-2.5 py-[7px] text-xs text-ink-deep"
             >
-              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-[#dbeafe] text-blue">
+              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-blue-tint text-blue">
                 <Check size={9} strokeWidth={3} />
               </span>
               {rule}

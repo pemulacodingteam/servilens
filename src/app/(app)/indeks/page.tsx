@@ -86,7 +86,7 @@ export default async function IndexPage() {
 
       <Panel id="cara-menghitung" title="Cara menghitung">
         <div className="grid gap-4 desk:grid-cols-[1.2fr_1fr]">
-          <div className="rounded-lg bg-app-subtle px-4 py-3.5">
+          <div className="rounded-md bg-app-subtle px-4 py-3.5">
             <p className="text-xs font-medium text-app-muted">Rumus skor</p>
             <p className="mt-1 text-body-md font-semibold leading-snug text-app-text">
               Pelapor yang membayar sesuai tarif resmi atau lebih murah, dibagi
@@ -145,7 +145,7 @@ export default async function IndexPage() {
           </div>
         </dl>
 
-        <p className="mt-4 rounded-lg border border-app-border-subtle px-3.5 py-2.5 text-xs leading-[1.6] text-app-muted">
+        <p className="mt-4 rounded-md border border-app-border-subtle px-3.5 py-2.5 text-xs leading-[1.6] text-app-muted">
           Ini pengalaman warga, bukan hasil pemeriksaan. Skor rendah berarti ada
           pola yang perlu dicek, bukan bukti ada pelanggaran.
         </p>
@@ -202,7 +202,7 @@ function Content({ data }: { data: Loaded }) {
       <section id="per-kantor" aria-labelledby="per-kantor-title">
         <h2
           id="per-kantor-title"
-          className="mb-2.5 text-body-sm font-semibold text-[#1f2937]"
+          className="mb-2.5 text-body-sm font-semibold text-app-heading"
         >
           Per kantor
         </h2>

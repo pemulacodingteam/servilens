@@ -11,14 +11,17 @@ prinsipnya: token, konsistensi, dan setiap elemen punya alasan.
 Semua token ada di `@theme` pada `src/app/globals.css`. Komponen memakai nama
 token, bukan nilai acak.
 
-| Kelompok            | Token                                                                                  | Catatan                                                      |
-| ------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Warna teks sekunder | `ink-subtle`, `ink-faint`, `on-dark`, `on-dark-strong`                                 | Kontras sudah dicek terhadap latar pemakaiannya              |
-| Umpan balik         | `danger`, `danger-bg`, `danger-border`, `warn`                                         | Galat dan peringatan, selalu disertai teks                   |
-| Radius              | `rounded-control` (4px), `rounded-card` (10px)                                         | Radius baru harus punya alasan dan didaftarkan di sini       |
-| Bayangan            | `shadow-card`, `shadow-card-hover`, `shadow-tooltip`, `shadow-drawer`, `shadow-float`  | `shadow-float` untuk kartu yang melayang di atas kanvas biru |
-| Ukuran teks         | 12px (`text-xs`) sampai 14px, `text-body-sm` (13px), `text-body-md` (15px), lalu judul | Tidak ada teks di bawah 12px                                 |
-| Border              | 1px, 1.5px (ikon plus FAQ), 2px (fokus)                                                | Tidak ada garis di luar nilai ini                            |
+| Kelompok            | Token                                                                                                                                              | Catatan                                                           |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Warna teks sekunder | `ink-subtle`, `ink-faint`, `on-dark`, `on-dark-strong`                                                                                             | Kontras sudah dicek terhadap latar pemakaiannya                   |
+| Umpan balik         | `danger`, `danger-bg`, `danger-border`, `warn`                                                                                                     | Galat dan peringatan, selalu disertai teks                        |
+| Radius              | `rounded-control` (4px, landing), `rounded-md` (6px, kontrol dan kotak isi di aplikasi), `rounded-card` (10px), `rounded-full` (lencana dan bilah) | Radius baru harus punya alasan dan didaftarkan di sini            |
+| Bayangan            | `shadow-card`, `shadow-tooltip`, `shadow-drawer`, `shadow-float`                                                                                   | `shadow-float` untuk kartu yang melayang di atas kanvas biru      |
+| Ukuran teks         | 12px (`text-xs`) sampai 14px, `text-body-sm` (13px), `text-body-md` (15px), lalu judul                                                             | Tidak ada teks di bawah 12px                                      |
+| Warna data grafik   | `tone-success`, `tone-warning`, `tone-danger`, `app-primary`                                                                                       | Hijau, kuning, merah, biru. Selalu disertai angka atau label teks |
+| Netral antarmuka    | `app-nav`, `app-heading`, `app-subtle-hover`, `app-border-active`, `app-track`                                                                     | Pengganti hex acak di komponen aplikasi                           |
+| Netral landing      | `ink-black`, `ink-deep`, `ink-body`, `paper`, `line-mid`, `line-card`, `blue-tint`                                                                 | Pengganti hex acak di komponen landing page                       |
+| Border              | 1px, 1.5px (ikon plus FAQ), 2px (fokus)                                                                                                            | Tidak ada garis di luar nilai ini                                 |
 
 ## Aturan tata letak yang dikunci
 
@@ -36,6 +39,12 @@ token, bukan nilai acak.
 - Target sentuh utama minimal 44px di HP (`min-h-11`), boleh lebih kecil di
   desktop.
 - Gerak hanya dengan alasan dan selalu menghormati `prefers-reduced-motion`.
+- Kartu tidak punya efek hover (tanpa perubahan border, bayangan, atau posisi).
+  Hover hanya untuk elemen yang bisa diklik (tombol, tautan, item navigasi,
+  kartu layanan, kolom grafik blok) dan hanya mengubah warna latar, warna teks,
+  atau garis bawah. Tidak ada efek tekan berskala, panah yang bergeser, atau
+  bayangan yang membesar. Animasi grafik dashboard (bilah, cincin, donat, blok,
+  angka naik) dan reveal saat gulir tetap dipakai.
 
 ## Anti-AI-slop
 

@@ -105,10 +105,28 @@ describe("gerak dashboard", () => {
     expect(source).toContain("pathLength={100}");
   });
 
-  it("hover kartu ringkasan tidak memakai transform karena rise-in menahannya", () => {
-    const source = read("src/components/app/stat-card.tsx");
-    expect(source).toContain("hover:shadow-card-hover");
-    expect(source).not.toMatch(/hover:-?translate/);
+  it("kartu ringkasan dan kartu kantor tidak punya efek hover", () => {
+    for (const path of [
+      "src/components/app/stat-card.tsx",
+      "src/components/stats/office-stats-card.tsx",
+    ]) {
+      expect(read(path), path).not.toMatch(
+        /hover:(shadow|border|-?translate|scale)/,
+      );
+    }
+    expect(read("src/app/globals.css")).not.toContain("--shadow-card-hover");
+  });
+
+  it("tombol dan tautan tidak memakai efek tekan berskala atau panah bergeser", () => {
+    for (const path of [
+      "src/components/ui/button-link.tsx",
+      "src/components/services/service-card.tsx",
+      "src/components/home/hero.tsx",
+    ]) {
+      const source = read(path);
+      expect(source, path).not.toMatch(/active:scale/);
+      expect(source, path).not.toMatch(/group-hover:-?translate/);
+    }
   });
 
   it("grafik dashboard baru: batang naik pakai transform, donat pakai dasharray, semua tertahan sebelum reveal", () => {

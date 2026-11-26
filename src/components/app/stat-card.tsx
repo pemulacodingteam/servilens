@@ -11,8 +11,8 @@ type Props = {
   linkLabel?: string;
   // Mini grafik dekoratif di kanan angka (aria-hidden), angka tetap ada sebagai teks.
   chart?: ReactNode;
-  // Jeda masuk dalam milidetik untuk stagger antar kartu. Hover hanya mengubah
-  // border dan bayangan: animasi rise-in (fill both) menahan transform.
+  // Jeda masuk dalam milidetik untuk stagger antar kartu. Kartu tidak punya
+  // efek hover: hover hanya untuk tautan dan tombol.
   delay?: number;
 };
 
@@ -28,7 +28,7 @@ export function StatCard({
   return (
     <article
       style={{ animationDelay: `${delay}ms` }}
-      className="rise-in flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-card border border-app-border bg-white shadow-card transition-[border-color,box-shadow] duration-200 hover:border-app-border-control hover:shadow-card-hover"
+      className="rise-in flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-card border border-app-border bg-white shadow-card"
     >
       <div className="px-3.5 pb-3 pt-[13px]">
         <p className="mb-2 text-xs font-medium text-app-text-2">{label}</p>
@@ -49,7 +49,7 @@ export function StatCard({
       {href && linkLabel ? (
         <Link
           href={href}
-          className="flex min-h-11 items-center justify-center gap-1.5 border-t border-app-border-subtle bg-app-subtle px-3.5 py-2 text-xs font-medium text-app-text-2 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-[#f1f3f7] active:bg-[#f1f3f7] app:min-h-0"
+          className="flex min-h-11 items-center justify-center gap-1.5 border-t border-app-border-subtle bg-app-subtle px-3.5 py-2 text-xs font-medium text-app-text-2 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-app-subtle-hover active:bg-app-subtle-hover app:min-h-0"
         >
           {linkLabel}
           <ArrowRight size={12} />

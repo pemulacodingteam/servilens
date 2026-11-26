@@ -47,7 +47,7 @@ export function OverviewCard({
             Skor gabungan
           </h3>
           <ScoreGauge score={overview.score} tone={BAND_TONE[overview.band]} />
-          <p className="mb-1 text-xs font-semibold text-[#1f2937]">
+          <p className="mb-1 text-xs font-semibold text-app-heading">
             {summary.headline}
           </p>
           <p className="text-xs leading-[1.45] text-app-muted">
@@ -56,7 +56,7 @@ export function OverviewCard({
         </div>
         <Link
           href="/lapor"
-          className="flex min-h-11 items-center justify-center gap-1.5 border-t border-app-border-subtle bg-app-subtle px-3.5 py-2 text-xs font-medium text-app-text-2 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-[#f1f3f7] active:bg-[#f1f3f7] app:min-h-0"
+          className="flex min-h-11 items-center justify-center gap-1.5 border-t border-app-border-subtle bg-app-subtle px-3.5 py-2 text-xs font-medium text-app-text-2 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-app-subtle-hover active:bg-app-subtle-hover app:min-h-0"
         >
           Laporkan pengalamanmu
           <ArrowRight size={13} />

@@ -32,6 +32,22 @@
   --color-warn: #b54708;
   --color-app-primary-hover: #1a50d9;
 
+  /* Netral landing page dan umpan balik tambahan. */
+  --color-ink-black: #09090b;
+  --color-ink-deep: #18181b;
+  --color-ink-body: #27272a;
+  --color-paper: #fafafa;
+  --color-paper-hover: #f4f4f5;
+  --color-line-mid: #ececee;
+  --color-line-card: #e4e4e7;
+  --color-line-control: #d4d4d8;
+  --color-line-hover: #a1a1aa;
+  --color-line-faint: #f1f1f4;
+  --color-blue-tint: #dbeafe;
+  --color-blue-wash: #f8fbff;
+  --color-warn-strong: #93370d;
+  --color-warn-bg: #fffaeb;
+
   /* Radius: dua nilai saja. Kontrol (tombol, kolom isian, chip) dan kartu. */
   --radius-control: 0.25rem;
   --radius-card: 0.625rem;
@@ -59,9 +75,18 @@
   --color-app-border-control: #e2e6ed;
   --color-app-success-bg: #ecfdf3;
   --color-app-success-text: #047857;
+  --color-app-nav: #525866;
+  --color-app-border-active: #eef0f6;
+  --color-app-subtle-hover: #f1f3f7;
+  --color-app-heading: #1f2937;
+  --color-app-track: #f4f5f8;
+
+  /* Warna data pada grafik dashboard. */
+  --color-tone-success: #12b76a;
+  --color-tone-warning: #f79009;
+  --color-tone-danger: #f04438;
 
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.03);
-  --shadow-card-hover: 0 6px 18px rgba(16, 24, 40, 0.07);
   --shadow-tooltip: 0 8px 24px rgba(15, 23, 42, 0.09);
   --shadow-drawer: 0 12px 32px rgba(0, 0, 0, 0.14);
 }

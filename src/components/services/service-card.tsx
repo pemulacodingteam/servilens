@@ -10,7 +10,7 @@ export function ServiceCard({ service }: { service: ServiceListItem }) {
   const art = getServiceArt(service.slug);
 
   return (
-    <article className="group relative flex h-full min-w-0 flex-col gap-3 rounded-card border border-app-border bg-white p-4 shadow-card transition-colors duration-150 hover:border-app-border-control hover:bg-app-subtle has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-app-primary">
+    <article className="relative flex h-full min-w-0 flex-col gap-3 rounded-card border border-app-border bg-white p-4 shadow-card transition-colors duration-150 hover:bg-app-subtle has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-app-primary">
       <div className="flex items-start gap-3">
         {art ? (
           <ProtectedImage
@@ -22,7 +22,7 @@ export function ServiceCard({ service }: { service: ServiceListItem }) {
         ) : (
           <span
             aria-hidden="true"
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-app-tint text-body-md font-bold text-app-primary"
+            className="flex size-9 shrink-0 items-center justify-center rounded-md bg-app-tint text-body-md font-bold text-app-primary"
           >
             {service.name.charAt(0)}
           </span>
@@ -69,10 +69,7 @@ export function ServiceCard({ service }: { service: ServiceListItem }) {
         className="mt-auto flex items-center gap-1.5 pt-1 text-xs font-semibold text-app-primary"
       >
         Lihat syarat dan biaya
-        <ArrowRight
-          size={12}
-          className="transition-transform duration-150 group-hover:translate-x-0.5"
-        />
+        <ArrowRight size={12} />
       </p>
     </article>
   );

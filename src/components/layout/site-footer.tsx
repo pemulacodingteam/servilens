@@ -18,7 +18,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-black pt-[84px] text-white">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-[#18181b] pb-16 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-8 border-b border-ink-deep pb-16 md:flex-row md:items-end">
           <h2 className="display-2 max-w-[560px]">
             Pernah mengurus layanan publik? Ceritakan biayanya.
           </h2>

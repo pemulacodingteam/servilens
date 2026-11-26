@@ -22,7 +22,7 @@ export function OfficeStatsCard({
 }) {
   return (
     <Reveal className="h-full min-w-0" delay={(index % 3) * 90}>
-      <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-app-border bg-white shadow-card transition-[border-color,box-shadow] duration-200 hover:border-app-border-control hover:shadow-card-hover">
+      <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-app-border bg-white shadow-card">
         <header className="flex items-center gap-3.5 border-b border-app-border-subtle px-4 py-3.5">
           <ScoreRing
             size={56}

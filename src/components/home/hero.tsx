@@ -28,7 +28,7 @@ function OfficialFeesCard() {
           <li key={service.slug}>
             <Link
               href={`/layanan/${service.slug}`}
-              className="group flex min-h-14 items-center gap-3 rounded-control border border-[#ececee] bg-[#fafafa] px-3 py-2.5 text-[#27272a] transition-colors duration-150 hover:border-blue hover:bg-white"
+              className="group flex min-h-14 items-center gap-3 rounded-control border border-line-mid bg-paper px-3 py-2.5 text-ink-body transition-colors duration-150 hover:border-blue hover:bg-white"
             >
               {/* Di kartu sempit (HP) nama dan harga ditumpuk, di kartu lebar
                   sejajar. Diukur dari lebar kartu, bukan layar, supaya baris
@@ -43,7 +43,7 @@ function OfficialFeesCard() {
               </span>
               <span
                 aria-hidden="true"
-                className="inline-flex size-6 shrink-0 items-center justify-center rounded-control bg-[#09090b] text-white transition-[background-color,transform] duration-200 ease-out group-hover:translate-x-0.5 group-hover:bg-blue"
+                className="inline-flex size-6 shrink-0 items-center justify-center rounded-control bg-ink-black text-white transition-colors duration-150 group-hover:bg-blue"
               >
                 <ArrowRight size={11} strokeWidth={2.5} />
               </span>
