@@ -27,7 +27,7 @@ Deploy berjalan lewat GitHub Actions (`.github/workflows/deploy.yml`): setiap pu
 3. **GitHub Secrets**: repo, Settings, Secrets and variables, Actions, tambah `CLOUDFLARE_API_TOKEN` dan `CLOUDFLARE_ACCOUNT_ID`.
 4. **Deploy pertama**: push ke `main` (atau Actions, Deploy, Run workflow). Pada akhir tahap deploy muncul alamat `https://servilens.<subdomain>.workers.dev`.
 5. **Turnstile**: dashboard Cloudflare, Turnstile, Add widget. Isi hostname alamat dari langkah 4, mode Managed. Salin site key dan secret key.
-6. **Secrets di Worker**: Workers & Pages, servilens, Settings, Variables and Secrets, tambah sebagai **Secret**: `SUPABASE_SECRET_KEY`, `TURNSTILE_SECRET_KEY`, `RATE_LIMIT_SALT` (garam baru, jangan pakai yang lokal).
+6. **Secrets di Worker**: Workers & Pages, servilens, Settings, Variables and Secrets, tambah dengan tipe **Secret** (bukan Variable; Variable yang tidak ada di `wrangler.jsonc` bisa hilang saat deploy dan nilainya terlihat jelas di dashboard): `SUPABASE_SECRET_KEY`, `TURNSTILE_SECRET_KEY`, `RATE_LIMIT_SALT` (garam baru, jangan pakai yang lokal).
 7. **Variabel publik**: (a) tambahkan di blok `vars` pada `wrangler.jsonc`: `NEXT_PUBLIC_SITE_URL` (alamat dari langkah 4) dan `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Variabel yang diisi lewat dashboard akan ditimpa oleh `wrangler.jsonc` saat deploy, jadi nilai publik cukup ditulis di file. (b) Tambahkan juga `NEXT_PUBLIC_SITE_URL` sebagai **Variable** (bukan Secret) di GitHub: repo, Settings, Secrets and variables, Actions, tab Variables, supaya halaman statis memakai alamat yang benar saat build. Lalu push lagi.
 8. **Uji produksi**: ikuti bagian "Uji produksi" di `docs/QA-UAT.md`. Bersihkan data uji (SQL di bawah) sebelum tautan dikumpulkan.
 

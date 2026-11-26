@@ -1,5 +1,10 @@
 # Changelog
 
+## Variabel dashboard tidak lagi hilang saat deploy
+
+- `wrangler.jsonc` kini memakai `keep_vars: true` supaya variabel yang hanya diisi lewat dashboard Cloudflare tidak dihapus oleh deploy. Variabel yang ada di blok `vars` tetap ditimpa oleh isi file.
+- `RATE_LIMIT_SALT` sengaja tidak ditulis di repo. Nilainya harus bertipe Secret di dashboard (Secret tidak pernah ditimpa deploy). `OPERATIONS.md` menegaskan tipenya. Belum dijalankan oleh AI.
+
 ## Kartu rincian grafik blok tidak lagi mengubah tinggi
 
 - Kartu rincian di samping grafik blok `/indeks` kini punya tinggi tetap: nama kantor maksimal tiga baris dan nama layanan dua baris (dipotong dengan titik tiga, teks lengkap tetap ada di `title` dan untuk pembaca layar). Sebelumnya nama panjang membuat kartu dan grafik memanjang ke bawah setiap kali kursor berpindah kolom. Belum dijalankan oleh AI.

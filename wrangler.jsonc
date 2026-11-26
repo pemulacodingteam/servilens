@@ -13,7 +13,12 @@
     "enabled": true,
   },
   // Hanya nilai publik. Rahasia (SUPABASE_SECRET_KEY, TURNSTILE_SECRET_KEY,
-  // RATE_LIMIT_SALT) diisi sebagai Secret di dashboard Cloudflare, tidak di sini.
+  // RATE_LIMIT_SALT) diisi sebagai Secret di dashboard Cloudflare, tidak di sini
+  // dan tidak sebagai Variable biasa: Secret tidak pernah dihapus atau ditimpa
+  // oleh deploy, sedangkan nilai yang ditulis di repo terbaca semua orang.
+  // keep_vars menjaga variabel yang hanya diisi lewat dashboard agar tidak
+  // dihapus saat deploy. Nilai yang ada di blok vars di bawah tetap menang.
+  "keep_vars": true,
   // Setelah situs hidup, tambahkan NEXT_PUBLIC_SITE_URL dan
   // NEXT_PUBLIC_TURNSTILE_SITE_KEY di blok ini (lihat docs/OPERATIONS.md).
   "vars": {
