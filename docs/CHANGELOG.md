@@ -1,5 +1,9 @@
 # Changelog
 
+## Perbaikan tautan sumber
+
+- Tiga tautan sumber di `src/content/services.ts` diganti dengan alamat yang benar: Lampiran PP 76/2020 kini menunjuk ke JDIH Kementerian Keuangan, Perpres 96/2018 ke situs Sekretariat Kabinet, dan artikel Ombudsman tentang KTP-el ke halaman artikelnya (bukan tautan unduhan). Nama penerbit dua sumber pertama ikut disesuaikan dengan situs barunya. Isi ringkasan, angka, dan tanggal tinjauan tidak berubah.
+
 ## Hero lebih bersih: ilustrasi utama dihapus
 
 - Ilustrasi laptop dan kaca pembesar di hero dihapus karena landing terasa terlalu ramai. Hero kini: label SDG, judul, satu paragraf, dua tombol, lalu kartu biaya resmi di kanvas biru. Berkas `hero-main-visual.webp`, kunci `ART.heroMain`, dan kelas `.fade-edges` (hanya dipakai ilustrasi itu) ikut dihapus. Latar pola hero, stiker, dan pola section tidak diubah. Belum dijalankan oleh AI.
