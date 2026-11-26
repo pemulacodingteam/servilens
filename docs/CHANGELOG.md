@@ -1,5 +1,11 @@
 # Changelog
 
+## Ikon layanan 2D flat yang seragam
+
+- Ilustrasi 3D untuk Perpanjangan SIM, Kartu Keluarga, dan SKCK diganti ikon 2D flat bergaya sama. Tiga layanan yang tadinya memakai huruf awal (KTP Elektronik, Akta Kelahiran, Surat Keterangan Pindah) kini punya ikon juga, didaftarkan di `src/config/art.ts`.
+- Latar hijau `#00FF00` dibuang jadi transparan, dipotong rapat, lalu dibuat 512 x 512 WebP (10 sampai 23 KB per berkas, di bawah anggaran 60 KB). `ASSET_VERSION` dinaikkan ke `20261127` supaya cache setahun tidak menahan ikon lama.
+- `art.test.ts`: daftar `SERVICES_AWAITING_ART` dihapus. Setiap layanan wajib punya ikon yang ada berkasnya dan tidak lebih dari 60 KB. Belum dijalankan oleh AI.
+
 ## Perbaikan PageSpeed: CSS inline, font preload, cache aset setahun
 
 - CSS disisipkan ke HTML (`experimental.inlineCss`), menghapus permintaan CSS yang memblokir render (estimasi hemat 300 ms) dan memperpendek rantai HTML, CSS, font.

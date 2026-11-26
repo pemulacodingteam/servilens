@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/content/services";
@@ -6,14 +6,7 @@ import { ASSET_VERSION } from "./assets";
 import { ART, getServiceArt } from "./art";
 
 const PUBLIC_DIR = join(process.cwd(), "public");
-
-// TODO: ilustrasi tiga layanan kependudukan belum dibuat (lihat
-// public/images/README.md). Hapus slug dari daftar ini saat gambarnya dipasang.
-const SERVICES_AWAITING_ART = new Set([
-  "ktp-el",
-  "akta-kelahiran",
-  "surat-pindah",
-]);
+const MAX_ART_BYTES = 60 * 1024;
 
 function pathOf(src: string): string {
   return src.split("?")[0] ?? src;
@@ -33,15 +26,14 @@ describe("aset visual", () => {
     }
   });
 
-  it("setiap layanan punya ilustrasi yang berkasnya ada, kecuali yang menunggu", () => {
+  it("setiap layanan punya ikon yang berkasnya ada dan dalam anggaran ukuran", () => {
     for (const service of SERVICES) {
       const src = getServiceArt(service.slug);
-      if (SERVICES_AWAITING_ART.has(service.slug)) {
-        expect(src, service.slug).toBeUndefined();
-        continue;
-      }
       expect(src, service.slug).toBeDefined();
+      expect(src, service.slug).toContain(`?v=${ASSET_VERSION}`);
       expect(existsSync(fileOf(src ?? "")), service.slug).toBe(true);
+      const { size } = statSync(fileOf(src ?? ""));
+      expect(size, service.slug).toBeLessThanOrEqual(MAX_ART_BYTES);
     }
   });
 

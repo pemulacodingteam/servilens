@@ -14,11 +14,15 @@ export const ART = {
 } as const;
 
 // Ilustrasi per layanan, dikunci dengan slug di src/content/services.ts.
-// Layanan tanpa ilustrasi tetap tampil dengan huruf awal (lihat ServiceCard).
+// Ikon 2D flat bergaya sama untuk semua layanan. Layanan baru tanpa ikon tetap
+// tampil dengan huruf awal (lihat ServiceCard).
 const SERVICE_ART = new Map<string, string>([
   ["perpanjangan-sim", assetUrl("/images/service-perpanjangan-sim.webp")],
   ["kartu-keluarga", assetUrl("/images/service-kartu-keluarga.webp")],
   ["skck", assetUrl("/images/service-skck.webp")],
+  ["ktp-el", assetUrl("/images/service-ktp-el.webp")],
+  ["akta-kelahiran", assetUrl("/images/service-akta-kelahiran.webp")],
+  ["surat-pindah", assetUrl("/images/service-surat-pindah.webp")],
 ]);
 
 export function getServiceArt(slug: string): string | undefined {
