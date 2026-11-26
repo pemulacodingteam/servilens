@@ -52,6 +52,7 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Lihat Cara menghitung di 1280px                                     | Panel langsung terbuka, judul tidak bisa dilipat                                                                 |
 | Lihat kartu per kantor di 375px                                     | Cincin, nama, jumlah laporan, dan label pita tidak menimpa. Empat angka rapi dua kolom tanpa kotak               |
 | Lihat heatmap skor per kantor di 375px                              | Tanpa angka sumbu di atas. Nama dan skor satu baris, sel di bawahnya, tanpa geser samping                        |
+| Arahkan kursor ke tiap kolom grafik blok di 1280px (nama kantor pendek dan panjang) | Tinggi kartu rincian dan grafik tidak berubah sama sekali, tidak ada lompatan tata letak |
 | Lihat grafik blok di 375px                                          | Urutkan dan Unduh CSV sebaris, legenda di bawahnya. Geser samping hanya di dalam grafik                          |
 | Lihat `/layanan` di 375px                                           | Kartu berupa baris: ikon, nama, panah. Instansi dan teks ajakan tidak tampil                                     |
 | Ukur jarak tepi halaman di HP dan antarbagian                       | Tepi 16px, antarbagian 24px, jarak antarkartu 12px atau 16px                                                     |

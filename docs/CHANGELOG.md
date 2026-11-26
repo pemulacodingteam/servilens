@@ -1,5 +1,9 @@
 # Changelog
 
+## Kartu rincian grafik blok tidak lagi mengubah tinggi
+
+- Kartu rincian di samping grafik blok `/indeks` kini punya tinggi tetap: nama kantor maksimal tiga baris dan nama layanan dua baris (dipotong dengan titik tiga, teks lengkap tetap ada di `title` dan untuk pembaca layar). Sebelumnya nama panjang membuat kartu dan grafik memanjang ke bawah setiap kali kursor berpindah kolom. Belum dijalankan oleh AI.
+
 ## Bahasa lebih mudah dipahami warga
 
 - "Jenis biaya" diganti "Keperluan" di form, pesan galat, Indeks, Privasi, dan FAQ (contoh: layanan Perpanjangan SIM, keperluan SIM A). Nama kolom data (`fee_variant`) tidak berubah.

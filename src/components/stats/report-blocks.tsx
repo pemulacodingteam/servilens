@@ -41,7 +41,9 @@ const CELL_EMPTY = "bg-app-track";
 // tinggi. Kolom berupa tombol: dipilih lewat hover, fokus, klik, atau tombol
 // panah, dan kartu rincian di sebelah kanan menampilkan angka pastinya
 // (aria-live). Kolom melebar mengisi ruang yang ada, kartu rincian menjadi
-// kolom sendiri supaya sejajar dengan grafik. Bawaan memilih kelompok dengan
+// kolom sendiri supaya sejajar dengan grafik. Tinggi kartu rincian dikunci
+// (nama kantor maksimal tiga baris, nama layanan dua baris) supaya grafik tidak
+// memanjang atau memendek saat kolom lain dipilih. Bawaan memilih kelompok dengan
 // skor terendah karena paling perlu dilihat.
 export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
   const [activeKey, setActiveKey] = useState<string | null>(null);
@@ -224,10 +226,18 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
           aria-live="polite"
           className="flex flex-col justify-between rounded-panel border border-app-border bg-white p-4 shadow-tooltip"
         >
-          <p className="text-sm font-semibold leading-snug text-app-text">
+          <p
+            title={active.officeName}
+            className="line-clamp-3 min-h-10 text-sm font-semibold leading-5 text-app-text wide:h-15"
+          >
             {active.officeName}
           </p>
-          <p className="mt-1 text-xs text-app-muted">{active.serviceName}</p>
+          <p
+            title={active.serviceName}
+            className="mt-1 line-clamp-2 min-h-8 text-xs leading-4 text-app-muted wide:h-8"
+          >
+            {active.serviceName}
+          </p>
           <dl className="mt-3 flex flex-col gap-2 text-xs">
             <TooltipRow
               swatch={CELL_GOOD}
