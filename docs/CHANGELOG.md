@@ -9,7 +9,7 @@
 ## Latar hero putih dan kanvas biru gradien
 
 - Latar hero kini putih polos. Pola titik dan garis sirkuit di belakang hero (`hero-background.webp`) dihapus.
-- Kanvas biru (hero dan tiga langkah "Cara kerja") kini hanya gradien CSS bertumpuk mengikuti `design/servilens_landingpage.html`. Pola titik `::before` dan gambar `pattern-section-blue.webp` dihapus, begitu juga komponen `CanvasBackdrop` dan kunci `ART.heroBackground` serta `ART.patternBlue`. Latar gelap section "Masalah" dan stiker tidak diubah. Ditinjau secara statis, belum dijalankan oleh AI.
+- Kanvas biru (hero dan tiga langkah "Cara kerja") kini hanya gradien CSS bertumpuk saja. Pola titik `::before` dan gambar `pattern-section-blue.webp` dihapus, begitu juga komponen `CanvasBackdrop` dan kunci `ART.heroBackground` serta `ART.patternBlue`. Latar gelap section "Masalah" dan stiker tidak diubah. Ditinjau secara statis, belum dijalankan oleh AI.
 
 ## Hero lebih bersih: ilustrasi utama dihapus
 
@@ -110,7 +110,7 @@ Landing:
 
 ## Dashboard indeks mengikuti desain
 
-- `/indeks` disusun ulang mengikuti `design/servilens_dashboard.html`: bagian Ringkasan (empat kartu KPI dengan mini grafik: batang skor per kantor, donat sesuai vs di atas tarif, tiga kolom porsi laporan, garis skor antar kelompok), Kejernihan layanan (kartu gabungan: gauge setengah lingkaran skor gabungan di kiri, grafik blok laporan per kelompok di kanan), Rincian skor (heatmap skor per kantor dan donat sebaran kantor), lalu Per kantor dan Cara menghitung seperti sebelumnya.
+- `/indeks` disusun ulang: bagian Ringkasan (empat kartu KPI dengan mini grafik: batang skor per kantor, donat sesuai vs di atas tarif, tiga kolom porsi laporan, garis skor antar kelompok), Kejernihan layanan (kartu gabungan: gauge setengah lingkaran skor gabungan di kiri, grafik blok laporan per kelompok di kanan), Rincian skor (heatmap skor per kantor dan donat sebaran kantor), lalu Per kantor dan Cara menghitung seperti sebelumnya.
 - Grafik blok (`ReportBlocks`, client component) interaktif: kolom adalah tombol (hover, fokus, klik) dan kartu rincian menampilkan angka pasti. Bawaan memilih kelompok dengan skor terendah. Satu blok satu laporan, atau mewakili beberapa laporan bila kolom lebih dari 10 blok.
 - Tidak ada angka "vs minggu lalu" karena riwayat belum disimpan. Tidak ada query atau skema baru, semua dari data yang sudah dimuat halaman. Skor gabungan memakai bobot jumlah laporan (`summarizeOffices`).
 - Logika grafik dipisah ke `lib/stats/chart.ts` (busur donat, skala blok, kurva garis) dengan tes. `Panel` kini memberi `id` pada section supaya bisa jadi tujuan tautan `#cara-menghitung`. Panel sebaran bilah di `/indeks` diganti donat, `SegmentedBar` tetap dipakai di `/admin`.
@@ -222,7 +222,7 @@ Landing:
 
 ## Penyeragaman font
 
-- Font situs diganti dari Inter ke Plus Jakarta Sans (self-host lewat `@fontsource-variable/plus-jakarta-sans`), termasuk wordmark titik di footer. Folder `design/` tidak diubah karena hanya referensi.
+- Font situs diganti dari Inter ke Plus Jakarta Sans (self-host lewat `@fontsource-variable/plus-jakarta-sans`), termasuk wordmark titik di footer.
 
 ## Langkah 5: Indeks Kejernihan
 

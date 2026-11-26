@@ -14,4 +14,3 @@ Urutan baca: `PRD.md`, lalu `FEATURE-CHECKLIST.md`, lalu `CHANGELOG.md`.
 
 Aturan pembaruan: dokumen diperbarui bersama kodenya. Status verifikasi baru
 berubah setelah pemilik proyek menjalankan pemeriksaan dan melaporkan hasilnya.
-Folder `design/` adalah referensi desain, bukan dokumentasi.

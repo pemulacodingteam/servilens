@@ -172,7 +172,6 @@ src/
 supabase/
   migrations/     Skema basis data (jalankan berurutan)
 docs/             PRD, checklist fitur, keamanan, operasional, performa, QA
-design/           Referensi desain, tidak ikut build
 scripts/          Skrip verifikasi dan pemindai rahasia
 ```
 

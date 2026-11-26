@@ -172,8 +172,7 @@
     letter-spacing: -0.025em;
   }
 
-  /* Kanvas biru: gradien saja, tanpa pola atau gambar, mengikuti
-     design/servilens_landingpage.html. */
+  /* Kanvas biru: gradien saja, tanpa pola atau gambar. */
   .blue-canvas {
     position: relative;
     display: flex;
