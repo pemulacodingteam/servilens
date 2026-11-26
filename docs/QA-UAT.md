@@ -10,6 +10,12 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Refresh `/indeks`, `/lapor`, `/layanan/skck`       | Halaman tidak kosong, tidak ada lompatan tata letak                             |
 | Pindah antara halaman pendek dan panjang (desktop) | Isi halaman tidak bergeser ke samping                                           |
 | Lebar 375px, buka menu, tekan Escape               | Menu tertutup, fokus kembali ke tombol menu                                     |
+| Lebar 375px di `/layanan`, `/lapor`, `/indeks`     | Bilah navigasi bawah tampil, item aktif berwarna biru dan sesuai halaman        |
+| Lebar 375px, ketuk Lapor, Indeks, Layanan di bawah | Pindah halaman, bilah tetap di bawah, tidak menutupi baris terakhir konten      |
+| Lebar 375px di `/layanan/skck`                     | Bilah atas punya tombol kembali ke Layanan, tab Layanan di bawah tetap aktif    |
+| Lebar 375px, ketuk logo di bilah atas `/layanan`   | Pindah ke beranda situs                                                         |
+| Lebar 375px, fokus kolom paling bawah di `/lapor`  | Kolom terlihat penuh, tidak tertutup bilah bawah                                |
+| Lebar 1280px di `/layanan`                         | Sidebar tampil, bilah bawah dan logo bilah atas tidak tampil                    |
 | Lebar 375px, ketuk tombol Buka aplikasi            | Masuk ke `/layanan`                                                             |
 | Matikan jaringan lalu muat `/indeks`               | Muncul pesan gagal dengan tombol Coba lagi, bukan layar putih                   |
 | Kirim form laporan dengan isian salah              | Ringkasan galat terlihat penuh (tidak tertutup bilah atas), isian tidak hilang  |

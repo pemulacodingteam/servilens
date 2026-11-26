@@ -2,49 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { RefObject } from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
-import { CloseIcon } from "@/components/ui/icons";
 import { APP_NAV } from "@/config/app-nav";
 import { SITE } from "@/config/site";
 import { AppIcon } from "./app-icon";
 import { matchNav, toAriaCurrent } from "./nav-match";
 
-type Props = {
-  open: boolean;
-  closeButtonRef: RefObject<HTMLButtonElement | null>;
-  onClose: () => void;
-  onNavigate: () => void;
-};
-
 const NAV_ITEM =
-  "flex h-11 items-center gap-2.5 rounded-lg border border-transparent px-2.5 text-xs font-medium transition-colors duration-150 [-webkit-tap-highlight-color:transparent] app:h-[34px]";
+  "flex h-[34px] items-center gap-2.5 rounded-lg border border-transparent px-2.5 text-xs font-medium transition-colors duration-150";
 const NAV_ITEM_IDLE =
   "text-[#525866] hover:bg-app-subtle hover:text-app-text active:bg-app-subtle";
 const NAV_ITEM_ACTIVE = "border-[#eef0f6] bg-app-active text-app-primary";
 
-export function AppSidebar({
-  open,
-  closeButtonRef,
-  onClose,
-  onNavigate,
-}: Props) {
+// Hanya untuk layar lebar. Di HP navigasinya ada di AppBottomNav.
+export function AppSidebar() {
   const pathname = usePathname();
 
   return (
     <aside
       id="app-sidebar"
       aria-label="Panel samping"
-      className={`z-30 flex h-screen w-[232px] shrink-0 flex-col overflow-y-auto border-r border-app-border bg-white pb-3.5 pt-3 transition-[transform,visibility] duration-200 app:sticky app:top-0 max-app:fixed max-app:left-0 max-app:top-0 max-app:h-dvh max-app:shadow-drawer ${
-        open
-          ? "max-app:visible max-app:translate-x-0"
-          : "max-app:invisible max-app:-translate-x-full"
-      }`}
+      className="z-30 hidden h-screen w-[232px] shrink-0 flex-col overflow-y-auto border-r border-app-border bg-white pb-3.5 pt-3 app:sticky app:top-0 app:flex"
     >
-      <div className="flex items-center justify-between gap-2 px-3.5 pb-3 pt-0.5">
+      <div className="flex items-center gap-2 px-3.5 pb-3 pt-0.5">
         <Link
           href="/"
-          onClick={onNavigate}
           aria-label={`${SITE.name}, ke beranda situs`}
           className="flex min-w-0 items-center gap-[9px]"
         >
@@ -60,15 +42,6 @@ export function AppSidebar({
             </span>
           </span>
         </Link>
-        <button
-          ref={closeButtonRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Tutup menu"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-app-muted [-webkit-tap-highlight-color:transparent] hover:bg-app-input hover:text-app-text active:bg-app-input app:hidden"
-        >
-          <CloseIcon size={18} />
-        </button>
       </div>
 
       <nav aria-label="Navigasi aplikasi" className="px-2.5">
@@ -97,7 +70,6 @@ export function AppSidebar({
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  onClick={onNavigate}
                   aria-current={toAriaCurrent(match)}
                   className={`${NAV_ITEM} ${match === null ? NAV_ITEM_IDLE : NAV_ITEM_ACTIVE}`}
                 >

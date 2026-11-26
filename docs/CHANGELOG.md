@@ -1,5 +1,11 @@
 # Changelog
 
+## Navigasi HP: bilah di bawah layar
+
+- Di HP (di bawah 769px) laci samping diganti bilah navigasi tetap di bawah layar, tiga tab: Layanan, Lapor, Indeks (komponen `AppBottomNav`, label pendek dari `shortLabel` di `app-nav.ts`, nama lengkap tetap jadi nama aksesibel). Tinggi 56px, mendukung area aman bawah, item aktif memakai `aria-current`.
+- Bilah atas di HP kini hanya berisi tombol kembali (halaman detail) atau logo ke beranda situs, judul bagian, dan lencana "Bukan situs resmi". Tombol buka menu, overlay, penguncian gulir, dan tangkapan Escape dihapus karena tidak ada laci lagi; `AppShell` tidak lagi komponen klien.
+- Konten diberi ruang bawah dan `scroll-padding-bottom` supaya tidak tertutup bilah. Layar lebar tidak berubah. Ditinjau secara statis, belum dijalankan oleh AI.
+
 ## Latar hero putih dan kanvas biru gradien
 
 - Latar hero kini putih polos. Pola titik dan garis sirkuit di belakang hero (`hero-background.webp`) dihapus.

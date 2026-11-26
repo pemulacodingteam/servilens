@@ -2,34 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { RefObject } from "react";
-import { ArrowLeft, MenuIcon } from "@/components/ui/icons";
+import { BrandMark } from "@/components/ui/brand-mark";
+import { ArrowLeft } from "@/components/ui/icons";
+import { SITE } from "@/config/site";
 import { getBackTarget, getSectionTitle } from "./nav-match";
 
-type Props = {
-  menuOpen: boolean;
-  menuButtonRef: RefObject<HTMLButtonElement | null>;
-  onMenuClick: () => void;
-};
-
-export function AppTopbar({ menuOpen, menuButtonRef, onMenuClick }: Props) {
+// Di HP sisi kiri berisi tombol kembali (halaman detail) atau logo yang
+// menuju beranda situs; navigasi bagian utama ada di bilah bawah. Di layar
+// lebar logo ada di sidebar, jadi di sini hanya judul.
+export function AppTopbar() {
   const pathname = usePathname();
   const back = getBackTarget(pathname);
 
   return (
     <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-app-border bg-white px-[22px] max-app:px-3.5">
       <div className="flex min-w-0 items-center gap-2.5">
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={onMenuClick}
-          aria-expanded={menuOpen}
-          aria-controls="app-sidebar"
-          aria-label="Buka menu"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-app-border-control text-app-text-2 [-webkit-tap-highlight-color:transparent] active:bg-app-input app:hidden"
-        >
-          <MenuIcon size={18} />
-        </button>
         {back ? (
           <Link
             href={back.href}
@@ -38,7 +25,15 @@ export function AppTopbar({ menuOpen, menuButtonRef, onMenuClick }: Props) {
           >
             <ArrowLeft size={16} />
           </Link>
-        ) : null}
+        ) : (
+          <Link
+            href="/"
+            aria-label={`${SITE.name}, ke beranda situs`}
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md [-webkit-tap-highlight-color:transparent] active:bg-app-input app:hidden"
+          >
+            <BrandMark size={28} />
+          </Link>
+        )}
         <p className="truncate text-sm font-semibold text-app-text">
           {getSectionTitle(pathname)}
         </p>
