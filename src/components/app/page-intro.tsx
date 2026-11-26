@@ -8,20 +8,22 @@ type Props = {
   art?: string;
 };
 
+// Di HP label kecil di atas judul disembunyikan karena bilah atas sudah memuat
+// nama bagiannya. Judul tetap satu-satunya h1 halaman.
 export function PageIntro({ eyebrow, title, description, art }: Props) {
   return (
     <header className="rise-in flex max-w-[720px] items-center justify-between gap-4">
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-app-muted">
+          <p className="mb-2 hidden text-xs font-semibold uppercase tracking-wider text-app-muted app:block">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="break-words text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-app-text">
+        <h1 className="break-words text-2xl font-semibold leading-tight tracking-tight text-app-text">
           {title}
         </h1>
         {description ? (
-          <p className="mt-1.5 text-body-sm leading-normal text-app-muted">
+          <p className="mt-2 text-sm leading-relaxed text-app-muted">
             {description}
           </p>
         ) : null}

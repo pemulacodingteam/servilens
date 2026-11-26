@@ -46,6 +46,8 @@ Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
 | FR-014 | Halaman kebijakan privasi                                                                                                                                                                                   | Sedang    |
 | FR-015 | Proteksi akses gambar (friksi UI, bukan jaminan)                                                                                                                                                            | Sedang    |
 | FR-016 | Performa sesuai standar Niconsite, terukur dengan Core Web Vitals                                                                                                                                           | Sedang    |
+| FR-025 | Draf form laporan: isian dan pilihan tersimpan di perangkat, tidak hilang saat refresh, pindah tab, atau pindah menu                                                                                        | Tinggi    |
+| FR-026 | Dashboard dan halaman aplikasi di HP terasa seperti aplikasi: lega, konsisten, ringkas, mengikuti standar Niconsite                                                                                         | Tinggi    |
 
 ## Rumus Indeks Kejernihan (usulan, belum disepakati)
 

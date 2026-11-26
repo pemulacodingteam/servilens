@@ -14,7 +14,7 @@ export function ScoreGauge({ score, tone }: Props) {
   const clamped = Math.min(100, Math.max(0, score));
 
   return (
-    <div className="relative mx-auto my-3.5 w-full max-w-[226px]">
+    <div className="relative mx-auto my-4 w-full max-w-[226px]">
       <svg
         viewBox="0 0 240 132"
         aria-hidden="true"
@@ -45,7 +45,7 @@ export function ScoreGauge({ score, tone }: Props) {
         />
       </svg>
       <div className="absolute inset-x-0 bottom-0 text-center">
-        <p className="text-[25px] font-bold leading-none tracking-[-0.02em] text-app-text tabular-nums">
+        <p className="text-2xl font-bold leading-none tracking-tight text-app-text tabular-nums">
           <CountUp value={clamped} />%
         </p>
         <p className="mt-1 text-xs font-medium text-app-muted">dari 100 poin</p>

@@ -1,3 +1,4 @@
+import { APP_CARD } from "@/components/app/styles";
 import { TONE_BG } from "@/components/app/tone";
 import { CountUp } from "@/components/ui/count-up";
 import { Reveal } from "@/components/ui/reveal";
@@ -22,37 +23,41 @@ export function OfficeStatsCard({
 }) {
   return (
     <Reveal className="h-full min-w-0" delay={(index % 3) * 90}>
-      <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-card border border-app-border bg-white shadow-card">
-        <header className="flex items-center gap-3.5 border-b border-app-border-subtle px-4 py-3.5">
+      <article
+        className={`${APP_CARD} flex h-full flex-col overflow-hidden`}
+      >
+        <header className="flex items-start gap-3 border-b border-app-border-subtle p-4">
           <ScoreRing
             size={56}
             score={office.score}
             tone={BAND_TONE[office.band]}
           >
-            <span className="text-base font-bold leading-none tracking-[-0.02em] text-app-text tabular-nums">
+            <span className="text-base font-bold leading-none tracking-tight text-app-text tabular-nums">
               <CountUp value={office.score} />
             </span>
           </ScoreRing>
           <div className="min-w-0 flex-1">
-            <h3 className="break-words text-sm font-semibold leading-snug tracking-[-0.01em] text-app-text">
+            <h3 className="break-words text-base font-semibold leading-snug tracking-tight text-app-text">
               {office.officeName}
             </h3>
-            <p className="mt-0.5 text-xs text-app-muted">
-              {office.reportCount} laporan dihitung
-            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <p className="text-xs text-app-muted">
+                {office.reportCount} laporan dihitung
+              </p>
+              <p
+                className={`rounded-full px-3 py-1 text-xs font-semibold ${BAND_BADGE[office.band]}`}
+              >
+                {BAND_LABEL[office.band]}
+              </p>
+            </div>
           </div>
-          <p
-            className={`shrink-0 self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${BAND_BADGE[office.band]}`}
-          >
-            {BAND_LABEL[office.band]}
-          </p>
         </header>
 
         <ul className="flex flex-1 flex-col divide-y divide-app-border-subtle">
           {office.groups.map((group, groupIndex) => (
             <li
               key={`${group.serviceSlug}-${group.feeVariant}`}
-              className="px-4 py-3.5"
+              className="p-4"
             >
               <GroupBlock group={group} groupIndex={groupIndex} />
             </li>
@@ -81,16 +86,16 @@ function GroupBlock({
   return (
     <>
       <div className="flex items-baseline justify-between gap-3">
-        <p className="min-w-0 break-words text-body-sm font-semibold text-app-text">
+        <p className="min-w-0 break-words text-sm font-semibold leading-snug text-app-text">
           {title}
         </p>
-        <p className="shrink-0 text-body-sm font-bold text-app-text tabular-nums">
+        <p className="shrink-0 text-sm font-bold text-app-text tabular-nums">
           <CountUp value={group.score} />%
         </p>
       </div>
       <div
         aria-hidden="true"
-        className="mt-2 h-1.5 overflow-hidden rounded-full bg-app-border-subtle"
+        className="mt-2 h-2 overflow-hidden rounded-full bg-app-border-subtle"
       >
         <div
           className={`bar-grow h-full rounded-full ${TONE_BG[tone]}`}
@@ -100,7 +105,7 @@ function GroupBlock({
           }}
         />
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-2">
+      <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
         <Stat
           label="Sesuai tarif"
           value={`${compliant} dari ${group.reportCount}`}
@@ -130,10 +135,10 @@ function Stat({
   warn?: boolean;
 }) {
   return (
-    <div className="min-w-0 rounded-md bg-app-subtle px-2.5 py-1.5">
+    <div className="min-w-0">
       <dt className="text-xs text-app-muted">{label}</dt>
       <dd
-        className={`mt-0.5 break-words text-body-sm font-semibold tabular-nums ${warn ? "text-warn" : "text-app-text"}`}
+        className={`mt-1 break-words text-sm font-semibold tabular-nums ${warn ? "text-warn" : "text-app-text"}`}
       >
         {value}
       </dd>

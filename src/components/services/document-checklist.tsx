@@ -7,18 +7,18 @@ export function DocumentChecklist({ items }: { items: readonly NoteItem[] }) {
       {items.map((item) => (
         <li
           key={item.label}
-          className="flex items-start gap-2.5 border-b border-app-border-subtle py-2.5 first:pt-0 last:border-b-0 last:pb-0"
+          className="flex items-start gap-3 border-b border-app-border-subtle py-3 first:pt-0 last:border-b-0 last:pb-0"
         >
           <span
             aria-hidden="true"
-            className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-control bg-app-tint text-app-primary"
+            className="mt-1 inline-flex size-4 shrink-0 items-center justify-center rounded-control bg-app-tint text-app-primary"
           >
             <Check size={10} strokeWidth={3} />
           </span>
           <div className="min-w-0">
-            <p className="text-body-sm text-app-text">{item.label}</p>
+            <p className="text-sm text-app-text">{item.label}</p>
             {item.note ? (
-              <p className="mt-0.5 text-xs leading-[1.45] text-app-muted">
+              <p className="mt-1 text-xs leading-normal text-app-muted">
                 {item.note}
               </p>
             ) : null}

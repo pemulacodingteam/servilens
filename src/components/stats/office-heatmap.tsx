@@ -1,3 +1,4 @@
+import { APP_CARD } from "@/components/app/styles";
 import { TONE_BG } from "@/components/app/tone";
 import { scoreCells } from "@/lib/stats/chart";
 import type { OfficeStats } from "@/lib/stats/clarity";
@@ -6,8 +7,8 @@ import { BAND_TONE } from "./band-style";
 const CELLS = 10;
 // HP: nama dan skor di satu baris, sel di bawahnya. sm ke atas: tiga kolom sejajar.
 const ROW =
-  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5 sm:grid-cols-[150px_minmax(0,1fr)_40px] sm:gap-[5px]";
-const CELL_GRID = "grid grid-cols-10 gap-[5px]";
+  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 sm:grid-cols-[150px_minmax(0,1fr)_40px] sm:gap-x-4 sm:gap-y-1";
+const CELL_GRID = "grid grid-cols-10 gap-1";
 
 // Meteran skor per kantor bergaya heatmap pada desain: sepuluh sel, tiap sel
 // mewakili 10 poin. Sel terisi berwarna sesuai pita kejernihan. Sel dekoratif,
@@ -18,15 +19,13 @@ export function OfficeHeatmap({
   offices: readonly OfficeStats[];
 }) {
   return (
-    <article className="h-full min-w-0 rounded-card border border-app-border bg-white px-4 py-3.5 shadow-card">
-      <h3 className="text-body-sm font-semibold text-app-text">
-        Skor per kantor
-      </h3>
+    <article className={`${APP_CARD} h-full p-4 app:p-6`}>
+      <h3 className="text-sm font-semibold text-app-text">Skor per kantor</h3>
 
-      <div className="mt-3">
+      <div className="mt-4">
         <div
           aria-hidden="true"
-          className="grid gap-[5px] pb-1 sm:grid-cols-[150px_minmax(0,1fr)_40px]"
+          className="hidden gap-x-4 pb-2 sm:grid sm:grid-cols-[150px_minmax(0,1fr)_40px]"
         >
           <span className="hidden sm:block" />
           <div className={CELL_GRID}>
@@ -42,7 +41,7 @@ export function OfficeHeatmap({
           <span className="hidden sm:block" />
         </div>
 
-        <ul className="flex flex-col gap-3 sm:gap-[5px]">
+        <ul className="flex flex-col gap-4 sm:gap-2">
           {offices.map((office) => {
             const filled = scoreCells(office.score, CELLS);
             const tone = BAND_TONE[office.band];
@@ -50,7 +49,7 @@ export function OfficeHeatmap({
               <li key={office.officeId} className={ROW}>
                 <span
                   title={office.officeName}
-                  className="col-start-1 row-start-1 min-w-0 break-words text-xs text-app-text-2 sm:truncate sm:pr-1.5"
+                  className="col-start-1 row-start-1 min-w-0 break-words text-xs leading-normal text-app-text-2 sm:truncate sm:pr-2"
                 >
                   {office.officeName}
                 </span>
@@ -66,7 +65,7 @@ export function OfficeHeatmap({
                           ? { animationDelay: `${index * 45}ms` }
                           : undefined
                       }
-                      className={`h-[26px] rounded-md ${
+                      className={`h-6 rounded-field ${
                         index < filled
                           ? `block-in ${TONE_BG[tone]}`
                           : "bg-app-tint"

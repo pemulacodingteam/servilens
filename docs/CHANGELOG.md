@@ -1,5 +1,14 @@
 # Changelog
 
+## Draf form laporan dan dashboard HP seperti aplikasi
+
+- Draf form `/lapor`: layanan, kantor, jenis biaya, tanggal, biaya, lama proses, dan satuan disimpan otomatis di `localStorage` perangkat, jadi tidak hilang saat refresh, pindah tab, atau pindah menu. Logika murni ada di `src/lib/reports/draft.ts` (validasi ulang isi penyimpanan, kedaluwarsa tujuh hari, pembersihan nilai yang layanan atau kantornya sudah tidak ada) dan akses penyimpanan di `draft-storage.ts`. Draf dihapus setelah laporan terkirim atau lewat tombol Kosongkan isian. Layanan dari alamat `?layanan=` menang atas draf. Kunci pengiriman ikut tersimpan supaya kirim ulang setelah jawaban server hilang tidak membuat laporan ganda.
+- Draf dibaca setelah hidrasi (form dibangun ulang sekali lewat `key`) agar HTML server dan render pertama sama. Form tidak menyimpan sebelum hidrasi supaya form kosong tidak menimpa draf. Halaman Privasi mendapat bagian "Draf di perangkatmu".
+- Standar Niconsite diterapkan ke area aplikasi: jarak hanya dari skala 4, 8, 12, 16, 24, 32, tepi halaman 16px di HP dan 24px di layar lebar, jarak antarbagian 24px. Tipografi mengikuti skala 12, 14, 16, 18, 24 (`text-xs`, `text-sm`, `text-base`, `text-lg`, `text-2xl`), tanpa ukuran, `leading-[...]`, dan `tracking-[...]` acak. Radius area aplikasi memakai dua token baru: `rounded-field` (8px) dan `rounded-panel` (12px). Warna border aplikasi dipertegas supaya garis tidak terlalu tipis di HP.
+- Gaya bersama di `src/components/app/styles.ts` (kartu, tombol utama dan sekunder, tautan teks, kolom isian) dengan keadaan lengkap: default, hover, fokus, ditekan, nonaktif. Menggantikan kelas tombol yang diulang di banyak berkas.
+- HP lebih lega dan ringkas: tiga kartu angka `/indeks` sebaris tanpa catatan, mini grafik, dan tautan; tautan ajakan lapor di dalam kartu dihapus karena sudah ada tab Lapor; heatmap tanpa sumbu angka; kartu per kantor memindahkan label pita ke bawah nama dan empat angkanya tanpa kotak; kartu layanan jadi baris dengan panah; "Cara menghitung" dilipat di HP dan terbuka di layar lebar (`ResponsiveDisclosure`); bilah atas memakai judul ringkas; tombol penuh lebar di form.
+- Teks dipangkas di judul halaman Indeks, Layanan, dan Lapor, dan label kecil di atas judul disembunyikan di HP. Ditinjau secara statis, belum dijalankan oleh AI. Bukti verifikasi FR-018, FR-019, FR-020, dan FR-024 kedaluwarsa.
+
 ## Ikon layanan 2D flat yang seragam
 
 - Ilustrasi 3D untuk Perpanjangan SIM, Kartu Keluarga, dan SKCK diganti ikon 2D flat bergaya sama. Tiga layanan yang tadinya memakai huruf awal (KTP Elektronik, Akta Kelahiran, Surat Keterangan Pindah) kini punya ikon juga, didaftarkan di `src/config/art.ts`.

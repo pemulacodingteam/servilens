@@ -48,11 +48,11 @@ export default async function ReportPage({ searchParams }: Props) {
       <PageIntro
         eyebrow="Laporan pengalaman"
         title="Laporkan pengalamanmu mengurus layanan publik"
-        description="Dua angka saja: berapa yang kamu bayar dan berapa lama prosesnya. Laporan dibandingkan dengan ketentuan resmi, dan tidak pernah memuat nama petugas."
+        description="Dua angka saja: berapa yang kamu bayar dan berapa lama prosesnya. Tanpa akun, tanpa nama petugas."
       />
       {officesByService === null ? (
         <Panel id="gagal-memuat" title="Form belum bisa dibuka">
-          <p className="text-body-sm leading-[1.6] text-app-muted">
+          <p className="text-sm leading-relaxed text-app-muted">
             Daftar kantor belum bisa dimuat. Coba muat ulang halaman beberapa
             saat lagi.
           </p>

@@ -23,6 +23,44 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Di `/#faq`, klik logo Servilens di header          | Gulir halus ke paling atas, alamat jadi `/` tanpa `#faq`, refresh tetap di atas |
 | Dari `/layanan`, klik logo Servilens               | Pindah ke beranda, posisi di atas                                               |
 
+## Draf form laporan
+
+| Aksi                                                                                | Hasil yang diharapkan                                                                            |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Isi layanan, kantor, dan biaya di `/lapor`, lalu refresh                            | Semua pilihan dan isian kembali. Tulisan di bawah tombol: "Isian terakhirmu dipulihkan..."       |
+| Isi sebagian, ketuk Layanan di bawah (HP), lalu kembali ke Lapor                    | Isian masih ada                                                                                  |
+| Isi sebagian, pindah ke tab browser lain, kembali                                   | Isian masih ada                                                                                  |
+| Isi sebagian, tutup tab, buka `/lapor` lagi                                         | Isian masih ada                                                                                  |
+| Ganti layanan setelah memilih kantor                                                | Kantor dan jenis biaya kosong lagi. Tanggal, biaya, dan lama proses tetap                        |
+| Buka `/lapor?layanan=skck` saat draf berisi layanan lain                            | Layanan SKCK terpilih. Tanggal, biaya, dan lama proses dari draf tetap                           |
+| Kirim isian yang salah                                                              | Galat tampil, isian tidak hilang, refresh tetap memulihkannya                                    |
+| Kirim laporan sampai muncul "Terima kasih"                                          | Draf terhapus: ketuk Kirim laporan lain, form kosong. Refresh tetap kosong                       |
+| Ketuk Kosongkan isian                                                               | Semua kolom kosong, refresh tetap kosong, tombol Kosongkan hilang                                |
+| Ubah tanggal komputer ke 8 hari ke depan, buka `/lapor`                             | Draf lama tidak dipulihkan (kedaluwarsa tujuh hari)                                              |
+| Di DevTools, ubah isi `servilens:lapor-draft:v1` jadi teks acak, refresh            | Form kosong dan berfungsi, tidak ada galat di konsol                                             |
+| Blokir penyimpanan situs di pengaturan browser, isi dan kirim form                  | Form tetap bisa dikirim, hanya tidak memulihkan isian                                            |
+| Buka `/lapor` dengan koneksi lambat                                                 | Tidak ada peringatan hydration di konsol. Isian terisi sesaat setelah halaman interaktif         |
+
+## Dashboard HP (standar Niconsite)
+
+| Aksi                                                                | Hasil yang diharapkan                                                                                            |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Buka `/indeks` di 375px (perlu data)                                | Urutan: judul, tiga kartu angka sebaris, skor gabungan, grafik blok, skor per kantor, per kantor, Cara menghitung |
+| Lihat tiga kartu angka di 320px                                     | Label membungkus dua baris tanpa menimpa angka. Tidak ada catatan, mini grafik, atau tautan di kartu             |
+| Lihat judul bilah atas di 320px di `/lapor`                         | Judul "Lapor" dan lencana "Bukan situs resmi" tidak bertabrakan dan tidak terpotong                              |
+| Lihat Cara menghitung di 375px                                      | Panel tertutup dengan panah. Ketuk membuka, ketuk lagi menutup. Bisa dengan keyboard (Enter atau Spasi)          |
+| Lihat Cara menghitung di 1280px                                     | Panel langsung terbuka, judul tidak bisa dilipat                                                                 |
+| Lihat kartu per kantor di 375px                                     | Cincin, nama, jumlah laporan, dan label pita tidak menimpa. Empat angka rapi dua kolom tanpa kotak               |
+| Lihat heatmap skor per kantor di 375px                              | Tanpa angka sumbu di atas. Nama dan skor satu baris, sel di bawahnya, tanpa geser samping                        |
+| Lihat grafik blok di 375px                                          | Urutkan dan Unduh CSV sebaris, legenda di bawahnya. Geser samping hanya di dalam grafik                          |
+| Lihat `/layanan` di 375px                                           | Kartu berupa baris: ikon, nama, panah. Instansi dan teks ajakan tidak tampil                                     |
+| Ukur jarak tepi halaman di HP dan antarbagian                       | Tepi 16px, antarbagian 24px, jarak antarkartu 12px atau 16px                                                     |
+| Ketuk semua tombol, tab bawah, dan tautan di HP                     | Tiap target setidaknya 44px. Ada respons saat ditekan                                                            |
+| Tab dengan keyboard di `/indeks`, `/layanan`, `/lapor`              | Fokus terlihat di semua tombol, tab bawah, ringkasan panel, dan kolom isian                                      |
+| Aktifkan kurangi gerak di sistem operasi                            | Tidak ada animasi masuk, angka langsung final                                                                    |
+| Perbesar teks ke 200 persen di `/indeks` dan `/lapor`               | Tidak ada teks menimpa atau terpotong, tidak ada geser samping di tingkat halaman                                |
+| Putar HP ke mendatar di `/lapor`                                    | Form tetap terbaca, tombol bawah tidak menutupi kolom yang difokuskan                                            |
+
 ## Panel admin dan pembatas laju
 
 | Aksi                                                                  | Hasil yang diharapkan                                                                                                                                                                                              |

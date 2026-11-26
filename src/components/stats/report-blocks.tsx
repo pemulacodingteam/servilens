@@ -10,6 +10,7 @@ import {
   sortColumns,
   type SortMode,
 } from "@/lib/stats/columns";
+import { BUTTON_SECONDARY } from "@/components/app/styles";
 import { BAND_BADGE } from "./band-style";
 
 export type BlockColumn = {
@@ -101,15 +102,15 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
   }
 
   return (
-    <div className="mt-2">
-      <div className="flex flex-wrap items-center justify-between gap-x-3.5 gap-y-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 text-xs text-app-muted">
+    <div className="mt-4">
+      <div className="flex flex-col gap-3 app:flex-row app:flex-wrap app:items-center app:justify-between">
+        <div className="flex items-center gap-2">
+          <label className="flex min-w-0 flex-1 items-center gap-2 text-xs text-app-muted app:flex-none">
             Urutkan
             <select
               value={sortMode}
               onChange={(event) => setSortMode(event.target.value as SortMode)}
-              className="min-h-11 rounded-md border border-app-border-control bg-white px-2 text-xs text-app-text-2 app:min-h-8"
+              className="min-h-11 min-w-0 flex-1 rounded-field border border-app-border-control bg-white px-3 text-sm text-app-text-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-app-primary app:min-h-10 app:flex-none"
             >
               {SORT_MODES.map((mode) => (
                 <option key={mode} value={mode}>
@@ -118,33 +119,29 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
               ))}
             </select>
           </label>
-          <button
-            type="button"
-            onClick={downloadCsv}
-            className="inline-flex min-h-11 items-center rounded-md border border-app-border-control bg-white px-2.5 text-xs font-medium text-app-text-2 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:bg-app-subtle active:bg-app-subtle app:min-h-8"
-          >
+          <button type="button" onClick={downloadCsv} className={BUTTON_SECONDARY}>
             Unduh CSV
           </button>
         </div>
-        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
-          <span className="inline-flex items-center gap-1.5 text-xs text-app-muted">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="inline-flex items-center gap-2 text-xs text-app-muted">
             <span className={`size-2 rounded-[2px] ${CELL_GOOD}`} />
             Sesuai tarif
           </span>
-          <span className="inline-flex items-center gap-1.5 text-xs text-app-muted">
+          <span className="inline-flex items-center gap-2 text-xs text-app-muted">
             <span className={`size-2 rounded-[2px] ${CELL_OVER}`} />
             Di atas tarif
           </span>
         </div>
       </div>
       {unit > 1 ? (
-        <p className="mt-1 text-right text-xs text-app-muted">
+        <p className="mt-2 text-right text-xs text-app-muted">
           1 blok = {unit} laporan
         </p>
       ) : null}
 
-      <div className="mt-3 grid grid-cols-1 gap-3 wide:grid-cols-[minmax(0,1fr)_212px] wide:gap-5">
-        <div className="flex h-full min-w-0 gap-2.5">
+      <div className="mt-4 grid grid-cols-1 gap-4 wide:grid-cols-[minmax(0,1fr)_212px] wide:gap-6">
+        <div className="flex h-full min-w-0 gap-3">
           <div
             aria-hidden="true"
             // Sumbu meregang bersama area blok. mt-1 mengimbangi p-1 tombol, mb-9
@@ -182,7 +179,7 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
                       onMouseEnter={() => setActiveKey(column.key)}
                       onFocus={() => setActiveKey(column.key)}
                       onClick={() => setActiveKey(column.key)}
-                      className={`flex w-full flex-col gap-2 rounded-md p-1 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] ${
+                      className={`flex w-full flex-col gap-2 rounded-field p-1 transition-colors duration-150 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-app-primary ${
                         selected ? "bg-app-subtle" : "hover:bg-app-subtle"
                       }`}
                     >
@@ -225,13 +222,13 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
 
         <div
           aria-live="polite"
-          className="flex flex-col justify-between rounded-card border border-app-border bg-white px-3 py-2.5 shadow-tooltip"
+          className="flex flex-col justify-between rounded-panel border border-app-border bg-white p-4 shadow-tooltip"
         >
-          <p className="text-xs font-semibold leading-snug text-app-text">
+          <p className="text-sm font-semibold leading-snug text-app-text">
             {active.officeName}
           </p>
-          <p className="mt-0.5 text-xs text-app-muted">{active.serviceName}</p>
-          <dl className="mt-2 flex flex-col gap-[5px] text-xs">
+          <p className="mt-1 text-xs text-app-muted">{active.serviceName}</p>
+          <dl className="mt-3 flex flex-col gap-2 text-xs">
             <TooltipRow
               swatch={CELL_GOOD}
               label="Sesuai tarif"
@@ -248,7 +245,7 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
               value={`${active.score}%`}
             />
           </dl>
-          <dl className="mt-2 flex flex-col gap-[5px] border-t border-app-border-subtle pt-2 text-xs">
+          <dl className="mt-3 flex flex-col gap-2 border-t border-app-border-subtle pt-3 text-xs">
             <PlainRow
               label="Tarif resmi"
               value={formatFee(active.officialFeeIdr)}
@@ -264,7 +261,7 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
             />
           </dl>
           <p
-            className={`mt-2 inline-block rounded-full px-2 py-px text-xs font-semibold ${BAND_BADGE[activeBand]}`}
+            className={`mt-3 inline-block self-start rounded-full px-3 py-1 text-xs font-semibold ${BAND_BADGE[activeBand]}`}
           >
             {BAND_LABEL[activeBand]}
           </p>
@@ -285,8 +282,8 @@ function TooltipRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <dt className="inline-flex items-center gap-1.5 text-app-muted">
-        <span className={`h-2.5 w-[3px] rounded-[2px] ${swatch}`} />
+      <dt className="inline-flex items-center gap-2 text-app-muted">
+        <span className={`h-3 w-[3px] rounded-[2px] ${swatch}`} />
         {label}
       </dt>
       <dd className="font-semibold text-app-text tabular-nums">{value}</dd>

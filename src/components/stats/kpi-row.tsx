@@ -16,7 +16,7 @@ type Props = {
 // naik atau turun yang dikarang.
 export function KpiRow({ offices, overview, totalReports }: Props) {
   return (
-    <div className="grid grid-cols-1 gap-3.5 desk:grid-cols-3">
+    <div className="grid grid-cols-3 gap-2 app:grid-cols-1 app:gap-4 desk:grid-cols-3">
       <StatCard
         label="Kantor terukur"
         value={String(offices.length)}

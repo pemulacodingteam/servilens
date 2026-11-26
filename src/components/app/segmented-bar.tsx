@@ -15,7 +15,7 @@ export function SegmentedBar({ segments, unit }: Props) {
 
   return (
     <div>
-      <div aria-hidden="true" className="flex h-2.5 gap-0.5 overflow-hidden">
+      <div aria-hidden="true" className="flex h-3 gap-1 overflow-hidden">
         {filled.map((segment, index) => (
           <div
             key={segment.label}

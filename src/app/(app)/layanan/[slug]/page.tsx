@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/app/page-intro";
 import { Panel } from "@/components/app/panel";
+import { BUTTON_PRIMARY, LINK_TEXT } from "@/components/app/styles";
 import { DocumentChecklist } from "@/components/services/document-checklist";
 import { FeeList } from "@/components/services/fee-list";
 import { SourceList } from "@/components/services/source-list";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const DT = "text-xs text-app-muted";
-const DD = "mt-0.5 text-body-sm leading-[1.45] text-app-text";
+const DD = "mt-1 text-sm leading-normal text-app-text";
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
@@ -51,9 +52,9 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <p
         role="note"
-        className="flex items-start gap-2.5 rounded-card border border-app-border bg-app-subtle px-3.5 py-3 text-xs leading-[1.5] text-app-text-2"
+        className="flex items-start gap-3 rounded-panel border border-app-border bg-app-subtle p-4 text-xs leading-normal text-app-text-2"
       >
-        <span aria-hidden="true" className="mt-px shrink-0 text-app-primary">
+        <span aria-hidden="true" className="mt-1 shrink-0 text-app-primary">
           <InfoIcon size={14} />
         </span>
         <span>
@@ -64,21 +65,21 @@ export default async function ServiceDetailPage({ params }: Props) {
         </span>
       </p>
 
-      <div className="grid grid-cols-1 gap-3.5 wide:grid-cols-[minmax(0,1fr)_31%]">
-        <div className="flex min-w-0 flex-col gap-3.5">
+      <div className="grid grid-cols-1 gap-6 wide:grid-cols-[minmax(0,1fr)_31%]">
+        <div className="flex min-w-0 flex-col gap-6">
           <Panel id="biaya" title="Biaya resmi">
             <FeeList fees={service.fees} />
             {service.otherCosts.length > 0 ? (
-              <div className="mt-3.5 border-t border-app-border-subtle pt-3">
+              <div className="mt-4 border-t border-app-border-subtle pt-3">
                 <h3 className="mb-2 text-xs font-semibold text-app-text-2">
                   Biaya di luar tarif resmi
                 </h3>
                 <ul className="flex flex-col gap-2">
                   {service.otherCosts.map((cost) => (
                     <li key={cost.label}>
-                      <p className="text-body-sm text-app-text">{cost.label}</p>
+                      <p className="text-sm text-app-text">{cost.label}</p>
                       {cost.note ? (
-                        <p className="mt-0.5 text-xs leading-[1.45] text-app-muted">
+                        <p className="mt-1 text-xs leading-normal text-app-muted">
                           {cost.note}
                         </p>
                       ) : null}
@@ -92,14 +93,14 @@ export default async function ServiceDetailPage({ params }: Props) {
           <Panel id="dokumen" title="Dokumen persyaratan">
             <DocumentChecklist items={service.documents} />
             {service.documentsNote ? (
-              <p className="mt-3 text-xs leading-[1.45] text-app-muted">
+              <p className="mt-3 text-xs leading-normal text-app-muted">
                 {service.documentsNote}
               </p>
             ) : null}
           </Panel>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-3.5">
+        <div className="flex min-w-0 flex-col gap-6">
           <Panel id="ringkasan" title="Ringkasan">
             <dl className="flex flex-col gap-3">
               <div>
@@ -124,7 +125,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               {service.legalBasis.map((basis) => (
                 <li
                   key={basis}
-                  className="text-xs leading-[1.5] text-app-text-2"
+                  className="text-xs leading-normal text-app-text-2"
                 >
                   {basis}
                 </li>
@@ -138,17 +139,14 @@ export default async function ServiceDetailPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <div className="flex flex-col gap-3 app:flex-row app:flex-wrap app:items-center">
         <Link
           href={`/lapor?layanan=${service.slug}`}
-          className="inline-flex min-h-11 items-center rounded-md bg-app-primary px-3.5 text-body-sm font-semibold text-white transition-colors duration-150 hover:bg-app-primary-hover app:min-h-9"
+          className={BUTTON_PRIMARY}
         >
           Laporkan pengalamanmu
         </Link>
-        <Link
-          href="/layanan"
-          className="inline-flex min-h-11 items-center text-body-sm font-medium text-app-primary underline-offset-2 hover:underline app:min-h-0"
-        >
+        <Link href="/layanan" className={LINK_TEXT}>
           Kembali ke daftar layanan
         </Link>
       </div>

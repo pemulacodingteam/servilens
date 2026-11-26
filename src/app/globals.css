@@ -57,6 +57,11 @@
   --radius-control: 0.25rem;
   --radius-card: 0.625rem;
 
+  /* Radius area aplikasi (Niconsite: 8px untuk kontrol, 12px untuk kartu).
+     Landing page tetap memakai radius-control dan radius-card di atas. */
+  --radius-field: 0.5rem;
+  --radius-panel: 0.75rem;
+
   /* Ukuran teks di antara skala bawaan. Di bawah 12px tidak dipakai. */
   --text-body-sm: 0.8125rem;
   --text-body-md: 0.9375rem;
@@ -75,8 +80,8 @@
   --color-app-input: #f5f6f8;
   --color-app-active: #f7f8fc;
   --color-app-tint: #e8eefb;
-  --color-app-border: #eceef2;
-  --color-app-border-subtle: #f1f3f6;
+  --color-app-border: #e4e7ec;
+  --color-app-border-subtle: #eaecf0;
   --color-app-border-control: #e2e6ed;
   --color-app-success-bg: #ecfdf3;
   --color-app-success-text: #047857;

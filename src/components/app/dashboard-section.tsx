@@ -8,7 +8,7 @@ export function DashboardSection({ id, title, children }: Props) {
     <section id={id} aria-labelledby={`${id}-title`}>
       <h2
         id={`${id}-title`}
-        className="mb-2.5 text-body-sm font-semibold text-app-heading"
+        className="mb-3 text-base font-semibold text-app-heading"
       >
         {title}
       </h2>

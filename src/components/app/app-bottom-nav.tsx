@@ -11,12 +11,12 @@ const ITEMS = APP_NAV.flatMap((item) =>
 );
 
 const LINK =
-  "group flex h-14 flex-col items-center justify-center gap-0.5 px-1 text-xs [-webkit-tap-highlight-color:transparent]";
+  "group flex h-14 flex-col items-center justify-center gap-1 px-2 text-xs [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 -outline-offset-2 focus-visible:outline-app-primary";
 const LINK_IDLE = "font-medium text-app-muted";
 const LINK_ACTIVE = "font-semibold text-app-primary";
 
 const PILL =
-  "inline-flex h-7 w-14 items-center justify-center rounded-full transition-colors duration-150";
+  "inline-flex h-8 w-16 items-center justify-center rounded-full transition-colors duration-150";
 const PILL_IDLE = "group-active:bg-app-input";
 const PILL_ACTIVE = "bg-app-tint";
 

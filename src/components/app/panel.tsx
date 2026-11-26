@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { APP_CARD } from "./styles";
 
 type Props = {
   id: string;
@@ -12,11 +13,11 @@ export function Panel({ id, title, children, className = "" }: Props) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`min-w-0 rounded-card border border-app-border bg-white px-4 py-3.5 shadow-card ${className}`}
+      className={`${APP_CARD} p-4 app:p-6 ${className}`}
     >
       <h2
         id={`${id}-title`}
-        className="mb-3 text-body-sm font-semibold text-app-text"
+        className="mb-4 text-base font-semibold text-app-text"
       >
         {title}
       </h2>

@@ -2,7 +2,7 @@ const MINUTES_PER_UNIT = { menit: 1, jam: 60, hari: 1440 } as const;
 
 type DurationUnit = keyof typeof MINUTES_PER_UNIT;
 
-function isDurationUnit(value: string): value is DurationUnit {
+export function isDurationUnit(value: string): value is DurationUnit {
   return Object.hasOwn(MINUTES_PER_UNIT, value);
 }
 

@@ -14,11 +14,11 @@ export function SourceList({ sources }: { sources: readonly Source[] }) {
         {sources.map((source) => (
           <li
             key={source.title}
-            className="border-b border-app-border-subtle py-2.5 first:pt-0 last:border-b-0 last:pb-0"
+            className="border-b border-app-border-subtle py-3 first:pt-0 last:border-b-0 last:pb-0"
           >
             <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span
-                className={`rounded-full px-1.5 py-px text-xs font-semibold ${KIND_STYLE[source.kind]}`}
+                className={`rounded-full px-2 py-1 text-xs font-semibold ${KIND_STYLE[source.kind]}`}
               >
                 {KIND_LABEL[source.kind]}
               </span>
@@ -31,23 +31,23 @@ export function SourceList({ sources }: { sources: readonly Source[] }) {
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="break-words text-body-sm font-medium leading-[1.4] text-app-primary underline-offset-2 hover:underline"
+                className="break-words text-sm font-medium leading-normal text-app-primary underline-offset-2 hover:underline"
               >
                 {source.title}
                 <span className="sr-only"> (buka di tab baru)</span>
               </a>
             ) : (
-              <p className="text-body-sm font-medium leading-[1.4] text-app-text">
+              <p className="text-sm font-medium leading-normal text-app-text">
                 {source.title}
               </p>
             )}
-            <p className="mt-0.5 text-xs text-app-muted">
+            <p className="mt-1 text-xs text-app-muted">
               Ditinjau {formatDateId(source.reviewedOn)}
             </p>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs leading-[1.45] text-app-muted">
+      <p className="mt-3 text-xs leading-normal text-app-muted">
         Primer: peraturan atau standar pelayanan resmi. Sekunder: media atau
         ulasan hukum yang merangkum aturan.
       </p>

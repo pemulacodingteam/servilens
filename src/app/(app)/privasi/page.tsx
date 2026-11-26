@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     "Data apa yang disimpan Servilens saat kamu melapor, untuk apa, dan berapa lama.",
 };
 
-const BODY = "text-body-sm leading-[1.6] text-app-muted";
-const LIST = "flex list-disc flex-col gap-1.5 pl-5";
+const BODY = "text-sm leading-relaxed text-app-muted";
+const LIST = "flex list-disc flex-col gap-2 pl-5";
 
 export default function PrivacyPage() {
   return (
@@ -58,6 +58,25 @@ export default function PrivacyPage() {
           pengunjung. Cookie sesi hanya dipakai di panel pengelola. Karena itu
           tidak ada spanduk persetujuan cookie.
         </p>
+      </Panel>
+
+      <Panel id="draf" title="Draf di perangkatmu">
+        <p className={BODY}>
+          Saat kamu mengisi form laporan, isiannya disimpan sementara di
+          penyimpanan browser perangkatmu supaya tidak hilang bila halaman
+          dimuat ulang atau kamu berpindah menu. Isiannya tidak dikirim ke
+          server sebelum kamu menekan Kirim laporan.
+        </p>
+        <ul className={`${BODY} ${LIST} mt-2`}>
+          <li>
+            hanya berisi pilihan layanan, kantor, jenis biaya, tanggal, biaya,
+            lama proses, dan kunci acak,
+          </li>
+          <li>
+            dihapus setelah laporan terkirim, lewat tombol Kosongkan isian, atau
+            otomatis setelah tujuh hari.
+          </li>
+        </ul>
       </Panel>
 
       <Panel id="pengelola" title="Akun pengelola">

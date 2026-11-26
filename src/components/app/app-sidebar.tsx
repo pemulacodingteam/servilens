@@ -9,7 +9,7 @@ import { AppIcon } from "./app-icon";
 import { matchNav, toAriaCurrent } from "./nav-match";
 
 const NAV_ITEM =
-  "flex h-[34px] items-center gap-2.5 rounded-md border border-transparent px-2.5 text-xs font-medium transition-colors duration-150";
+  "flex h-10 items-center gap-3 rounded-field border border-transparent px-3 text-sm font-medium transition-colors duration-150";
 const NAV_ITEM_IDLE =
   "text-app-nav hover:bg-app-subtle hover:text-app-text active:bg-app-subtle";
 const NAV_ITEM_ACTIVE = "border-app-border-active bg-app-active text-app-primary";
@@ -22,29 +22,29 @@ export function AppSidebar() {
     <aside
       id="app-sidebar"
       aria-label="Panel samping"
-      className="z-30 hidden h-screen w-[232px] shrink-0 flex-col overflow-y-auto border-r border-app-border bg-white pb-3.5 pt-3 app:sticky app:top-0 app:flex"
+      className="z-30 hidden h-screen w-60 shrink-0 flex-col overflow-y-auto border-r border-app-border bg-white pb-4 pt-4 app:sticky app:top-0 app:flex"
     >
-      <div className="flex items-center gap-2 px-3.5 pb-3 pt-0.5">
+      <div className="flex items-center gap-2 px-4 pb-4">
         <Link
           href="/"
           aria-label={`${SITE.name}, ke beranda situs`}
-          className="flex min-w-0 items-center gap-[9px]"
+          className="flex min-w-0 items-center gap-3"
         >
           <BrandMark size={32} />
           <span className="min-w-0">
-            <span className="flex items-center gap-[5px]">
-              <span className="truncate text-body-sm font-semibold text-app-text">
+            <span className="flex items-center gap-1">
+              <span className="truncate text-sm font-semibold text-app-text">
                 {SITE.name}
               </span>
             </span>
-            <span className="mt-px block truncate text-xs text-app-muted">
+            <span className="mt-1 block truncate text-xs text-app-muted">
               Indeks transparansi
             </span>
           </span>
         </Link>
       </div>
 
-      <nav aria-label="Navigasi aplikasi" className="px-2.5">
+      <nav aria-label="Navigasi aplikasi" className="px-3">
         <ul className="flex flex-col gap-0.5">
           {APP_NAV.map((item) => {
             if (item.status === "soon") {
@@ -53,11 +53,11 @@ export function AppSidebar() {
                   <span
                     className={`${NAV_ITEM} justify-between text-app-muted`}
                   >
-                    <span className="flex items-center gap-2.5">
+                    <span className="flex items-center gap-3">
                       <AppIcon name={item.icon} />
                       {item.label}
                     </span>
-                    <span className="rounded-full bg-app-input px-1.5 py-px text-xs font-semibold text-app-text-2">
+                    <span className="rounded-full bg-app-input px-2 py-1 text-xs font-semibold text-app-text-2">
                       Segera
                     </span>
                   </span>

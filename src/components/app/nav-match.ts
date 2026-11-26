@@ -15,15 +15,22 @@ export function toAriaCurrent(match: NavMatch): "page" | "true" | undefined {
 }
 
 // Judul bilah atas mengikuti bagian aktif terpanjang, misalnya
-// /layanan/skck memakai judul "Layanan".
-export function getSectionTitle(pathname: string): string {
+// /layanan/skck memakai judul "Layanan". Varian "short" memakai label ringkas
+// bilah bawah, untuk bilah atas HP yang sempit.
+export function getSectionTitle(
+  pathname: string,
+  variant: "full" | "short" = "full",
+): string {
   let best: { href: string; label: string } | null = null;
 
   for (const item of APP_NAV) {
     if (item.status !== "ready") continue;
     if (matchNav(pathname, item.href) === null) continue;
     if (best === null || item.href.length > best.href.length) {
-      best = { href: item.href, label: item.label };
+      best = {
+        href: item.href,
+        label: variant === "short" ? item.shortLabel : item.label,
+      };
     }
   }
 
