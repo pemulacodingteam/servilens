@@ -1,5 +1,9 @@
 # Changelog
 
+## Logo: 9 kotak tepat di tengah lensa
+
+- Pada semua berkas logo, kelompok 9 kotak tergeser sekitar 1 persen ke kanan dan 2 persen ke bawah dari titik tengah lensa (pada ikon 512px: 5,5px ke kanan dan 9,5px ke bawah). Kelompok kotak digeser kembali ke titik tengah lensa dengan presisi sub-piksel, dan cincin, gagang, serta latar tidak disentuh. Berlaku untuk `servilens-mark.webp` (header dan sidebar), `servilens-logo.webp` (halaman 404), `icon.png`, `apple-icon.png`, `favicon.ico` (dibuat ulang dari ikon yang sudah dikoreksi), dan `opengraph-image.png` (gambar saat tautan dibagikan). Sisa selisih terukur kurang dari 0,3px. Perlu dilihat langsung di browser, dan gambar bagikan di sosial media dapat tersimpan di cache platform.
+
 ## Variabel dashboard tidak lagi hilang saat deploy
 
 - `wrangler.jsonc` kini memakai `keep_vars: true` supaya variabel yang hanya diisi lewat dashboard Cloudflare tidak dihapus oleh deploy. Variabel yang ada di blok `vars` tetap ditimpa oleh isi file.
