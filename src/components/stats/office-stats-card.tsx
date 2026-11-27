@@ -24,9 +24,7 @@ export function OfficeStatsCard({
 }) {
   return (
     <Reveal className="h-full min-w-0" delay={(index % 3) * 90}>
-      <article
-        className={`${APP_CARD} flex h-full flex-col overflow-hidden`}
-      >
+      <article className={`${APP_CARD} flex h-full flex-col overflow-hidden`}>
         <header className="flex items-start gap-3 border-b border-app-border-subtle p-4">
           <ScoreRing
             size={56}

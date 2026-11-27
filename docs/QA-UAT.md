@@ -25,79 +25,91 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 
 ## Draf form laporan
 
-| Aksi                                                                                | Hasil yang diharapkan                                                                            |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Isi layanan, kantor, dan biaya di `/lapor`, lalu refresh                            | Semua pilihan dan isian kembali. Tulisan di bawah tombol: "Isian terakhirmu dipulihkan..."       |
-| Isi sebagian, ketuk Layanan di bawah (HP), lalu kembali ke Lapor                    | Isian masih ada                                                                                  |
-| Isi sebagian, pindah ke tab browser lain, kembali                                   | Isian masih ada                                                                                  |
-| Isi sebagian, tutup tab, buka `/lapor` lagi                                         | Isian masih ada                                                                                  |
-| Ganti layanan setelah memilih kantor                                                | Kantor dan keperluan kosong lagi. Tanggal, biaya, dan lama proses tetap                        |
-| Buka `/lapor?layanan=skck` saat draf berisi layanan lain                            | Layanan SKCK terpilih. Tanggal, biaya, dan lama proses dari draf tetap                           |
-| Kirim isian yang salah                                                              | Galat tampil, isian tidak hilang, refresh tetap memulihkannya                                    |
-| Kirim laporan sampai muncul "Terima kasih"                                          | Draf terhapus: ketuk Kirim laporan lain, form kosong. Refresh tetap kosong                       |
-| Ketuk Kosongkan isian                                                               | Semua kolom kosong, refresh tetap kosong, tombol Kosongkan hilang                                |
-| Ubah tanggal komputer ke 8 hari ke depan, buka `/lapor`                             | Draf lama tidak dipulihkan (kedaluwarsa tujuh hari)                                              |
-| Di DevTools, ubah isi `servilens:lapor-draft:v1` jadi teks acak, refresh            | Form kosong dan berfungsi, tidak ada galat di konsol                                             |
-| Blokir penyimpanan situs di pengaturan browser, isi dan kirim form                  | Form tetap bisa dikirim, hanya tidak memulihkan isian                                            |
-| Buka `/lapor` dengan koneksi lambat                                                 | Tidak ada peringatan hydration di konsol. Isian terisi sesaat setelah halaman interaktif         |
+| Aksi                                                                     | Hasil yang diharapkan                                                                      |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Isi layanan, kantor, dan biaya di `/lapor`, lalu refresh                 | Semua pilihan dan isian kembali. Tulisan di bawah tombol: "Isian terakhirmu dipulihkan..." |
+| Isi sebagian, ketuk Layanan di bawah (HP), lalu kembali ke Lapor         | Isian masih ada                                                                            |
+| Isi sebagian, pindah ke tab browser lain, kembali                        | Isian masih ada                                                                            |
+| Isi sebagian, tutup tab, buka `/lapor` lagi                              | Isian masih ada                                                                            |
+| Ganti layanan setelah memilih kantor                                     | Kantor dan keperluan kosong lagi. Tanggal, biaya, dan lama proses tetap                    |
+| Buka `/lapor?layanan=skck` saat draf berisi layanan lain                 | Layanan SKCK terpilih. Tanggal, biaya, dan lama proses dari draf tetap                     |
+| Kirim isian yang salah                                                   | Galat tampil, isian tidak hilang, refresh tetap memulihkannya                              |
+| Kirim laporan sampai muncul "Terima kasih"                               | Draf terhapus: ketuk Kirim laporan lain, form kosong. Refresh tetap kosong                 |
+| Ketuk Kosongkan isian                                                    | Semua kolom kosong, refresh tetap kosong, tombol Kosongkan hilang                          |
+| Ubah tanggal komputer ke 8 hari ke depan, buka `/lapor`                  | Draf lama tidak dipulihkan (kedaluwarsa tujuh hari)                                        |
+| Di DevTools, ubah isi `servilens:lapor-draft:v1` jadi teks acak, refresh | Form kosong dan berfungsi, tidak ada galat di konsol                                       |
+| Blokir penyimpanan situs di pengaturan browser, isi dan kirim form       | Form tetap bisa dikirim, hanya tidak memulihkan isian                                      |
+| Buka `/lapor` dengan koneksi lambat                                      | Tidak ada peringatan hydration di konsol. Isian terisi sesaat setelah halaman interaktif   |
 
 ## Dashboard HP (standar Niconsite)
 
-| Aksi                                                                | Hasil yang diharapkan                                                                                            |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Buka `/indeks` di 375px (perlu data)                                | Urutan: judul, tiga kartu angka sebaris, skor gabungan, grafik blok, skor per kantor, per kantor, Cara menghitung |
-| Lihat tiga kartu angka di 320px                                     | Label membungkus dua baris tanpa menimpa angka. Tidak ada catatan, mini grafik, atau tautan di kartu             |
-| Lihat judul bilah atas di 320px di `/lapor`                         | Judul "Lapor" dan lencana "Bukan situs resmi" tidak bertabrakan dan tidak terpotong                              |
-| Lihat Cara menghitung di 375px                                      | Panel tertutup dengan panah. Ketuk membuka, ketuk lagi menutup. Bisa dengan keyboard (Enter atau Spasi)          |
-| Lihat Cara menghitung di 1280px                                     | Panel langsung terbuka, judul tidak bisa dilipat                                                                 |
-| Lihat kartu per kantor di 375px                                     | Cincin, nama, jumlah laporan, dan label pita tidak menimpa. Empat angka rapi dua kolom tanpa kotak               |
-| Lihat heatmap skor per kantor di 375px                              | Tanpa angka sumbu di atas. Nama dan skor satu baris, sel di bawahnya, tanpa geser samping                        |
-| Arahkan kursor ke tiap kolom grafik blok di 1280px (nama kantor pendek dan panjang) | Tinggi kartu rincian dan grafik tidak berubah sama sekali, tidak ada lompatan tata letak |
-| Lihat grafik blok di 375px                                          | Urutkan dan Unduh CSV sebaris, legenda di bawahnya. Geser samping hanya di dalam grafik                          |
-| Lihat `/layanan` di 375px                                           | Kartu berupa baris: ikon, nama, panah. Instansi dan teks ajakan tidak tampil                                     |
-| Ukur jarak tepi halaman di HP dan antarbagian                       | Tepi 16px, antarbagian 24px, jarak antarkartu 12px atau 16px                                                     |
-| Ketuk semua tombol, tab bawah, dan tautan di HP                     | Tiap target setidaknya 44px. Ada respons saat ditekan                                                            |
-| Tab dengan keyboard di `/indeks`, `/layanan`, `/lapor`              | Fokus terlihat di semua tombol, tab bawah, ringkasan panel, dan kolom isian                                      |
-| Aktifkan kurangi gerak di sistem operasi                            | Tidak ada animasi masuk, angka langsung final                                                                    |
-| Perbesar teks ke 200 persen di `/indeks` dan `/lapor`               | Tidak ada teks menimpa atau terpotong, tidak ada geser samping di tingkat halaman                                |
-| Putar HP ke mendatar di `/lapor`                                    | Form tetap terbaca, tombol bawah tidak menutupi kolom yang difokuskan                                            |
+| Aksi                                                                                | Hasil yang diharapkan                                                                                             |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Buka `/indeks` di 375px (perlu data)                                                | Urutan: judul, tiga kartu angka sebaris, skor gabungan, grafik blok, skor per kantor, per kantor, Cara menghitung |
+| Lihat tiga kartu angka di 320px                                                     | Label membungkus dua baris tanpa menimpa angka. Tidak ada catatan, mini grafik, atau tautan di kartu              |
+| Lihat judul bilah atas di 320px di `/lapor`                                         | Judul "Lapor" dan lencana "Bukan situs resmi" tidak bertabrakan dan tidak terpotong                               |
+| Lihat Cara menghitung di 375px                                                      | Panel tertutup dengan panah. Ketuk membuka, ketuk lagi menutup. Bisa dengan keyboard (Enter atau Spasi)           |
+| Lihat Cara menghitung di 1280px                                                     | Panel langsung terbuka, judul tidak bisa dilipat                                                                  |
+| Lihat kartu per kantor di 375px                                                     | Cincin, nama, jumlah laporan, dan label pita tidak menimpa. Empat angka rapi dua kolom tanpa kotak                |
+| Lihat heatmap skor per kantor di 375px                                              | Tanpa angka sumbu di atas. Nama dan skor satu baris, sel di bawahnya, tanpa geser samping                         |
+| Arahkan kursor ke tiap kolom grafik blok di 1280px (nama kantor pendek dan panjang) | Tinggi kartu rincian dan grafik tidak berubah sama sekali, tidak ada lompatan tata letak                          |
+| Lihat grafik blok di 375px                                                          | Urutkan dan Unduh CSV sebaris, legenda di bawahnya. Geser samping hanya di dalam grafik                           |
+| Lihat `/layanan` di 375px                                                           | Kartu berupa baris: ikon, nama, panah. Instansi dan teks ajakan tidak tampil                                      |
+| Ukur jarak tepi halaman di HP dan antarbagian                                       | Tepi 16px, antarbagian 24px, jarak antarkartu 12px atau 16px                                                      |
+| Ketuk semua tombol, tab bawah, dan tautan di HP                                     | Tiap target setidaknya 44px. Ada respons saat ditekan                                                             |
+| Tab dengan keyboard di `/indeks`, `/layanan`, `/lapor`                              | Fokus terlihat di semua tombol, tab bawah, ringkasan panel, dan kolom isian                                       |
+| Aktifkan kurangi gerak di sistem operasi                                            | Tidak ada animasi masuk, angka langsung final                                                                     |
+| Perbesar teks ke 200 persen di `/indeks` dan `/lapor`                               | Tidak ada teks menimpa atau terpotong, tidak ada geser samping di tingkat halaman                                 |
+| Putar HP ke mendatar di `/lapor`                                                    | Form tetap terbaca, tombol bawah tidak menutupi kolom yang difokuskan                                             |
 
 ## Karantina laporan (cek kewajaran angka)
 
-| Aksi                                                                              | Hasil yang diharapkan                                                                       |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Kirim laporan wajar (biaya mendekati tarif resmi, proses beberapa jam)            | Pesan "Terima kasih, laporanmu tercatat." Di `/admin` berstatus Disetujui                    |
-| Kirim biaya Rp 9.000.000 untuk layanan tarif Rp 75.000                            | Pesan menyebut laporan diperiksa dulu. Di `/admin` berstatus Ditahan dengan alasan biaya     |
-| Kirim lama proses 60 hari                                                         | Berstatus Ditahan dengan alasan "Proses sangat lama"                                         |
-| Lihat `/indeks` setelah laporan ditahan                                           | Laporan ditahan tidak ikut dihitung di angka mana pun                                        |
-| Di `/admin` ketuk Setujui pada laporan ditahan                                    | Status jadi Disetujui, ikut dihitung di indeks, tercatat di Riwayat                          |
-| Di `/admin` ketuk Tolak pada laporan ditahan                                      | Status jadi Ditolak, tidak dihitung, tercatat di Riwayat                                     |
-| Buka `/admin?status=pending`                                                      | Hanya laporan ditahan yang tampil, kartu Ditahan menunjukkan jumlahnya                       |
-| Kirim ulang formulir yang sama (kunci sama) setelah laporan ditahan               | Tidak membuat laporan kedua                                                                  |
+| Aksi                                                                   | Hasil yang diharapkan                                                                    |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Kirim laporan wajar (biaya mendekati tarif resmi, proses beberapa jam) | Pesan "Terima kasih, laporanmu tercatat." Di `/admin` berstatus Disetujui                |
+| Kirim biaya Rp 9.000.000 untuk layanan tarif Rp 75.000                 | Pesan menyebut laporan diperiksa dulu. Di `/admin` berstatus Ditahan dengan alasan biaya |
+| Kirim lama proses 60 hari                                              | Berstatus Ditahan dengan alasan "Proses sangat lama"                                     |
+| Lihat `/indeks` setelah laporan ditahan                                | Laporan ditahan tidak ikut dihitung di angka mana pun                                    |
+| Di `/admin` ketuk Setujui pada laporan ditahan                         | Status jadi Disetujui, ikut dihitung di indeks, tercatat di Riwayat                      |
+| Di `/admin` ketuk Tolak pada laporan ditahan                           | Status jadi Ditolak, tidak dihitung, tercatat di Riwayat                                 |
+| Buka `/admin?status=pending`                                           | Hanya laporan ditahan yang tampil, kartu Ditahan menunjukkan jumlahnya                   |
+| Kirim ulang formulir yang sama (kunci sama) setelah laporan ditahan    | Tidak membuat laporan kedua                                                              |
 
 ## Karantina lonjakan
 
-| Aksi                                                                                       | Hasil yang diharapkan                                                                 |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| Kirim 3 laporan wajar ke kantor, layanan, dan keperluan yang sama dalam 1 jam               | Ketiganya Disetujui                                                                    |
-| Kirim laporan ke-4 ke kelompok yang sama dalam jam yang sama                                | Berstatus Ditahan dengan alasan Lonjakan laporan. Pesan ke warga: diperiksa dulu       |
-| Kirim laporan ke kelompok lain (keperluan atau kantor berbeda) pada waktu yang sama         | Tetap Disetujui (hitungan per kelompok)                                                |
-| Tolak laporan ke-4 yang ditahan, lalu kirim laporan wajar baru ke kelompok itu              | Laporan baru Disetujui bila di bawah batas (yang ditolak tidak dihitung)               |
-| Kirim 9 laporan ke satu kelompok dalam 24 jam (jarak tiap jam)                              | Laporan ke-9 Ditahan dengan alasan Lonjakan laporan                                    |
-| Kirim dua laporan bersamaan dari dua tab pada kelompok yang sudah berisi 2 laporan          | Tidak ada lebih dari 3 Disetujui pada jam itu (hitungan dikunci per kelompok)          |
+| Aksi                                                                                | Hasil yang diharapkan                                                            |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Kirim 3 laporan wajar ke kantor, layanan, dan keperluan yang sama dalam 1 jam       | Ketiganya Disetujui                                                              |
+| Kirim laporan ke-4 ke kelompok yang sama dalam jam yang sama                        | Berstatus Ditahan dengan alasan Lonjakan laporan. Pesan ke warga: diperiksa dulu |
+| Kirim laporan ke kelompok lain (keperluan atau kantor berbeda) pada waktu yang sama | Tetap Disetujui (hitungan per kelompok)                                          |
+| Tolak laporan ke-4 yang ditahan, lalu kirim laporan wajar baru ke kelompok itu      | Laporan baru Disetujui bila di bawah batas (yang ditolak tidak dihitung)         |
+| Kirim 9 laporan ke satu kelompok dalam 24 jam (jarak tiap jam)                      | Laporan ke-9 Ditahan dengan alasan Lonjakan laporan                              |
+| Kirim dua laporan bersamaan dari dua tab pada kelompok yang sudah berisi 2 laporan  | Tidak ada lebih dari 3 Disetujui pada jam itu (hitungan dikunci per kelompok)    |
 
 ## Label tingkat data
 
-| Aksi                                                                     | Hasil yang diharapkan                                                                   |
-| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| Lihat kelompok dengan 5 sampai 9 laporan di `/indeks`                    | Label "Data awal" dengan satu batang terisi                                              |
-| Lihat kelompok dengan 10 sampai 24 laporan                               | Label "Data cukup" dengan dua batang terisi                                              |
-| Lihat kelompok dengan 25 laporan atau lebih                              | Label "Data kuat" dengan tiga batang terisi                                              |
-| Lihat label di kartu skor gabungan                                       | Tingkat data dan jumlah laporan keseluruhan tampil di bawah ringkasan                    |
-| Arahkan kursor ke label, atau gunakan pembaca layar                      | Penjelasan rentang laporan muncul (tooltip atau dibacakan)                               |
-| Buka "Cara menghitung" lalu lihat butir Tingkat data                     | Rentang sama dengan label di kartu                                                       |
-| Buka bagian FAQ di beranda                                               | Ada pertanyaan "Bagaimana kalau ada yang mengisi laporan palsu?"                         |
-| Lihat label di 320px                                                     | Label tidak menimpa angka atau lencana pita, dan membungkus rapi                         |
+| Aksi                                                  | Hasil yang diharapkan                                                 |
+| ----------------------------------------------------- | --------------------------------------------------------------------- |
+| Lihat kelompok dengan 5 sampai 9 laporan di `/indeks` | Label "Data awal" dengan satu batang terisi                           |
+| Lihat kelompok dengan 10 sampai 24 laporan            | Label "Data cukup" dengan dua batang terisi                           |
+| Lihat kelompok dengan 25 laporan atau lebih           | Label "Data kuat" dengan tiga batang terisi                           |
+| Lihat label di kartu skor gabungan                    | Tingkat data dan jumlah laporan keseluruhan tampil di bawah ringkasan |
+| Arahkan kursor ke label, atau gunakan pembaca layar   | Penjelasan rentang laporan muncul (tooltip atau dibacakan)            |
+| Buka "Cara menghitung" lalu lihat butir Tingkat data  | Rentang sama dengan label di kartu                                    |
+| Buka bagian FAQ di beranda                            | Ada pertanyaan "Bagaimana kalau ada yang mengisi laporan palsu?"      |
+| Lihat label di 320px                                  | Label tidak menimpa angka atau lencana pita, dan membungkus rapi      |
+
+## Batas per jaringan per kelompok dan penanda admin
+
+| Aksi                                                                           | Hasil yang diharapkan                                                                   |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Kirim 3 laporan ke kantor, layanan, dan keperluan yang sama dari satu jaringan | Diterima (batas karantina lonjakan tetap berlaku terpisah)                              |
+| Kirim laporan ke-4 ke kelompok yang sama dari jaringan yang sama pada hari itu | Ditolak dengan pesan "Dari jaringan ini sudah ada beberapa laporan ... Coba lagi besok" |
+| Dari jaringan yang sama kirim laporan ke keperluan atau kantor lain            | Diterima (hitungan per kelompok)                                                        |
+| Ada 2 laporan ditahan, buka `/admin`                                           | Item Laporan di navigasi menunjukkan lencana 2 (dibacakan "2 laporan ditahan")          |
+| Setujui atau tolak keduanya                                                    | Lencana hilang setelah halaman dimuat ulang otomatis                                    |
+| Lihat navigasi admin di 320px                                                  | Lencana tidak menimpa tulisan Laporan di bilah tab                                      |
+| Hentikan koneksi basis data lalu buka `/admin`                                 | Panel tetap terbuka tanpa lencana, tidak ada halaman galat                              |
 
 ## Panel admin dan pembatas laju
 

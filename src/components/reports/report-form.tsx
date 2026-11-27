@@ -241,7 +241,7 @@ function ReportFormBody({
 
     const needsCaptcha = turnstileSiteKey !== "";
     if (needsCaptcha && !captchaTokenRef.current) {
-      setLocalError("Selesaikan pemeriksaan \"bukan robot\" dulu.");
+      setLocalError('Selesaikan pemeriksaan "bukan robot" dulu.');
       summaryRef.current?.focus();
       return;
     }
@@ -370,11 +370,7 @@ function ReportFormBody({
           </select>
         </Field>
 
-        <Field
-          id="feeVariant"
-          label="Keperluan"
-          error={fieldErrors.feeVariant}
-        >
+        <Field id="feeVariant" label="Keperluan" error={fieldErrors.feeVariant}>
           <select
             id="feeVariant"
             name="feeVariant"

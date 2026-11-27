@@ -12,7 +12,14 @@ const ITEMS: readonly { label: string; href: string; icon: AppIconName }[] = [
 ];
 
 // "side" untuk sidebar desktop, "tabs" untuk bilah geser di layar kecil.
-export function AdminNav({ variant }: { variant: "side" | "tabs" }) {
+const MAX_BADGE = 99;
+
+type Props = {
+  variant: "side" | "tabs";
+  pendingCount: number | null;
+};
+
+export function AdminNav({ variant, pendingCount }: Props) {
   const pathname = usePathname();
   const side = variant === "side";
 
@@ -46,6 +53,12 @@ export function AdminNav({ variant }: { variant: "side" | "tabs" }) {
               >
                 <AppIcon name={item.icon} />
                 {item.label}
+                {item.href === "/admin" && pendingCount ? (
+                  <span className="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-warn-bg px-2 text-xs font-semibold text-warn-strong tabular-nums">
+                    {pendingCount > MAX_BADGE ? `${MAX_BADGE}+` : pendingCount}
+                    <span className="sr-only"> laporan ditahan</span>
+                  </span>
+                ) : null}
               </Link>
             </li>
           );

@@ -51,6 +51,8 @@ Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
 | FR-027 | Cek kewajaran angka di server: laporan dengan biaya jauh di atas tarif atau proses sangat lama ditahan (status ditahan), tidak dihitung di indeks sampai admin menyetujui                                   | Tinggi    |
 | FR-028 | Karantina lonjakan: laporan ke kelompok yang sama ditahan bila lebih dari 3 dalam 1 jam atau lebih dari 8 dalam 24 jam                                                                                      | Tinggi    |
 | FR-029 | Label tingkat data (awal 5 sampai 9, cukup 10 sampai 24, kuat 25 ke atas) di indeks, kartu kantor, dan kelompok, disertai jawaban FAQ tentang laporan palsu                                                 | Tinggi    |
+| FR-030 | Batas 3 laporan per jaringan per kelompok (kantor, layanan, keperluan) per hari, agar satu pihak tidak memakai seluruh jatah kelompok                                                                       | Sedang    |
+| FR-031 | Penanda jumlah laporan ditahan di navigasi admin agar tidak terlewat                                                                                                                                        | Sedang    |
 
 ## Rumus Indeks Kejernihan (usulan, belum disepakati)
 

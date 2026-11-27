@@ -1,5 +1,10 @@
 # Changelog
 
+## Langkah 4: batas per jaringan per kelompok dan penanda admin
+
+- Satu jaringan kini dibatasi 3 laporan per hari untuk tiap kelompok (kantor, layanan, keperluan), supaya satu pihak tidak memakai seluruh jatah kelompok itu (batas lonjakan 3 per jam dan 8 per hari berlaku untuk semua jaringan sekaligus). Memakai fungsi `consume_rate_limit` dan tabel yang sudah ada, jadi tidak ada migrasi baru. Kuncinya hash bergaram dari gabungan IP dan kelompok. Pesan penolakan menyarankan mencoba lagi besok.
+- Navigasi admin menampilkan lencana jumlah laporan ditahan pada item Laporan (sidebar dan tab), agar laporan yang perlu diperiksa tidak terlewat. Bila jumlahnya gagal dimuat, panel tetap terbuka tanpa lencana. Belum dijalankan oleh AI.
+
 ## Langkah 3: label tingkat data dan FAQ laporan palsu
 
 - Tiap angka kini diberi tingkat data berdasarkan jumlah laporan: data awal (5 sampai 9), data cukup (10 sampai 24), data kuat (25 ke atas). Logika di `src/lib/stats/confidence.ts` (batas dapat diubah di satu tempat), tampil di kartu skor gabungan, kartu kantor, dan tiap kelompok (`ConfidenceBadge`), netral warnanya agar tidak tertukar dengan pita skor. Butir "Tingkat data" ditambahkan di "Cara menghitung".

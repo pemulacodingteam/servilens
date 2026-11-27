@@ -18,9 +18,12 @@ import { createReportInputSchema, toFieldErrors } from "@/lib/reports/schema";
 import type { ReportActionState } from "@/lib/reports/state";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
+  consumeRateLimit,
   consumeReportQuota,
   hashClient,
   readClientIp,
+  REPORT_GROUP_IP_RULE,
+  reportGroupKeySource,
   resolveSalt,
 } from "@/lib/security/rate-limit";
 import { checkHuman } from "@/lib/turnstile";
@@ -78,7 +81,9 @@ export async function submitReport(
     nodeEnv: process.env.NODE_ENV,
   });
   if (!human) {
-    return failure("Pemeriksaan \"bukan robot\" gagal. Selesaikan lalu kirim lagi.");
+    return failure(
+      'Pemeriksaan "bukan robot" gagal. Selesaikan lalu kirim lagi.',
+    );
   }
 
   const salt = resolveSalt(env.RATE_LIMIT_SALT, process.env.NODE_ENV);
@@ -93,6 +98,16 @@ export async function submitReport(
   if (!(await consumeReportQuota(client, ipHash))) {
     return failure(
       "Terlalu banyak laporan dari jaringan ini. Coba lagi dalam satu jam.",
+    );
+  }
+
+  const groupHash = await hashClient(
+    reportGroupKeySource(clientIp, parsed.data),
+    salt,
+  );
+  if (!(await consumeRateLimit(client, REPORT_GROUP_IP_RULE, groupHash))) {
+    return failure(
+      "Dari jaringan ini sudah ada beberapa laporan untuk layanan itu hari ini. Coba lagi besok.",
     );
   }
 

@@ -19,7 +19,9 @@ describe("migrasi karantina laporan", () => {
   });
 
   it("menambah status ditahan tanpa menghapus status lama", () => {
-    expect(code).toContain("check (status in ('approved', 'rejected', 'pending'))");
+    expect(code).toContain(
+      "check (status in ('approved', 'rejected', 'pending'))",
+    );
   });
 
   it("daftar alasan penahanan sama dengan kode", () => {

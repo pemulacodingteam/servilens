@@ -17,7 +17,7 @@ export const FAQ_ITEMS = [
   {
     question: "Apakah saya perlu akun untuk melapor?",
     answer:
-      "Tidak. Laporan dikirim tanpa akun dan tanpa data pribadi pelapor. Form dilindungi pemeriksaan \"bukan robot\" agar tidak dibanjiri laporan palsu.",
+      'Tidak. Laporan dikirim tanpa akun dan tanpa data pribadi pelapor. Form dilindungi pemeriksaan "bukan robot" agar tidak dibanjiri laporan palsu.',
   },
   {
     question: "Bagaimana kalau ada yang mengisi laporan palsu?",

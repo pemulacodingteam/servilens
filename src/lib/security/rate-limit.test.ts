@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { BURST_DAY_MAX } from "@/lib/reports/constants";
 import {
   consumeRateLimit,
   hashClient,
   LOGIN_ACCOUNT_RULE,
   LOGIN_IP_RULE,
   readClientIp,
+  REPORT_GROUP_IP_RULE,
+  reportGroupKeySource,
   resolveSalt,
 } from "./rate-limit";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -117,6 +120,48 @@ function fakeClient(
     },
   } as unknown as SupabaseClient;
 }
+
+describe("batas laporan per jaringan dan kelompok", () => {
+  const group = {
+    officeId: "3f2b8c1e-5d4a-4b7e-9a6c-1d2e3f4a5b6c",
+    serviceSlug: "perpanjangan-sim",
+    feeVariant: "SIM A",
+  };
+
+  it("memakai ember sendiri yang lolos pola kolom basis data", () => {
+    expect(REPORT_GROUP_IP_RULE.bucket).toMatch(/^[a-z0-9:_-]{1,40}$/);
+    expect(REPORT_GROUP_IP_RULE.bucket).not.toBe(LOGIN_IP_RULE.bucket);
+    expect(REPORT_GROUP_IP_RULE.bucket).not.toBe(LOGIN_ACCOUNT_RULE.bucket);
+  });
+
+  it("jauh di bawah batas harian kelompok agar butuh banyak jaringan", () => {
+    expect(REPORT_GROUP_IP_RULE.windowSeconds).toBe(86400);
+    expect(REPORT_GROUP_IP_RULE.limit * 2).toBeLessThanOrEqual(BURST_DAY_MAX);
+  });
+
+  it("kunci berbeda untuk jaringan, kantor, layanan, atau keperluan yang berbeda", () => {
+    const base = reportGroupKeySource("203.0.113.7", group);
+    expect(reportGroupKeySource("203.0.113.8", group)).not.toBe(base);
+    expect(
+      reportGroupKeySource("203.0.113.7", { ...group, feeVariant: "SIM C" }),
+    ).not.toBe(base);
+    expect(
+      reportGroupKeySource("203.0.113.7", { ...group, serviceSlug: "skck" }),
+    ).not.toBe(base);
+    expect(
+      reportGroupKeySource("203.0.113.7", {
+        ...group,
+        officeId: "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+      }),
+    ).not.toBe(base);
+  });
+
+  it("kunci sama untuk masukan yang sama, dan tidak memuat sisipan yang membingungkan", () => {
+    const first = reportGroupKeySource("203.0.113.7", group);
+    expect(reportGroupKeySource("203.0.113.7", group)).toBe(first);
+    expect(first.split("|")).toHaveLength(4);
+  });
+});
 
 describe("consumeRateLimit", () => {
   const hash = "a".repeat(64);

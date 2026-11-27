@@ -10,9 +10,7 @@ export function FeeList({ fees }: { fees: readonly Fee[] }) {
           className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 border-b border-app-border-subtle py-3 first:pt-0 last:border-b-0 last:pb-0"
         >
           <div className="min-w-0 flex-1 basis-40">
-            <p className="text-sm font-medium text-app-text">
-              {fee.label}
-            </p>
+            <p className="text-sm font-medium text-app-text">{fee.label}</p>
             <p className="mt-1 text-xs leading-normal text-app-muted">
               Dasar: {fee.basis}
             </p>

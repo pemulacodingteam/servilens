@@ -124,7 +124,10 @@ export default async function AdminReportsPage({ searchParams }: Props) {
             />
           </section>
 
-          {data.summary.approved + data.summary.pending + data.summary.rejected > 0 ? (
+          {data.summary.approved +
+            data.summary.pending +
+            data.summary.rejected >
+          0 ? (
             <Reveal>
               <Panel id="komposisi-laporan" title="Komposisi laporan">
                 <SegmentedBar

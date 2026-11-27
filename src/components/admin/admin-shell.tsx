@@ -5,7 +5,12 @@ import { BrandMark } from "@/components/ui/brand-mark";
 import { SITE } from "@/config/site";
 import { AdminNav } from "./admin-nav";
 
-type Props = { email: string; children: ReactNode };
+type Props = {
+  email: string;
+  // Jumlah laporan ditahan; null bila tidak diketahui.
+  pendingCount: number | null;
+  children: ReactNode;
+};
 
 const LOGOUT_BUTTON =
   "inline-flex min-h-11 items-center justify-center rounded-md border border-app-border-control bg-white px-3 text-xs font-semibold text-app-text transition-colors duration-150 hover:bg-app-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary app:min-h-9";
@@ -32,7 +37,7 @@ function Brand() {
 
 // Dashboard untuk pengelola: sidebar tetap di desktop, bilah atas dan tab
 // geser di layar kecil. Warga tidak pernah melihat tampilan ini.
-export function AdminShell({ email, children }: Props) {
+export function AdminShell({ email, pendingCount, children }: Props) {
   return (
     <div data-app-shell className="flex min-h-screen w-full flex-1 bg-white">
       <a
@@ -49,7 +54,7 @@ export function AdminShell({ email, children }: Props) {
         <div className="px-3.5 pb-3 pt-0.5">
           <Brand />
         </div>
-        <AdminNav variant="side" />
+        <AdminNav variant="side" pendingCount={pendingCount} />
         <div className="min-h-[18px] flex-1" />
         <div className="mx-3 rounded-card border border-app-border bg-app-subtle p-3">
           <p className="text-xs text-app-muted">Masuk sebagai</p>
@@ -77,7 +82,7 @@ export function AdminShell({ email, children }: Props) {
               </button>
             </form>
           </div>
-          <AdminNav variant="tabs" />
+          <AdminNav variant="tabs" pendingCount={pendingCount} />
         </header>
 
         <main

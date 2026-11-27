@@ -67,7 +67,7 @@ Semua fitur di bawah sudah dibangun di dalam kode dan dilengkapi tes otomatis (V
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | Katalog layanan     | Melihat biaya resmi, dokumen, estimasi waktu, dan sumber aturan beserta tanggal tinjau untuk enam layanan                                     | `/layanan`    |
 | Laporan pengalaman  | Mengirim biaya yang dibayar, lama proses, dan kantor tanpa akun, dengan anti-spam Turnstile, validasi di server, dan batas 10 laporan per jam | `/lapor`      |
-| Indeks Kejernihan   | Skor per kantor, layanan, dan keperluan, tampil bila ada minimal 5 laporan disetujui. Sebelum itu halaman menyatakan data belum tersedia    | `/indeks`     |
+| Indeks Kejernihan   | Skor per kantor, layanan, dan keperluan, tampil bila ada minimal 5 laporan disetujui. Sebelum itu halaman menyatakan data belum tersedia      | `/indeks`     |
 | Dashboard statistik | Kartu ringkasan, gauge skor, grafik blok interaktif (urutkan, keyboard, unduh CSV), heatmap per kantor, donat sebaran, dan kartu per kantor   | `/indeks`     |
 | Moderasi admin      | Menolak atau memulihkan laporan, mengaktifkan atau menonaktifkan kantor, dan melihat riwayat audit                                            | `/admin`      |
 | Perlindungan        | Hak basis data hanya untuk server, pembatas laju laporan dan login admin, CSP dan HSTS, cookie admin berumur satu jam                         | seluruh situs |

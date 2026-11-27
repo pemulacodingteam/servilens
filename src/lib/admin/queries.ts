@@ -69,6 +69,13 @@ function base(client: SupabaseClient) {
   return client.from("reports").select("id", { count: "exact", head: true });
 }
 
+// Jumlah laporan yang menunggu pemeriksaan, untuk penanda di navigasi admin.
+export async function fetchPendingCount(
+  client: SupabaseClient,
+): Promise<number> {
+  return countReports(client, (query) => query.eq("status", "pending"));
+}
+
 export async function fetchModerationSummary(
   client: SupabaseClient,
 ): Promise<ModerationSummary> {

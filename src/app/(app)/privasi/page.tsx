@@ -46,10 +46,9 @@ export default function PrivacyPage() {
 
       <Panel id="anti-spam" title="Pemeriksaan bukan robot">
         <p className={BODY}>
-          Form laporan memakai Cloudflare Turnstile untuk memastikan
-          pengirimnya manusia, bukan program otomatis. Pemeriksaan ini
-          berjalan di browser dan diproses Cloudflare sesuai kebijakan privasi
-          mereka.
+          Form laporan memakai Cloudflare Turnstile untuk memastikan pengirimnya
+          manusia, bukan program otomatis. Pemeriksaan ini berjalan di browser
+          dan diproses Cloudflare sesuai kebijakan privasi mereka.
         </p>
       </Panel>
 

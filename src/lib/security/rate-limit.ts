@@ -72,6 +72,29 @@ export type RateLimitRule = {
   windowSeconds: number;
 };
 
+// Batas per jaringan untuk satu kelompok (kantor, layanan, keperluan) per hari.
+// Mencegah satu pihak memakai seluruh jatah laporan sebuah kelompok (batas
+// lonjakan di submit_report berlaku untuk semua jaringan sekaligus). Sengaja
+// jauh di bawah BURST_DAY_MAX supaya butuh banyak jaringan berbeda untuk
+// memenuhinya, tetapi cukup longgar untuk keluarga atau teman satu jaringan
+// yang mengurus layanan yang sama.
+export const REPORT_GROUP_IP_RULE: RateLimitRule = {
+  bucket: "report-group-ip",
+  limit: 3,
+  windowSeconds: 86400,
+};
+
+// Kunci batas per jaringan dan kelompok. Dipisahkan dengan "|" yang tidak
+// muncul di slug, id, maupun nama keperluan. Di-hash bergaram sebelum disimpan.
+export function reportGroupKeySource(
+  clientIp: string,
+  group: { officeId: string; serviceSlug: string; feeVariant: string },
+): string {
+  return [clientIp, group.officeId, group.serviceSlug, group.feeVariant].join(
+    "|",
+  );
+}
+
 // Masuk admin: longgar per jaringan, ketat per akun. Batas akun sengaja tidak
 // terlalu kecil supaya orang lain tidak mudah mengunci admin dari luar.
 export const LOGIN_IP_RULE: RateLimitRule = {

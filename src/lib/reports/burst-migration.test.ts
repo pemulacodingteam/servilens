@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 import { BURST_DAY_MAX, BURST_HOUR_MAX } from "./constants";
 
 const DIR = join(process.cwd(), "supabase", "migrations");
-const name = readdirSync(DIR).find((file) => file.endsWith("_burst_quarantine.sql"));
+const name = readdirSync(DIR).find((file) =>
+  file.endsWith("_burst_quarantine.sql"),
+);
 const sql = name ? readFileSync(join(DIR, name), "utf8") : "";
 const code = sql.replace(/--.*$/gm, "");
 

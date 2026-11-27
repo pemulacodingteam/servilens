@@ -12,7 +12,8 @@ const NAV_ITEM =
   "flex h-10 items-center gap-3 rounded-field border border-transparent px-3 text-sm font-medium transition-colors duration-150";
 const NAV_ITEM_IDLE =
   "text-app-nav hover:bg-app-subtle hover:text-app-text active:bg-app-subtle";
-const NAV_ITEM_ACTIVE = "border-app-border-active bg-app-active text-app-primary";
+const NAV_ITEM_ACTIVE =
+  "border-app-border-active bg-app-active text-app-primary";
 
 // Hanya untuk layar lebar. Di HP navigasinya ada di AppBottomNav.
 export function AppSidebar() {

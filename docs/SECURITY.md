@@ -21,7 +21,7 @@ dijanjikan 100% aman.
 - Pasangan kantor dan layanan dijaga foreign key gabungan di basis data.
 - Laporan hanya bisa masuk ke kantor yang aktif (pemicu di basis data, migrasi kelima).
 - Tanpa teks bebas dan tanpa identitas, sehingga tidak ada nama petugas atau data pribadi yang tersimpan.
-- Pembatas laju: 10 laporan per jam per jaringan. Basis data hanya menyimpan hash SHA-256 bergaram dari IP, dan barisnya dihapus setelah dua hari. Bila basis data galat, kuota dianggap habis.
+- Pembatas laju tambahan per jaringan per kelompok (kantor, layanan, keperluan): 3 laporan per hari, memakai hash bergaram dari gabungan IP dan kelompok (tabel `rate_limit_hits`). Pembatas laju: 10 laporan per jam per jaringan. Basis data hanya menyimpan hash SHA-256 bergaram dari IP, dan barisnya dihapus setelah dua hari. Bila basis data galat, kuota dianggap habis.
 - Di produksi hanya `cf-connecting-ip` yang dipercaya. `x-forwarded-for` bisa dipalsukan klien, jadi diabaikan di produksi.
 - Tanggal pengalaman dijaga lagi di basis data oleh pemicu (tidak di masa depan, tidak lebih dari 365 hari, zona WIB).
 - Hak baca tulis diberikan eksplisit hanya ke `service_role` (migrasi keempat), karena proyek dibuat dengan opsi hak otomatis mati.

@@ -121,7 +121,11 @@ export function ReportBlocks({ columns }: { columns: readonly BlockColumn[] }) {
               ))}
             </select>
           </label>
-          <button type="button" onClick={downloadCsv} className={BUTTON_SECONDARY}>
+          <button
+            type="button"
+            onClick={downloadCsv}
+            className={BUTTON_SECONDARY}
+          >
             Unduh data
           </button>
         </div>

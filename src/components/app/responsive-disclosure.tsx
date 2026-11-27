@@ -24,11 +24,7 @@ type Props = { id: string; title: string; children: ReactNode };
 // lebar (judul biasa, tidak bisa dilipat). Memakai <details> bawaan browser,
 // jadi keyboard dan pembaca layar sudah tertangani.
 export function ResponsiveDisclosure({ id, title, children }: Props) {
-  const desktop = useSyncExternalStore(
-    subscribe,
-    isDesktop,
-    isDesktopOnServer,
-  );
+  const desktop = useSyncExternalStore(subscribe, isDesktop, isDesktopOnServer);
   const [mobileOpen, setMobileOpen] = useState(false);
   const open = desktop || mobileOpen;
 

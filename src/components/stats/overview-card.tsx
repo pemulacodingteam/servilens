@@ -47,9 +47,7 @@ export function OverviewCard({
     >
       <div className="flex min-w-0 flex-col justify-between border-b border-app-border wide:border-b-0 wide:border-r">
         <div className="p-4 app:p-6">
-          <h3 className="text-sm font-semibold text-app-text">
-            Skor gabungan
-          </h3>
+          <h3 className="text-sm font-semibold text-app-text">Skor gabungan</h3>
           <ScoreGauge score={overview.score} tone={BAND_TONE[overview.band]} />
           <p className="mb-1 text-center text-sm font-semibold text-app-heading wide:text-left">
             {summary.headline}
