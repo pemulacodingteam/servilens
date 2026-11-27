@@ -1,5 +1,21 @@
 # Changelog
 
+## Langkah 3: label tingkat data dan FAQ laporan palsu
+
+- Tiap angka kini diberi tingkat data berdasarkan jumlah laporan: data awal (5 sampai 9), data cukup (10 sampai 24), data kuat (25 ke atas). Logika di `src/lib/stats/confidence.ts` (batas dapat diubah di satu tempat), tampil di kartu skor gabungan, kartu kantor, dan tiap kelompok (`ConfidenceBadge`), netral warnanya agar tidak tertukar dengan pita skor. Butir "Tingkat data" ditambahkan di "Cara menghitung".
+- FAQ baru "Bagaimana kalau ada yang mengisi laporan palsu?" yang menjelaskan pendekatan pola, bukan laporan tunggal. Belum dijalankan oleh AI.
+
+## Langkah 2: karantina lonjakan
+
+- Laporan ke kelompok (kantor, layanan, keperluan) yang sama ditahan bila dalam 1 jam terakhir sudah ada 3 laporan, atau dalam 24 jam terakhir sudah ada 8 (laporan yang ditolak admin tidak dihitung). Alasan penahanan: Lonjakan laporan. Batas ada di `BURST_HOUR_MAX` dan `BURST_DAY_MAX` (`src/lib/reports/constants.ts`) dan dikirim ke fungsi basis data sebagai argumen.
+- Migrasi `20261129130000_burst_quarantine.sql` mengganti fungsi `submit_report` dengan versi yang mengunci hitungan per kelompok (advisory lock) supaya dua pengiriman bersamaan tidak sama-sama lolos. Jalankan setelah migrasi `20261129120000`. Dokumen keamanan mencatat risiko sisa yang diterima. Belum dijalankan oleh AI.
+
+## Langkah 1: cek kewajaran angka dan status ditahan
+
+- Laporan dengan biaya jauh di atas tarif resmi (lebih dari 4 kali tarif dan lebih dari tarif ditambah Rp300.000) atau proses lebih dari 30 hari tidak ditolak, tetapi ditahan (status baru `pending`) dan tidak dihitung di indeks sampai admin menyetujuinya. Batasnya ada di `src/lib/reports/constants.ts` dan tidak ditampilkan ke pengguna.
+- Migrasi `20261129120000_report_quarantine.sql`: status `pending`, kolom `flag_reasons`, indeks laporan ditahan, dan fungsi `submit_report` (menentukan status dan menyimpan secara atomik). Hanya menambah, tidak menghapus data; langkah pemulihan ada di komentar berkas. **Jalankan migrasi ini sebelum mendeploy kode**, karena pengiriman laporan kini memanggil `submit_report`.
+- Panel admin: saringan dan kartu Ditahan, alasan penahanan per laporan, tombol Setujui dan Tolak untuk laporan ditahan. Riwayat memakai aksi audit yang sudah ada (`report.restore` untuk menyetujui). Pesan sukses ke warga menjelaskan bahwa laporan tidak biasa diperiksa dulu tanpa menyebut batasnya. Belum dijalankan oleh AI.
+
 ## Logo: 9 kotak tepat di tengah lensa
 
 - Pada semua berkas logo, kelompok 9 kotak tergeser sekitar 1 persen ke kanan dan 2 persen ke bawah dari titik tengah lensa (pada ikon 512px: 5,5px ke kanan dan 9,5px ke bawah). Kelompok kotak digeser kembali ke titik tengah lensa dengan presisi sub-piksel, dan cincin, gagang, serta latar tidak disentuh. Berlaku untuk `servilens-mark.webp` (header dan sidebar), `servilens-logo.webp` (halaman 404), `icon.png`, `apple-icon.png`, `favicon.ico` (dibuat ulang dari ikon yang sudah dikoreksi), dan `opengraph-image.png` (gambar saat tautan dibagikan). Sisa selisih terukur kurang dari 0,3px. Perlu dilihat langsung di browser, dan gambar bagikan di sosial media dapat tersimpan di cache platform.

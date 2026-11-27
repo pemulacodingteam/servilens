@@ -3,6 +3,7 @@ import { APP_CARD } from "@/components/app/styles";
 import { ArrowRight } from "@/components/ui/icons";
 import type { OfficeStats, OverallStats } from "@/lib/stats/clarity";
 import { BAND_SUMMARY, BAND_TONE } from "./band-style";
+import { ConfidenceBadge } from "./confidence-badge";
 import { ReportBlocks, type BlockColumn } from "./report-blocks";
 import { ScoreGauge } from "./score-gauge";
 
@@ -56,6 +57,9 @@ export function OverviewCard({
           <p className="text-center text-xs leading-normal text-app-muted wide:text-left">
             {summary.copy}
           </p>
+          <div className="mt-3 flex justify-center wide:justify-start">
+            <ConfidenceBadge count={overview.reportCount} showCount />
+          </div>
         </div>
         <Link
           href="/lapor"

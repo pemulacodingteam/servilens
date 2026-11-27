@@ -23,6 +23,7 @@ import {
 } from "@/lib/admin/schema";
 import { requireAdmin } from "@/lib/admin/session";
 import { formatDateId, formatDuration, formatRupiah } from "@/lib/format";
+import { FLAG_LABEL, isFlagReason } from "@/lib/reports/plausibility";
 import { getServiceBySlug } from "@/lib/services/queries";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -39,6 +40,7 @@ type Props = {
 
 const FILTERS: readonly { value: StatusFilter; label: string }[] = [
   { value: "semua", label: "Semua" },
+  { value: "pending", label: "Ditahan" },
   { value: "approved", label: "Disetujui" },
   { value: "rejected", label: "Ditolak" },
 ];
@@ -72,7 +74,7 @@ export default async function AdminReportsPage({ searchParams }: Props) {
       <PageIntro
         eyebrow="Moderasi"
         title="Laporan warga"
-        description="Laporan langsung masuk ke indeks. Tolak laporan yang jelas palsu atau tidak masuk akal, dan pulihkan bila keliru. Setiap perubahan tercatat di riwayat."
+        description="Laporan yang wajar langsung masuk ke indeks. Laporan dengan angka tidak biasa ditahan dulu: setujui bila masuk akal, tolak bila jelas palsu. Setiap perubahan tercatat di riwayat."
       />
 
       {data === null ? (
@@ -85,7 +87,7 @@ export default async function AdminReportsPage({ searchParams }: Props) {
         <>
           <section
             aria-labelledby="ringkasan-title"
-            className="grid grid-cols-1 gap-3.5 app:grid-cols-2 wide:grid-cols-4"
+            className="grid grid-cols-1 gap-3.5 app:grid-cols-2 wide:grid-cols-5"
           >
             <h2 id="ringkasan-title" className="sr-only">
               Ringkasan
@@ -97,26 +99,32 @@ export default async function AdminReportsPage({ searchParams }: Props) {
               delay={0}
             />
             <StatCard
+              label="Ditahan"
+              value={String(data.summary.pending)}
+              note="Menunggu pemeriksaan"
+              delay={70}
+            />
+            <StatCard
               label="Disetujui"
               value={String(data.summary.approved)}
               note="Ikut dihitung di indeks"
-              delay={70}
+              delay={140}
             />
             <StatCard
               label="Ditolak"
               value={String(data.summary.rejected)}
               note="Tidak dihitung di indeks"
-              delay={140}
+              delay={210}
             />
             <StatCard
               label="24 jam terakhir"
               value={String(data.summary.last24h)}
               note="Laporan baru"
-              delay={210}
+              delay={280}
             />
           </section>
 
-          {data.summary.approved + data.summary.rejected > 0 ? (
+          {data.summary.approved + data.summary.pending + data.summary.rejected > 0 ? (
             <Reveal>
               <Panel id="komposisi-laporan" title="Komposisi laporan">
                 <SegmentedBar
@@ -126,6 +134,11 @@ export default async function AdminReportsPage({ searchParams }: Props) {
                       label: "Disetujui",
                       value: data.summary.approved,
                       tone: "success",
+                    },
+                    {
+                      label: "Ditahan",
+                      value: data.summary.pending,
+                      tone: "warning",
                     },
                     {
                       label: "Ditolak",
@@ -235,6 +248,18 @@ function ReportsTable({
   );
 }
 
+const STATUS_LABEL = {
+  approved: "Disetujui",
+  pending: "Ditahan",
+  rejected: "Ditolak",
+} as const;
+
+const STATUS_STYLE = {
+  approved: "bg-app-success-bg text-app-success-text",
+  pending: "bg-warn-bg text-warn-strong",
+  rejected: "bg-danger-bg text-danger",
+} as const;
+
 // Fade masuk berurutan, dibatasi supaya halaman panjang tidak menunggu lama.
 const ROW_STAGGER_MS = 25;
 const ROW_STAGGER_MAX_STEPS = 12;
@@ -253,6 +278,7 @@ function ReportRow({
   const overOfficial =
     row.official_fee_idr !== null && row.paid_amount_idr > row.official_fee_idr;
   const rejected = row.status === "rejected";
+  const pending = row.status === "pending";
   const target = `laporan ${officeName}, ${serviceName}`;
 
   return (
@@ -295,27 +321,43 @@ function ReportRow({
       </td>
       <td className="py-2.5 pr-3">
         <span
-          className={`inline-block rounded-full px-2 py-px text-xs font-semibold ${
-            rejected
-              ? "bg-danger-bg text-danger"
-              : "bg-app-success-bg text-app-success-text"
-          }`}
+          className={`inline-block rounded-full px-2 py-px text-xs font-semibold ${STATUS_STYLE[row.status]}`}
         >
-          {rejected ? "Ditolak" : "Disetujui"}
+          {STATUS_LABEL[row.status]}
         </span>
+        {pending && row.flag_reasons.length > 0 ? (
+          <ul className="mt-1 flex flex-col gap-1 text-xs text-app-muted">
+            {row.flag_reasons.map((reason) => (
+              <li key={reason}>
+                {isFlagReason(reason) ? FLAG_LABEL[reason] : reason}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </td>
       <td className="py-2.5">
-        <ActionButton
-          action={moderateReportAction}
-          fields={{
-            reportId: row.id,
-            status: rejected ? "approved" : "rejected",
-          }}
-          label={rejected ? "Pulihkan" : "Tolak"}
-          pendingLabel="Menyimpan..."
-          describe={target}
-          tone={rejected ? "neutral" : "danger"}
-        />
+        <div className="flex flex-wrap gap-2">
+          {pending || rejected ? (
+            <ActionButton
+              action={moderateReportAction}
+              fields={{ reportId: row.id, status: "approved" }}
+              label={pending ? "Setujui" : "Pulihkan"}
+              pendingLabel="Menyimpan..."
+              describe={target}
+              tone="neutral"
+            />
+          ) : null}
+          {rejected ? null : (
+            <ActionButton
+              action={moderateReportAction}
+              fields={{ reportId: row.id, status: "rejected" }}
+              label="Tolak"
+              pendingLabel="Menyimpan..."
+              describe={target}
+              tone="danger"
+            />
+          )}
+        </div>
       </td>
     </tr>
   );

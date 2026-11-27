@@ -3,7 +3,12 @@ import { z } from "zod";
 export const PAGE_SIZE = 25;
 export const MAX_PAGE = 10_000;
 
-export const STATUS_FILTERS = ["semua", "approved", "rejected"] as const;
+export const STATUS_FILTERS = [
+  "semua",
+  "pending",
+  "approved",
+  "rejected",
+] as const;
 export type StatusFilter = (typeof STATUS_FILTERS)[number];
 
 export type ListParams = { status: StatusFilter; page: number };

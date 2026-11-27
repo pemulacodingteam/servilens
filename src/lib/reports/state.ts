@@ -2,7 +2,8 @@ import type { ReportField } from "./schema";
 
 export type ReportActionState =
   | { status: "idle" }
-  | { status: "success" }
+  // held: laporan diterima tetapi ditahan untuk diperiksa sebelum dihitung.
+  | { status: "success"; held: boolean }
   | {
       status: "error";
       message: string;

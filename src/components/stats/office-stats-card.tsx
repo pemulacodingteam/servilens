@@ -10,6 +10,7 @@ import {
   type OfficeStats,
 } from "@/lib/stats/clarity";
 import { BAND_BADGE, BAND_TONE } from "./band-style";
+import { ConfidenceBadge } from "./confidence-badge";
 import { ScoreRing } from "./score-ring";
 
 // Satu kartu per kantor: kepala (cincin skor, nama, lencana pita), lalu satu
@@ -49,6 +50,9 @@ export function OfficeStatsCard({
               >
                 {BAND_LABEL[office.band]}
               </p>
+            </div>
+            <div className="mt-2">
+              <ConfidenceBadge count={office.reportCount} />
             </div>
           </div>
         </header>
@@ -92,6 +96,9 @@ function GroupBlock({
         <p className="shrink-0 text-sm font-bold text-app-text tabular-nums">
           <CountUp value={group.score} />%
         </p>
+      </div>
+      <div className="mt-1">
+        <ConfidenceBadge count={group.reportCount} />
       </div>
       <div
         aria-hidden="true"

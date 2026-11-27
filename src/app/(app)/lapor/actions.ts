@@ -7,7 +7,12 @@ import {
   formDataToReportInput,
   readTurnstileToken,
 } from "@/lib/reports/form-data";
-import { insertReport, ReportInsertError } from "@/lib/reports/repository";
+import { assessPlausibility } from "@/lib/reports/plausibility";
+import {
+  insertReport,
+  ReportInsertError,
+  type SubmitOutcome,
+} from "@/lib/reports/repository";
 import { getOfficialFeeIdr } from "@/lib/services/queries";
 import { createReportInputSchema, toFieldErrors } from "@/lib/reports/schema";
 import type { ReportActionState } from "@/lib/reports/state";
@@ -32,7 +37,8 @@ function failure(
   return { status: "error", message, fieldErrors };
 }
 
-// Urutan: validasi bentuk, verifikasi anti-spam, lalu simpan. Semua nilai
+// Urutan: validasi bentuk, pemeriksaan bukan robot, pembatas jumlah, lalu
+// simpan. Angka yang tidak wajar ditahan (bukan ditolak) untuk diperiksa admin. Semua nilai
 // dari browser dianggap tidak tepercaya dan divalidasi ulang di sini.
 export async function submitReport(
   _previous: ReportActionState,
@@ -90,8 +96,10 @@ export async function submitReport(
     );
   }
 
+  const flags = assessPlausibility(parsed.data, officialFeeIdr);
+  let outcome: SubmitOutcome;
   try {
-    await insertReport(client, parsed.data, officialFeeIdr);
+    outcome = await insertReport(client, parsed.data, officialFeeIdr, flags);
   } catch (error) {
     const code = error instanceof ReportInsertError ? error.code : undefined;
     console.error("report.insert_failed", { code });
@@ -103,5 +111,5 @@ export async function submitReport(
     return failure("Laporan belum tersimpan. Coba kirim lagi.");
   }
 
-  return { status: "success" };
+  return { status: "success", held: outcome === "pending" };
 }

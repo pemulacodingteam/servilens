@@ -62,6 +62,43 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Perbesar teks ke 200 persen di `/indeks` dan `/lapor`               | Tidak ada teks menimpa atau terpotong, tidak ada geser samping di tingkat halaman                                |
 | Putar HP ke mendatar di `/lapor`                                    | Form tetap terbaca, tombol bawah tidak menutupi kolom yang difokuskan                                            |
 
+## Karantina laporan (cek kewajaran angka)
+
+| Aksi                                                                              | Hasil yang diharapkan                                                                       |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Kirim laporan wajar (biaya mendekati tarif resmi, proses beberapa jam)            | Pesan "Terima kasih, laporanmu tercatat." Di `/admin` berstatus Disetujui                    |
+| Kirim biaya Rp 9.000.000 untuk layanan tarif Rp 75.000                            | Pesan menyebut laporan diperiksa dulu. Di `/admin` berstatus Ditahan dengan alasan biaya     |
+| Kirim lama proses 60 hari                                                         | Berstatus Ditahan dengan alasan "Proses sangat lama"                                         |
+| Lihat `/indeks` setelah laporan ditahan                                           | Laporan ditahan tidak ikut dihitung di angka mana pun                                        |
+| Di `/admin` ketuk Setujui pada laporan ditahan                                    | Status jadi Disetujui, ikut dihitung di indeks, tercatat di Riwayat                          |
+| Di `/admin` ketuk Tolak pada laporan ditahan                                      | Status jadi Ditolak, tidak dihitung, tercatat di Riwayat                                     |
+| Buka `/admin?status=pending`                                                      | Hanya laporan ditahan yang tampil, kartu Ditahan menunjukkan jumlahnya                       |
+| Kirim ulang formulir yang sama (kunci sama) setelah laporan ditahan               | Tidak membuat laporan kedua                                                                  |
+
+## Karantina lonjakan
+
+| Aksi                                                                                       | Hasil yang diharapkan                                                                 |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Kirim 3 laporan wajar ke kantor, layanan, dan keperluan yang sama dalam 1 jam               | Ketiganya Disetujui                                                                    |
+| Kirim laporan ke-4 ke kelompok yang sama dalam jam yang sama                                | Berstatus Ditahan dengan alasan Lonjakan laporan. Pesan ke warga: diperiksa dulu       |
+| Kirim laporan ke kelompok lain (keperluan atau kantor berbeda) pada waktu yang sama         | Tetap Disetujui (hitungan per kelompok)                                                |
+| Tolak laporan ke-4 yang ditahan, lalu kirim laporan wajar baru ke kelompok itu              | Laporan baru Disetujui bila di bawah batas (yang ditolak tidak dihitung)               |
+| Kirim 9 laporan ke satu kelompok dalam 24 jam (jarak tiap jam)                              | Laporan ke-9 Ditahan dengan alasan Lonjakan laporan                                    |
+| Kirim dua laporan bersamaan dari dua tab pada kelompok yang sudah berisi 2 laporan          | Tidak ada lebih dari 3 Disetujui pada jam itu (hitungan dikunci per kelompok)          |
+
+## Label tingkat data
+
+| Aksi                                                                     | Hasil yang diharapkan                                                                   |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Lihat kelompok dengan 5 sampai 9 laporan di `/indeks`                    | Label "Data awal" dengan satu batang terisi                                              |
+| Lihat kelompok dengan 10 sampai 24 laporan                               | Label "Data cukup" dengan dua batang terisi                                              |
+| Lihat kelompok dengan 25 laporan atau lebih                              | Label "Data kuat" dengan tiga batang terisi                                              |
+| Lihat label di kartu skor gabungan                                       | Tingkat data dan jumlah laporan keseluruhan tampil di bawah ringkasan                    |
+| Arahkan kursor ke label, atau gunakan pembaca layar                      | Penjelasan rentang laporan muncul (tooltip atau dibacakan)                               |
+| Buka "Cara menghitung" lalu lihat butir Tingkat data                     | Rentang sama dengan label di kartu                                                       |
+| Buka bagian FAQ di beranda                                               | Ada pertanyaan "Bagaimana kalau ada yang mengisi laporan palsu?"                         |
+| Lihat label di 320px                                                     | Label tidak menimpa angka atau lencana pita, dan membungkus rapi                         |
+
 ## Panel admin dan pembatas laju
 
 | Aksi                                                                  | Hasil yang diharapkan                                                                                                                                                                                              |

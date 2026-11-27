@@ -11,6 +11,7 @@ import { OfficeStatsCard } from "@/components/stats/office-stats-card";
 import { BAND_BADGE } from "@/components/stats/band-style";
 import { OverviewCard } from "@/components/stats/overview-card";
 import { Reveal } from "@/components/ui/reveal";
+import { CONFIDENCE_RANGE } from "@/lib/stats/confidence";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
 import { getServices } from "@/lib/services/queries";
 import {
@@ -116,7 +117,7 @@ export default async function IndexPage() {
           </ul>
         </div>
 
-        <dl className="mt-4 grid gap-x-6 gap-y-4 border-t border-app-border-subtle pt-4 desk:grid-cols-3">
+        <dl className="mt-4 grid gap-x-6 gap-y-4 border-t border-app-border-subtle pt-4 desk:grid-cols-2">
           <div>
             <dt className="text-sm font-semibold text-app-text">
               Minimal {MIN_REPORTS_FOR_STATS} laporan
@@ -142,6 +143,18 @@ export default async function IndexPage() {
               Umumnya berarti nilai tengah: separuh pelapor membayar atau
               menunggu lebih dari itu, separuh kurang. Lama proses hanya
               ditampilkan dan belum ikut menentukan skor.
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-semibold text-app-text">
+              Tingkat data
+            </dt>
+            <dd className="mt-1 text-xs leading-relaxed text-app-muted">
+              Data awal ({CONFIDENCE_RANGE.awal}), data cukup (
+              {CONFIDENCE_RANGE.cukup}), data kuat ({CONFIDENCE_RANGE.kuat}).
+              Makin banyak laporan, makin kecil pengaruh satu laporan yang
+              keliru. Laporan dengan angka tidak biasa ditahan dan diperiksa
+              dulu, jadi belum ikut dihitung.
             </dd>
           </div>
         </dl>

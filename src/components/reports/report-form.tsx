@@ -271,8 +271,9 @@ function ReportFormBody({
           Terima kasih, laporanmu tercatat.
         </h2>
         <p className="mt-2 max-w-[520px] text-sm leading-relaxed text-app-muted">
-          Laporan dihitung bersama laporan lain untuk kantor dan layanan yang
-          sama. Indeks baru tampil setelah jumlah laporannya cukup.
+          {state.held
+            ? "Laporan yang tidak biasa (angkanya sangat tinggi atau masuk bersamaan dalam jumlah banyak) diperiksa pengelola dulu sebelum dihitung di indeks. Ini langkah rutin untuk menjaga data tetap bisa dipercaya, bukan tanda laporanmu salah."
+            : "Laporan dihitung bersama laporan lain untuk kantor dan layanan yang sama. Indeks baru tampil setelah jumlah laporannya cukup."}
         </p>
         <div className="mt-4 flex flex-col gap-3 app:flex-row app:flex-wrap">
           <button

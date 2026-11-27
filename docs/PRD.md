@@ -48,6 +48,9 @@ Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
 | FR-016 | Performa sesuai standar Niconsite, terukur dengan Core Web Vitals                                                                                                                                           | Sedang    |
 | FR-025 | Draf form laporan: isian dan pilihan tersimpan di perangkat, tidak hilang saat refresh, pindah tab, atau pindah menu                                                                                        | Tinggi    |
 | FR-026 | Dashboard dan halaman aplikasi di HP terasa seperti aplikasi: lega, konsisten, ringkas, mengikuti standar Niconsite                                                                                         | Tinggi    |
+| FR-027 | Cek kewajaran angka di server: laporan dengan biaya jauh di atas tarif atau proses sangat lama ditahan (status ditahan), tidak dihitung di indeks sampai admin menyetujui                                   | Tinggi    |
+| FR-028 | Karantina lonjakan: laporan ke kelompok yang sama ditahan bila lebih dari 3 dalam 1 jam atau lebih dari 8 dalam 24 jam                                                                                      | Tinggi    |
+| FR-029 | Label tingkat data (awal 5 sampai 9, cukup 10 sampai 24, kuat 25 ke atas) di indeks, kartu kantor, dan kelompok, disertai jawaban FAQ tentang laporan palsu                                                 | Tinggi    |
 
 ## Rumus Indeks Kejernihan (usulan, belum disepakati)
 

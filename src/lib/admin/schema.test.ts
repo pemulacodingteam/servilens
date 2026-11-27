@@ -18,6 +18,10 @@ describe("parseListParams", () => {
     });
   });
 
+  it("menerima saringan laporan yang ditahan", () => {
+    expect(parseListParams({ status: "pending" }).status).toBe("pending");
+  });
+
   it("menolak status dan halaman yang aneh", () => {
     expect(parseListParams({ status: "drop table", halaman: "-2" })).toEqual({
       status: "semua",
@@ -43,6 +47,13 @@ describe("ModerationInputSchema", () => {
       ModerationInputSchema.safeParse({ reportId: id, status: "rejected" })
         .success,
     ).toBe(true);
+  });
+
+  it("tidak mengizinkan admin menetapkan status ditahan", () => {
+    expect(
+      ModerationInputSchema.safeParse({ reportId: id, status: "pending" })
+        .success,
+    ).toBe(false);
   });
 
   it("menolak id bukan uuid dan status di luar daftar", () => {

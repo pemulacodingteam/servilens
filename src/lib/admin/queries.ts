@@ -12,7 +12,8 @@ const ReportRowSchema = z.object({
   official_fee_idr: z.number().int().nullable(),
   duration_minutes: z.number().int(),
   experienced_on: z.string(),
-  status: z.enum(["approved", "rejected"]),
+  status: z.enum(["approved", "rejected", "pending"]),
+  flag_reasons: z.array(z.string()),
   created_at: z.string(),
 });
 
@@ -46,6 +47,7 @@ export type AdminAuditRow = z.infer<typeof AuditRowSchema>;
 export type ModerationSummary = {
   total: number;
   approved: number;
+  pending: number;
   rejected: number;
   last24h: number;
 };
@@ -71,13 +73,14 @@ export async function fetchModerationSummary(
   client: SupabaseClient,
 ): Promise<ModerationSummary> {
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const [total, approved, rejected, last24h] = await Promise.all([
+  const [total, approved, pending, rejected, last24h] = await Promise.all([
     countReports(client, (query) => query),
     countReports(client, (query) => query.eq("status", "approved")),
+    countReports(client, (query) => query.eq("status", "pending")),
     countReports(client, (query) => query.eq("status", "rejected")),
     countReports(client, (query) => query.gte("created_at", since)),
   ]);
-  return { total, approved, rejected, last24h };
+  return { total, approved, pending, rejected, last24h };
 }
 
 export type ReportPage = {
@@ -96,7 +99,7 @@ export async function fetchReportPage(
   let filtered = client
     .from("reports")
     .select(
-      "id, office_id, service_slug, fee_variant, paid_amount_idr, official_fee_idr, duration_minutes, experienced_on, status, created_at",
+      "id, office_id, service_slug, fee_variant, paid_amount_idr, official_fee_idr, duration_minutes, experienced_on, status, flag_reasons, created_at",
       { count: "exact" },
     );
   if (status !== "semua") filtered = filtered.eq("status", status);

@@ -17,7 +17,7 @@ export function formatDateTimeJakarta(isoTimestamp: string): string {
 
 export const AUDIT_ACTION_LABEL = {
   "report.reject": "Menolak laporan",
-  "report.restore": "Memulihkan laporan",
+  "report.restore": "Menyetujui atau memulihkan laporan",
   "office.activate": "Mengaktifkan kantor",
   "office.deactivate": "Menonaktifkan kantor",
 } as const;

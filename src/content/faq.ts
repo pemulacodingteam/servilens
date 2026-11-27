@@ -20,6 +20,11 @@ export const FAQ_ITEMS = [
       "Tidak. Laporan dikirim tanpa akun dan tanpa data pribadi pelapor. Form dilindungi pemeriksaan \"bukan robot\" agar tidak dibanjiri laporan palsu.",
   },
   {
+    question: "Bagaimana kalau ada yang mengisi laporan palsu?",
+    answer:
+      "Laporan anonim tidak bisa dijamin benar satu per satu, jadi Servilens mengukur pola, bukan satu laporan. Angka baru tampil setelah minimal 5 laporan, memakai nilai tengah, dan laporan dengan angka tidak wajar atau yang masuk bersamaan dalam jumlah banyak ditahan untuk diperiksa pengelola. Setiap angka juga diberi tingkat data (awal, cukup, kuat) dan disebut sebagai pengalaman warga, bukan hasil pemeriksaan.",
+  },
+  {
     question: "Apakah nama petugas ditampilkan?",
     answer:
       "Tidak pernah. Indeks hanya dihitung per kantor dan per layanan, dan baru ditampilkan setelah jumlah laporannya cukup untuk menghindari penilaian dari satu laporan saja.",
