@@ -19,7 +19,10 @@ export function AppTopbar() {
   const back = getBackTarget(pathname);
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-app-border bg-white px-2 app:gap-4 app:px-6">
+    <header
+      data-print-hide
+      className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-app-border bg-white px-2 app:gap-4 app:px-6"
+    >
       <div className="flex min-w-0 items-center gap-1">
         {back ? (
           <Link

@@ -1,5 +1,45 @@
 # Changelog
 
+## Halaman per kantor dan tombol Bagikan (FR-036)
+
+- Rute baru `/indeks/[kantor]` (slug dari kolom `offices.slug` yang sudah ada, tanpa migrasi): judul kantor dan kota, indeks kantor itu (kartu yang sama dengan di `/indeks`), bagian "Menuju indeks" khusus kantor itu (tahap kasar, tanpa angka), tombol Laporkan, dan tautan kembali ke semua kantor. Kartu per kantor di `/indeks` kini punya tautan "Buka halaman kantor".
+- Tombol **Bagikan** di `/indeks` dan di halaman kantor: memakai menu bagikan bawaan perangkat bila ada, kalau tidak atau gagal, menyalin tautan ke papan klip dan memberi tahu "Tautan disalin". Membatalkan menu bagikan tidak dianggap galat. Tautan yang dibagikan bersih dari query dan fragmen. Teks yang dibagikan tidak memuat angka skor supaya tidak basi.
+- Keamanan dan privasi: aturan batas 5 laporan tidak berubah (kelompok di bawah batas hanya tampil sebagai tahap kasar). Slug diperiksa dengan aturan yang sama dengan basis data sebelum query, kantor nonaktif atau slug tak dikenal menghasilkan 404, dan kegagalan memuat progres tidak merusak halaman. Query statistik dan progres kini bisa disaring per kantor.
+- `fetchOfficeNames` diganti `fetchOfficeDirectory` (id, slug, nama, kota) agar slug ikut terbaca dalam satu query.
+- Tes baru: `office.test.ts` (aturan slug, peta kantor, progres per kantor tanpa angka, tombol kembali) dan `share.test.ts` (pembersihan tautan, skema yang ditolak). Belum dijalankan oleh AI.
+- Tidak dikerjakan: gambar pratinjau (Open Graph) per kantor dan sitemap halaman kantor. Keduanya bergantung pada basis data di sisi Worker dan tidak sepadan dengan risikonya sekarang. Pratinjau memakai gambar bawaan situs.
+
+## Jalur tindak lanjut resmi (FR-035)
+
+- Halaman detail layanan punya panel "Kalau diminta lebih dari tarif resmi": tiga langkah umum (tanyakan dasar biaya dan minta bukti pembayaran resmi, catat dan simpan bukti, sampaikan lewat kanal resmi), kartu kanal pengaduan dengan tautan situs, telepon, dan WhatsApp, serta daftar sumber tiap kanal. Hasil "di atas tarif resmi" pada cek biaya kini punya tautan "Lihat ke mana bisa mengadu".
+- Kanal per layanan: SIM dan SKCK ke Dumas Presisi Polri, layanan kependudukan ke Halo Dukcapil dan Lapor Kemendagri, semuanya juga ke SP4N-LAPOR! dan Ombudsman RI. Urutannya kanal instansi dulu, lembaga pengawas terakhir.
+- Semua kanal ditinjau dari sumber publik pada 2026-11-28 (pencarian web, media nasional, dan situs Ombudsman). Tidak ada kanal yang dikarang. Kanal tanpa sumber ditolak oleh skema.
+- Servilens ditegaskan bukan kanal pengaduan: teks panel menyebut laporan tidak diteruskan ke instansi mana pun, dan mengingatkan bahwa nomor bisa berubah serta agar tidak mengirim data pribadi ke nomor yang tidak jelas.
+- Data di `src/content/complaint-channels.ts`, skema dan pembacanya di `src/lib/services/complaint.ts`. Tes baru `complaint.test.ts` menjaga: skema dan id unik, sumber https, nomor telepon dan WhatsApp cocok dengan nilai tampilan, setiap layanan punya kanal instansi yang tepat, urutan kanal. Belum dijalankan oleh AI.
+- Panel disembunyikan saat dicetak (`print:hidden`).
+
+## Daftar dokumen bisa dicentang dan dicetak (FR-034)
+
+- Daftar "Dokumen persyaratan" di halaman layanan kini berupa kotak centang asli dengan hitungan "3 dari 7 dokumen siap" dan pesan saat semuanya siap. Tombol "Kosongkan centang" dan "Cetak daftar" tersedia.
+- Centang tersimpan di perangkat per layanan (`localStorage`, kedaluwarsa 30 hari, hanya memuat label yang dicentang), tanpa akun dan tanpa permintaan jaringan. Bila penyimpanan diblokir, daftar tetap bisa dicentang dan dicetak. Render pertama sama dengan server agar hidrasi cocok, lalu isi dimuat dari perangkat.
+- Cetak hanya memuat judul layanan, catatan sumber ("ditinjau pada ..."), dan daftar dokumen beserta centangnya. Navigasi (`data-print-hide`), biaya, ringkasan, dasar hukum, sumber, dan tombol aksi disembunyikan lewat CSS cetak.
+- Tes baru `checklist.test.ts` (baca dan tulis catatan, kedaluwarsa, data rusak, label tidak lagi ada, label dokumen unik per layanan). Belum dijalankan oleh AI.
+
+## Progres menuju indeks (FR-033)
+
+- `/indeks` kini menunjukkan kombinasi kantor, layanan, dan keperluan yang sudah mulai terisi tetapi belum cukup untuk indeks, sebagai kartu bertahap "Baru mulai" atau "Hampir cukup" dengan tautan Laporkan ke layanan yang sama. Enam ditampilkan, sisanya disebut jumlahnya. Saat indeks masih kosong, bagian ini menggantikan halaman yang hanya berisi "belum ada data".
+- **Tanpa angka.** Jumlah laporan dan sisa yang dibutuhkan tidak pernah sampai ke tampilan: tipe `GroupProgress` memang tidak memuatnya, tahap hanya dua, dan urutan memakai tahap lalu nama (bukan jumlah). Ini menjaga keputusan awal bahwa angka di bawah batas tidak dibuka, sambil tetap mengajak warga melapor.
+- Migrasi baru `20261130120000_report_progress_view.sql`: view `office_service_report_counts` (security_invoker, hak anon dan authenticated dicabut, hanya service_role). Server memakai jumlahnya hanya untuk menentukan tahap. Batas minimum tidak ditulis di SQL, penyaringannya ada di server (`MIN_REPORTS_FOR_STATS`).
+- Bila view belum ada atau gagal dibaca, bagian progres disembunyikan dan indeks tetap tampil normal (galat dicatat di log).
+- Tes baru: `progress.test.ts` (tahap, urutan tanpa membocorkan jumlah, penyaringan, batas daftar) dan `progress-migration.test.ts` (urutan migrasi, hak akses, tanpa batas di SQL, kolom cocok dengan skema). Belum dijalankan oleh AI.
+
+## Cek biaya instan (FR-032)
+
+- Halaman detail layanan punya panel "Cek biaya yang diminta": pilih keperluan (bila lebih dari satu), ketik biaya yang diminta, dan hasilnya langsung tampil. Sesuai atau di bawah tarif resmi ditandai hijau. Di atas tarif resmi ditandai kuning dengan selisih rupiah, daftar biaya sah di luar tarif resmi milik layanan itu, dan tautan ke form laporan.
+- Seluruh perhitungan terjadi di browser, tanpa permintaan jaringan dan tanpa penyimpanan, jadi berguna sebelum ada satu pun laporan. Logika murni di `src/lib/services/cost-check.ts` memakai `parseRupiah` yang sama dengan form laporan, sehingga format angka yang diterima sama.
+- Teks hasil tidak menuduh: selisih ditulis sebagai selisih, bukan pelanggaran. Untuk layanan gratis (nol rupiah) teks menyebut sumber di halaman, bukan biaya lain.
+- Tes baru `cost-check.test.ts` (format angka, batas, selisih, layanan gratis, dan keterkaitan dengan data layanan). Belum dijalankan oleh AI.
+
 ## Langkah 4: batas per jaringan per kelompok dan penanda admin
 
 - Satu jaringan kini dibatasi 3 laporan per hari untuk tiap kelompok (kantor, layanan, keperluan), supaya satu pihak tidak memakai seluruh jatah kelompok itu (batas lonjakan 3 per jam dan 8 per hari berlaku untuk semua jaringan sekaligus). Memakai fungsi `consume_rate_limit` dan tabel yang sudah ada, jadi tidak ada migrasi baru. Kuncinya hash bergaram dari gabungan IP dan kelompok. Pesan penolakan menyarankan mencoba lagi besok.

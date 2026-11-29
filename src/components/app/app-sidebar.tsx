@@ -21,6 +21,7 @@ export function AppSidebar() {
 
   return (
     <aside
+      data-print-hide
       id="app-sidebar"
       aria-label="Panel samping"
       className="z-30 hidden h-screen w-60 shrink-0 flex-col overflow-y-auto border-r border-app-border bg-white pb-4 pt-4 app:sticky app:top-0 app:flex"

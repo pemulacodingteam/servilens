@@ -1,4 +1,5 @@
-import { APP_CARD } from "@/components/app/styles";
+import Link from "next/link";
+import { APP_CARD, LINK_TEXT } from "@/components/app/styles";
 import { TONE_BG } from "@/components/app/tone";
 import { CountUp } from "@/components/ui/count-up";
 import { Reveal } from "@/components/ui/reveal";
@@ -18,9 +19,12 @@ import { ScoreRing } from "./score-ring";
 export function OfficeStatsCard({
   office,
   index = 0,
+  href,
 }: {
   office: OfficeStats;
   index?: number;
+  // Alamat halaman kantor. Dikosongkan di halaman kantor itu sendiri.
+  href?: string;
 }) {
   return (
     <Reveal className="h-full min-w-0" delay={(index % 3) * 90}>
@@ -52,6 +56,12 @@ export function OfficeStatsCard({
             <div className="mt-2">
               <ConfidenceBadge count={office.reportCount} />
             </div>
+            {href ? (
+              <Link href={href} className={`${LINK_TEXT} mt-1`}>
+                Buka halaman kantor
+                <span className="sr-only"> {office.officeName}</span>
+              </Link>
+            ) : null}
           </div>
         </header>
 

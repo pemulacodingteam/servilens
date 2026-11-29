@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/app/page-intro";
 import { Panel } from "@/components/app/panel";
 import { BUTTON_PRIMARY, LINK_TEXT } from "@/components/app/styles";
+import { ComplaintChannels } from "@/components/services/complaint-channels";
+import { CostChecker } from "@/components/services/cost-checker";
 import { DocumentChecklist } from "@/components/services/document-checklist";
 import { FeeList } from "@/components/services/fee-list";
 import { SourceList } from "@/components/services/source-list";
 import { InfoIcon } from "@/components/ui/icons";
 import { getServiceArt } from "@/config/art";
 import { formatDateId } from "@/lib/format";
+import { getComplaintChannels } from "@/lib/services/complaint";
 import { getServiceBySlug, getServices } from "@/lib/services/queries";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -36,6 +39,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
+  const channels = getComplaintChannels(service.slug);
   const reviewedOn = service.sources
     .map((source) => source.reviewedOn)
     .sort()
@@ -67,7 +71,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <div className="grid grid-cols-1 gap-6 wide:grid-cols-[minmax(0,1fr)_31%]">
         <div className="flex min-w-0 flex-col gap-6">
-          <Panel id="biaya" title="Biaya resmi">
+          <Panel id="biaya" title="Biaya resmi" className="print:hidden">
             <FeeList fees={service.fees} />
             {service.otherCosts.length > 0 ? (
               <div className="mt-4 border-t border-app-border-subtle pt-3">
@@ -90,18 +94,47 @@ export default async function ServiceDetailPage({ params }: Props) {
             ) : null}
           </Panel>
 
+          <Panel
+            id="cek-biaya"
+            title="Cek biaya yang diminta"
+            className="print:hidden"
+          >
+            <CostChecker
+              serviceSlug={service.slug}
+              fees={service.fees.map(({ label, amountIdr }) => ({
+                label,
+                amountIdr,
+              }))}
+              otherCosts={service.otherCosts.map((cost) => cost.label)}
+            />
+          </Panel>
+
           <Panel id="dokumen" title="Dokumen persyaratan">
-            <DocumentChecklist items={service.documents} />
+            <DocumentChecklist
+              serviceSlug={service.slug}
+              serviceName={service.name}
+              items={service.documents}
+            />
             {service.documentsNote ? (
               <p className="mt-3 text-xs leading-normal text-app-muted">
                 {service.documentsNote}
               </p>
             ) : null}
           </Panel>
+
+          {channels.length > 0 ? (
+            <Panel
+              id="tindak-lanjut"
+              title="Kalau diminta lebih dari tarif resmi"
+              className="print:hidden"
+            >
+              <ComplaintChannels channels={channels} />
+            </Panel>
+          ) : null}
         </div>
 
         <div className="flex min-w-0 flex-col gap-6">
-          <Panel id="ringkasan" title="Ringkasan">
+          <Panel id="ringkasan" title="Ringkasan" className="print:hidden">
             <dl className="flex flex-col gap-3">
               <div>
                 <dt className={DT}>Instansi</dt>
@@ -120,7 +153,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </dl>
           </Panel>
 
-          <Panel id="dasar-hukum" title="Dasar hukum">
+          <Panel id="dasar-hukum" title="Dasar hukum" className="print:hidden">
             <ul className="flex flex-col gap-2">
               {service.legalBasis.map((basis) => (
                 <li
@@ -133,13 +166,17 @@ export default async function ServiceDetailPage({ params }: Props) {
             </ul>
           </Panel>
 
-          <Panel id="sumber" title="Sumber yang ditinjau">
+          <Panel
+            id="sumber"
+            title="Sumber yang ditinjau"
+            className="print:hidden"
+          >
             <SourceList sources={service.sources} />
           </Panel>
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 app:flex-row app:flex-wrap app:items-center">
+      <div className="flex flex-col gap-3 app:flex-row app:flex-wrap app:items-center print:hidden">
         <Link
           href={`/lapor?layanan=${service.slug}`}
           className={BUTTON_PRIMARY}

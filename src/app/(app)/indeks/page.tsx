@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/app/page-intro";
 import { Panel } from "@/components/app/panel";
+import { ShareButton } from "@/components/app/share-button";
 import { ResponsiveDisclosure } from "@/components/app/responsive-disclosure";
 import { BUTTON_PRIMARY } from "@/components/app/styles";
 import { DashboardSection } from "@/components/app/dashboard-section";
@@ -10,10 +11,13 @@ import { OfficeHeatmap } from "@/components/stats/office-heatmap";
 import { OfficeStatsCard } from "@/components/stats/office-stats-card";
 import { BAND_BADGE } from "@/components/stats/band-style";
 import { OverviewCard } from "@/components/stats/overview-card";
+import { ReportProgress } from "@/components/stats/report-progress";
 import { Reveal } from "@/components/ui/reveal";
 import { CONFIDENCE_RANGE } from "@/lib/stats/confidence";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
 import { getServices } from "@/lib/services/queries";
+import { officeLookups } from "@/lib/stats/office";
+import { buildProgress, type ProgressSummary } from "@/lib/stats/progress";
 import {
   BAND_LABEL,
   buildOfficeStats,
@@ -23,7 +27,8 @@ import {
 } from "@/lib/stats/clarity";
 import {
   countApprovedReports,
-  fetchOfficeNames,
+  fetchOfficeDirectory,
+  fetchProgressRows,
   fetchStatRows,
 } from "@/lib/stats/queries";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -43,22 +48,40 @@ const BANDS: readonly { key: ClarityBand; range: string }[] = [
   { key: "keruh", range: "Skor di bawah 70" },
 ];
 
-type Loaded = { offices: OfficeStats[]; totalReports: number };
+type Loaded = {
+  offices: OfficeStats[];
+  // id kantor ke slug, untuk tautan ke halaman per kantor.
+  officeSlugs: Record<string, string>;
+  totalReports: number;
+  // Null bila progres gagal dimuat (mis. migrasi view belum dijalankan).
+  // Indeks tetap tampil, hanya bagian "Menuju indeks" yang disembunyikan.
+  progress: ProgressSummary | null;
+};
 
 async function load(): Promise<Loaded | null> {
   try {
     const client = createAdminClient();
-    const [rows, officeNames, totalReports] = await Promise.all([
+    const [rows, directory, totalReports, progressRows] = await Promise.all([
       fetchStatRows(client),
-      fetchOfficeNames(client),
+      fetchOfficeDirectory(client),
       countApprovedReports(client),
+      fetchProgressRows(client).catch((error: unknown) => {
+        console.error("stats.progress_failed", { message: String(error) });
+        return null;
+      }),
     ]);
+    const { names: officeNames, slugs: officeSlugs } = officeLookups(directory);
     const serviceNames = Object.fromEntries(
       getServices().map((service) => [service.slug, service.name]),
     );
     return {
       offices: buildOfficeStats({ rows, officeNames, serviceNames }),
+      officeSlugs,
       totalReports,
+      progress:
+        progressRows === null
+          ? null
+          : buildProgress({ rows: progressRows, officeNames, serviceNames }),
     };
   } catch (error) {
     console.error("stats.load_failed", { message: String(error) });
@@ -84,7 +107,13 @@ export default async function IndexPage() {
           </p>
         </Panel>
       ) : (
-        <Content data={data} />
+        <>
+          <ShareButton
+            title="Indeks Kejernihan | Servilens"
+            text="Seberapa jernih biaya layanan publik di kotamu? Lihat Indeks Kejernihan dari laporan warga di Servilens."
+          />
+          <Content data={data} />
+        </>
       )}
 
       <ResponsiveDisclosure id="cara-menghitung" title="Cara menghitung">
@@ -169,22 +198,31 @@ export default async function IndexPage() {
 }
 
 function Content({ data }: { data: Loaded }) {
-  const { offices, totalReports } = data;
+  const { offices, officeSlugs, totalReports, progress } = data;
   const overview = summarizeOffices(offices);
+  const progressSection =
+    progress !== null && progress.items.length > 0 ? (
+      <DashboardSection id="menuju-indeks" title="Menuju indeks">
+        <ReportProgress progress={progress} />
+      </DashboardSection>
+    ) : null;
 
   if (offices.length === 0 || overview === null) {
     return (
-      <Panel id="belum-ada" title="Belum ada indeks yang bisa ditampilkan">
-        <p className="max-w-[560px] text-sm leading-relaxed text-app-muted">
-          Sampai sekarang baru {totalReports} laporan yang masuk. Skor muncul
-          setelah satu kantor, layanan, dan keperluan punya minimal{" "}
-          {MIN_REPORTS_FOR_STATS} laporan. Sebelum itu tidak ada angka yang
-          ditampilkan, supaya tidak menyesatkan.
-        </p>
-        <Link href="/lapor" className={`${BUTTON_PRIMARY} mt-4`}>
-          Laporkan pengalamanmu
-        </Link>
-      </Panel>
+      <>
+        <Panel id="belum-ada" title="Belum ada indeks yang bisa ditampilkan">
+          <p className="max-w-[560px] text-sm leading-relaxed text-app-muted">
+            Sampai sekarang baru {totalReports} laporan yang masuk. Skor muncul
+            setelah satu kantor, layanan, dan keperluan punya minimal{" "}
+            {MIN_REPORTS_FOR_STATS} laporan. Sebelum itu tidak ada angka yang
+            ditampilkan, supaya tidak menyesatkan.
+          </p>
+          <Link href="/lapor" className={`${BUTTON_PRIMARY} mt-4`}>
+            Laporkan pengalamanmu
+          </Link>
+        </Panel>
+        {progressSection}
+      </>
     );
   }
 
@@ -217,10 +255,17 @@ function Content({ data }: { data: Loaded }) {
               key={office.officeId}
               office={office}
               index={index}
+              href={
+                officeSlugs[office.officeId]
+                  ? `/indeks/${officeSlugs[office.officeId]}`
+                  : undefined
+              }
             />
           ))}
         </div>
       </DashboardSection>
+
+      {progressSection}
     </>
   );
 }

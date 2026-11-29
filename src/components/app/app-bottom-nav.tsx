@@ -28,6 +28,7 @@ export function AppBottomNav() {
 
   return (
     <nav
+      data-print-hide
       aria-label="Navigasi aplikasi"
       className="fixed inset-x-0 bottom-0 z-30 border-t border-app-border bg-white pb-[env(safe-area-inset-bottom,0px)] app:hidden"
     >

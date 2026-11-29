@@ -4,7 +4,7 @@
 
 1. Buat proyek Supabase. Catat URL dan kunci rahasia (secret key).
 2. Di folder proyek: `npx supabase login`, lalu `npx supabase link --project-ref <ref>`.
-3. `npx supabase db push` menerapkan `supabase/migrations/*`. Ada enam migrasi: skema awal, tarif resmi dan statistik, pengerasan dan admin, hak `service_role`, pembatas laju masuk dan penjaga kantor aktif, lalu layanan kependudukan dan kantor Malang Raya. Saat membuat proyek, biarkan "Grant API access to new tables automatically" mati. Hasilnya tabel, hak akses, fungsi, dan data rujukan (6 layanan dan 9 kantor).
+3. `npx supabase db push` menerapkan `supabase/migrations/*`. Ada sembilan migrasi: skema awal, tarif resmi dan statistik, pengerasan dan admin, hak `service_role`, pembatas laju masuk dan penjaga kantor aktif, layanan kependudukan dan kantor Malang Raya, karantina laporan, karantina lonjakan, lalu view progres menuju indeks (`office_service_report_counts`). Migrasi yang sudah pernah diterapkan dilewati otomatis, jadi `db push` aman diulang. Saat membuat proyek, biarkan "Grant API access to new tables automatically" mati. Hasilnya tabel, hak akses, fungsi, dan data rujukan (6 layanan dan 9 kantor).
 4. Buat situs Turnstile di dashboard Cloudflare. Isi site key dan secret key.
 5. Isi variabel di `.env.local` (lokal) dan di pengaturan hosting (produksi) sesuai `.env.example`.
 

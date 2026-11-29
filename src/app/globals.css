@@ -375,3 +375,12 @@
   opacity: 0;
   transform: translate3d(0, 24px, 0);
 }
+
+/* Cetak: sidebar, bilah atas, dan navigasi bawah (data-print-hide) tidak ikut
+   tercetak, jadi hasil cetak hanya isi halaman. Bagian halaman lain memakai
+   kelas print:hidden langsung di tempatnya. */
+@media print {
+  [data-print-hide] {
+    display: none !important;
+  }
+}
