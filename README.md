@@ -144,6 +144,7 @@ Layanan yang tersedia saat ini: **Perpanjangan SIM**, **Kartu Keluarga**, **SKCK
 ## Privasi dan prinsip data
 
 - **Tidak ada data rekaan.** Ketentuan resmi diringkas dari sumber publik dan selalu disertai sumber, jenis sumber, dan tanggal tinjau. Angka laporan hanya berasal dari warga yang mengisi form.
+- **Data contoh selalu berlabel.** Untuk penjurian lomba, indeks memuat data contoh dari `scripts/demo-data.sql` agar fitur terlihat berfungsi. Halaman `/indeks` dan halaman kantor menampilkan catatan "Data contoh" selama penanda di `src/config/demo-data.ts` aktif. Setelah lomba, data itu dihapus dengan `scripts/demo-data-cleanup.sql`.
 - **Belum cukup data, belum ada skor.** Selama laporan belum mencapai batas minimal, halaman publik menyatakan data belum tersedia dan tidak menampilkan skor.
 - **Pelapor tidak dikenali.** Tanpa akun, tanpa nama petugas, tanpa teks bebas. Alamat IP tidak disimpan mentah, hanya hash bergaram untuk membatasi jumlah laporan.
 - **Tidak menilai individu.** Indeks hanya dihitung per kantor dan per layanan.

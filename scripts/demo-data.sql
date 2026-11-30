@@ -12,7 +12,9 @@
 -- Bila Anda sudah punya laporan asli di kelompok yang sama (kantor, layanan,
 -- jenis biaya), laporan itu ikut dihitung dan skor bergeser sedikit.
 --
--- HAPUS data uji sebelum tautan dikumpulkan ke warga.
+-- Selama penjurian lomba, data ini boleh tetap ada asalkan situs menampilkan
+-- catatan "Data contoh" (DEMO_DATA_NOTICE di src/config/demo-data.ts). Hapus
+-- dengan scripts/demo-data-cleanup.sql setelah lomba, lalu matikan catatannya.
 
 insert into public.reports (
   office_id,

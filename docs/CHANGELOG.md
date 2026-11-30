@@ -1,5 +1,14 @@
 # Changelog
 
+## Catatan data contoh untuk penjurian (FR-037)
+
+- Halaman `/indeks` dan `/indeks/[kantor]` menampilkan catatan "Data contoh: angka di halaman ini memuat data contoh untuk peragaan lomba Techcomfest 2027, bukan laporan warga sebenarnya" di bawah judul. Alasannya: data dari `scripts/demo-data.sql` memuat nama kantor sungguhan dengan angka rekaan, jadi tanpa label bisa terbaca sebagai temuan nyata.
+- Teks dan penanda ada di `src/config/demo-data.ts` (`DEMO_DATA_NOTICE`), komponennya `DemoDataNotice`. Penanda statis, bukan deteksi dari basis data, supaya tidak ada query atau migrasi baru dan supaya kegagalannya aman (label tetap tampil). Memakai `role="note"`, bukan `aside`, agar tidak ada masalah landmark di dalam `main`.
+- Kebijakan diperbarui: data contoh boleh tetap ada selama penjurian asalkan berlabel, dan dihapus setelah lomba dengan `scripts/demo-data-cleanup.sql` lalu `enabled` diubah menjadi `false`. `PRD.md`, `README.md`, `OPERATIONS.md`, `QA-UAT.md`, dan komentar di `demo-data.sql` disesuaikan. Sebelumnya dokumen mewajibkan data uji dihapus sebelum tautan dikumpulkan.
+- Tidak ada perubahan skema, migrasi, atau variabel lingkungan.
+- Berkas bawaan `create-next-app` yang tidak dirujuk di mana pun dihapus: `public/next.svg`, `vercel.svg`, `file.svg`, `globe.svg`, `window.svg`.
+- Belum dijalankan oleh AI: format, typecheck, lint, tes, build, dan cek di browser.
+
 ## Turnstile dan alamat situs di wrangler.jsonc
 
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (site key publik widget Turnstile) dan `NEXT_PUBLIC_SITE_URL` (`https://servilens.pemulacodingteam.workers.dev`) ditambahkan ke blok `vars` di `wrangler.jsonc`. Kunci rahasia (`TURNSTILE_SECRET_KEY`) tetap hanya sebagai Secret di dashboard Cloudflare dan tidak pernah ditulis di repo.

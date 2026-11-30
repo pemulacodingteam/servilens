@@ -29,7 +29,7 @@ Deploy berjalan lewat GitHub Actions (`.github/workflows/deploy.yml`): setiap pu
 5. **Turnstile**: dashboard Cloudflare, Turnstile, Add widget. Isi hostname alamat dari langkah 4, mode Managed. Salin site key dan secret key.
 6. **Secrets di Worker**: Workers & Pages, servilens, Settings, Variables and Secrets, tambah dengan tipe **Secret** (bukan Variable; Variable yang tidak ada di `wrangler.jsonc` bisa hilang saat deploy dan nilainya terlihat jelas di dashboard): `SUPABASE_SECRET_KEY`, `TURNSTILE_SECRET_KEY`, `RATE_LIMIT_SALT` (garam baru, jangan pakai yang lokal).
 7. **Variabel publik**: (a) tambahkan di blok `vars` pada `wrangler.jsonc`: `NEXT_PUBLIC_SITE_URL` (alamat dari langkah 4) dan `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Variabel yang diisi lewat dashboard akan ditimpa oleh `wrangler.jsonc` saat deploy, jadi nilai publik cukup ditulis di file. (b) Tambahkan juga `NEXT_PUBLIC_SITE_URL` sebagai **Variable** (bukan Secret) di GitHub: repo, Settings, Secrets and variables, Actions, tab Variables, supaya halaman statis memakai alamat yang benar saat build. Lalu push lagi.
-8. **Uji produksi**: ikuti bagian "Uji produksi" di `docs/QA-UAT.md`. Bersihkan data uji (SQL di bawah) sebelum tautan dikumpulkan.
+8. **Uji produksi**: ikuti bagian "Uji produksi" di `docs/QA-UAT.md`. Hapus laporan percobaan yang tidak diperlukan (Tolak di panel admin) sebelum tautan dikumpulkan. Data contoh untuk penjurian boleh tetap ada selama berlabel (lihat "Data contoh untuk penjurian" di bawah).
 
 Tanpa Turnstile (langkah 5 sampai 7), form laporan di produksi sengaja menolak semua kiriman.
 
@@ -43,7 +43,9 @@ Bila repo juga tersambung ke Cloudflare Workers Builds (Workers & Pages, servile
 
 Alasannya, `next build` saja tidak membuat folder `.open-next`, sehingga deploy gagal dengan pesan "Could not find compiled Open Next config". Jangan mengubah script `build` di `package.json` menjadi `opennextjs-cloudflare build`, karena perintah itu memanggil script `build` dan akan berulang tanpa akhir. Pakai satu jalur deploy saja (GitHub Actions atau Workers Builds) supaya tidak ada dua deploy bersamaan.
 
-Pembersihan data uji:
+Data contoh untuk penjurian: `scripts/demo-data.sql` boleh dipasang agar indeks terlihat hidup selama penjurian, selama `DEMO_DATA_NOTICE.enabled` di `src/config/demo-data.ts` bernilai `true` (catatan "Data contoh" tampil di `/indeks` dan halaman kantor). Setelah lomba selesai: jalankan `scripts/demo-data-cleanup.sql` (hanya menghapus data contoh, laporan asli aman), ubah `enabled` menjadi `false`, lalu deploy lewat CI. Perubahan ini tidak memerlukan migrasi atau variabel lingkungan baru.
+
+Pembersihan seluruh data uji (menghapus SEMUA laporan, termasuk data contoh dan laporan asli, jadi hanya untuk lingkungan uji):
 
 ```sql
 delete from public.admin_audit_log;

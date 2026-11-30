@@ -297,4 +297,6 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Buka `/robots.txt` dan `/sitemap.xml`                                                       | Ada, memuat alamat produksi (bukan localhost)                                                                                         |
 | Lihat header respons (DevTools, Network)                                                    | Ada `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`. `/admin` ber-`Cache-Control: no-store` |
 | Buka dari HP lebar 375px                                                                    | Tidak ada geser samping, tombol mudah ditekan                                                                                         |
-| Hapus data uji di SQL Editor (`scripts/demo-data-cleanup.sql` bila memakai `demo-data.sql`) | `reports` dan `admin_audit_log` kosong sebelum tautan dikumpulkan                                                                     |
+| Bila data contoh terpasang, buka `/indeks` dan `/indeks/<slug>` (juga di 375px) | Catatan "Data contoh" tampil di bawah judul, terbaca, tanpa geser samping |
+| Hapus laporan percobaan lewat panel admin (Tolak), jangan hapus data contoh | Angka di `/indeks` sama dengan angka di video demo, data contoh tetap berlabel |
+| Setelah lomba: `scripts/demo-data-cleanup.sql`, lalu `enabled: false` di `src/config/demo-data.ts` dan deploy | Catatan hilang, `/indeks` hanya memuat laporan asli |

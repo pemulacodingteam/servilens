@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DemoDataNotice } from "@/components/app/demo-data-notice";
 import { PageIntro } from "@/components/app/page-intro";
 import { Panel } from "@/components/app/panel";
 import { ShareButton } from "@/components/app/share-button";
@@ -109,6 +110,7 @@ export default async function IndexPage() {
         </Panel>
       ) : (
         <>
+          <DemoDataNotice />
           <ShareButton
             title="Indeks Kejernihan | Servilens"
             text="Seberapa jernih biaya layanan publik di kotamu? Lihat Indeks Kejernihan dari laporan warga di Servilens."

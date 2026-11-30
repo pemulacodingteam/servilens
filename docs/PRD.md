@@ -22,6 +22,10 @@ Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
   memuat sumber, jenis (primer atau sekunder), dan tanggal tinjau.
 - Angka laporan hanya berasal dari warga yang mengisi form. Sebelum ada cukup
   laporan, halaman publik menyatakan belum ada data dan tidak menampilkan skor.
+- Pengecualian untuk penjurian lomba: data contoh dari `scripts/demo-data.sql`
+  boleh dipasang agar indeks terlihat berfungsi, dengan syarat selalu diberi
+  label "Data contoh" di `/indeks` dan halaman kantor (`DEMO_DATA_NOTICE`),
+  disebut di video demo dan README, lalu dihapus setelah lomba selesai.
 - Tanpa teks bebas, tanpa data pribadi pelapor, tanpa nama petugas.
 - Indeks per kantor, layanan, dan keperluan baru tampil bila ada minimal 5
   laporan yang disetujui. Sebelum itu hanya tahap kasar (baru mulai atau hampir
@@ -59,6 +63,7 @@ Dibuat untuk Web Application Competition Techcomfest 2027, Sub-Tema 1 (SDG 16).
 | FR-034 | Daftar dokumen di halaman layanan bisa dicentang (tersimpan di perangkat, tanpa akun) dan dicetak sebagai daftar bersih | Sedang |
 | FR-035 | Jalur tindak lanjut resmi di halaman layanan: langkah umum dan kanal pengaduan resmi yang bersumber (Dumas Presisi Polri, Halo Dukcapil, SP4N-LAPOR!, Ombudsman). Servilens tidak meneruskan laporan ke instansi | Tinggi |
 | FR-036 | Halaman per kantor (`/indeks/[slug]`) yang bisa dibagikan, dengan indeks kantor itu, tahap menuju indeks, dan tombol Bagikan (menu bagikan perangkat atau salin tautan). Aturan batas 5 laporan tetap berlaku | Sedang |
+| FR-037 | Catatan "Data contoh" di `/indeks` dan halaman kantor selama data contoh terpasang untuk penjurian lomba, bisa dimatikan lewat satu penanda di `src/config/demo-data.ts` | Tinggi |
 
 ## Rumus Indeks Kejernihan (usulan, belum disepakati)
 

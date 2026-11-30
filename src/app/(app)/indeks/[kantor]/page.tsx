@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { DashboardSection } from "@/components/app/dashboard-section";
+import { DemoDataNotice } from "@/components/app/demo-data-notice";
 import { PageIntro } from "@/components/app/page-intro";
 import { Panel } from "@/components/app/panel";
 import { ShareButton } from "@/components/app/share-button";
@@ -129,6 +130,8 @@ export default async function OfficeIndexPage({ params }: Props) {
         title={office.name}
         description={`${office.city}. Seberapa sering warga membayar sesuai tarif resmi di kantor ini.`}
       />
+
+      <DemoDataNotice />
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Link href="/lapor" className={BUTTON_PRIMARY}>
