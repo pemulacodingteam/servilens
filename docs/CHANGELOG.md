@@ -1,5 +1,10 @@
 # Changelog
 
+## Turnstile dan alamat situs di wrangler.jsonc
+
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (site key publik widget Turnstile) dan `NEXT_PUBLIC_SITE_URL` (`https://servilens.pemulacodingteam.workers.dev`) ditambahkan ke blok `vars` di `wrangler.jsonc`. Kunci rahasia (`TURNSTILE_SECRET_KEY`) tetap hanya sebagai Secret di dashboard Cloudflare dan tidak pernah ditulis di repo.
+- Setelah deploy, form `/lapor` hanya akan menerima kiriman bila `TURNSTILE_SECRET_KEY` sudah diisi sebagai Secret di Worker. `NEXT_PUBLIC_SITE_URL` juga perlu ditambahkan sebagai Variable (bukan Secret) di GitHub Actions agar halaman statis memakai alamat yang benar saat build.
+
 ## Perbaikan tautan kanal pengaduan
 
 - Tautan Dumas Presisi Polri diganti menjadi `https://dumas.polri.go.id/dumas`. Domain lama `dumaspresisi.polri.go.id` (dengan atau tanpa `www.`) menghasilkan `DNS_PROBE_FINISHED_NXDOMAIN` di browser, padahal masih ditulis di artikel media dan situs Polres. Alamat baru ini dibuka dan dikonfirmasi langsung di browser pada 2026-11-30, bukan dari sumber tertulis, jadi sumber kanal di data masih menyebut domain lama dan hanya dipakai untuk keberadaan kanal, aplikasi Polisiku, dan syarat NIK. Ringkasan kanal menyebut aplikasi Polisiku (Polri Super App) dan bahwa melapor online perlu akun dengan NIK e-KTP.

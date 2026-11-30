@@ -19,10 +19,13 @@
   // keep_vars menjaga variabel yang hanya diisi lewat dashboard agar tidak
   // dihapus saat deploy. Nilai yang ada di blok vars di bawah tetap menang.
   "keep_vars": true,
-  // Setelah situs hidup, tambahkan NEXT_PUBLIC_SITE_URL dan
-  // NEXT_PUBLIC_TURNSTILE_SITE_KEY di blok ini (lihat docs/OPERATIONS.md).
+  // Semua nilai di bawah publik: site key Turnstile memang tampil di browser.
+  // Kunci rahasia Turnstile (TURNSTILE_SECRET_KEY) hanya sebagai Secret di
+  // dashboard (lihat docs/OPERATIONS.md).
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://rnywsnidpyawubkcwrwb.supabase.co",
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_hgRsiHdtrffK0WhFMvw_SA_TTIQ_yFL",
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGY_GGzNaphpi18V",
+    "NEXT_PUBLIC_SITE_URL": "https://servilens.pemulacodingteam.workers.dev",
   },
 }
