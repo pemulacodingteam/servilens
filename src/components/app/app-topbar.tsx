@@ -48,7 +48,7 @@ export function AppTopbar() {
           <span className="hidden app:inline">{getSectionTitle(pathname)}</span>
         </p>
       </div>
-      <span className="mr-2 shrink-0 rounded-full bg-app-tint px-3 py-1 text-xs font-semibold text-app-primary app:mr-0">
+      <span className="mr-2 shrink-0 rounded-full bg-app-tint px-3 py-1 text-xs font-semibold text-app-primary-ink app:mr-0">
         Bukan situs resmi
       </span>
     </header>

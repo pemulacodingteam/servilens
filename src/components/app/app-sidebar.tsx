@@ -13,7 +13,7 @@ const NAV_ITEM =
 const NAV_ITEM_IDLE =
   "text-app-nav hover:bg-app-subtle hover:text-app-text active:bg-app-subtle";
 const NAV_ITEM_ACTIVE =
-  "border-app-border-active bg-app-active text-app-primary";
+  "border-app-border-active bg-app-active text-app-primary-ink";
 
 // Hanya untuk layar lebar. Di HP navigasinya ada di AppBottomNav.
 export function AppSidebar() {

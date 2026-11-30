@@ -1,5 +1,13 @@
 # Changelog
 
+## Perbaikan kontras warna (audit aksesibilitas PageSpeed)
+
+- Laporan PageSpeed (Aksesibilitas 96) menandai lencana "Bukan situs resmi" di bilah atas: teks `app-primary` (#1f5eff) di atas latar `app-tint` (#e8eefb) hanya 4,40:1, di bawah batas WCAG AA 4,5:1. Pasangan yang sama dipakai di lencana catatan data contoh, ikon layanan, tab admin, dan chip sumber.
+- Token baru `--color-app-primary-ink` (#1a4bd1, sekitar 6:1 di semua latar terang) dipakai untuk semua teks biru di area aplikasi dan admin (`text-app-primary` diganti `text-app-primary-ink`). `app-primary` tetap untuk latar tombol, garis, dan isian grafik, jadi tampilan tombol tidak berubah.
+- Token teks lain digelapkan sedikit karena juga di bawah 4,5:1 pada sebagian latar tint (dihitung dengan rumus WCAG): `app-muted` #6b7280 ke #5b6270, `ink-faint` #71717a ke #62626b, `ink-muted` #84848e ke #5f5f68 (tidak terpakai, disesuaikan agar aman bila dipakai), `warn` #b54708 ke #a63f06, `app-success-text` #047857 ke #03684c. Semua minimal 4,9:1 terhadap setiap latar terang di token.
+- Ikon centang kecil di "Cara kerja" memakai `text-blue-deep`, bukan `text-blue`, di atas `blue-tint`.
+- Tidak ada perubahan skema, migrasi, dependensi, atau variabel lingkungan. Belum dijalankan oleh AI: format, typecheck, lint, tes, build, dan Lighthouse.
+
 ## Catatan data contoh untuk penjurian (FR-037)
 
 - Halaman `/indeks` dan `/indeks/[kantor]` menampilkan catatan "Data contoh: angka di halaman ini memuat data contoh untuk peragaan lomba Techcomfest 2027, bukan laporan warga sebenarnya" di bawah judul. Alasannya: data dari `scripts/demo-data.sql` memuat nama kantor sungguhan dengan angka rekaan, jadi tanpa label bisa terbaca sebagai temuan nyata.

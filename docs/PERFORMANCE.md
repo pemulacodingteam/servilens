@@ -35,6 +35,8 @@ Target ini adalah sasaran untuk diukur, bukan janji. Skor Lighthouse bukan satu-
 - Logo `servilens-mark.webp` 96 x 96 (dua sampai tiga kali ukuran tampil 28 sampai 32 px), sekitar 5 KB.
 - Kompresi (Brotli atau Gzip) dan HTTP/2 atau HTTP/3 ditangani Cloudflare. Minifikasi dan code splitting oleh build Next.js.
 
+- Kontras warna: semua token teks dicek dengan rumus WCAG terhadap setiap token latar terang, minimal 4,5:1 (teks biru memakai `app-primary-ink`, bukan `app-primary`). Token teks baru wajib dicek dengan cara yang sama sebelum dipakai di atas `app-tint`, `app-input`, atau `blue-tint`.
+
 ## Belum dikerjakan atau belum diukur
 
 - Efek `public/_headers` di OpenNext Cloudflare belum dicek di deploy nyata. Bila build membuat `_headers` sendiri, pastikan aturan `/brand/*` dan `/images/*` tetap ada.

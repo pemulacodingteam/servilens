@@ -58,7 +58,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         role="note"
         className="flex items-start gap-3 rounded-panel border border-app-border bg-app-subtle p-4 text-xs leading-normal text-app-text-2"
       >
-        <span aria-hidden="true" className="mt-1 shrink-0 text-app-primary">
+        <span aria-hidden="true" className="mt-1 shrink-0 text-app-primary-ink">
           <InfoIcon size={14} />
         </span>
         <span>

@@ -6,7 +6,7 @@ const KIND_LABEL = {
   sekunder: "Sumber pendukung",
 } as const;
 const KIND_STYLE = {
-  primer: "bg-app-tint text-app-primary",
+  primer: "bg-app-tint text-app-primary-ink",
   sekunder: "bg-app-input text-app-text-2",
 } as const;
 
@@ -34,7 +34,7 @@ export function SourceList({ sources }: { sources: readonly Source[] }) {
                 href={source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="break-words text-sm font-medium leading-normal text-app-primary underline-offset-2 hover:underline"
+                className="break-words text-sm font-medium leading-normal text-app-primary-ink underline-offset-2 hover:underline"
               >
                 {source.title}
                 <span className="sr-only"> (buka di tab baru)</span>

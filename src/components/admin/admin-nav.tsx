@@ -40,8 +40,8 @@ export function AdminNav({ variant, pendingCount }: Props) {
             : "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border px-3 text-body-sm font-medium transition-colors duration-150";
           const tone = active
             ? side
-              ? "border-app-border-active bg-app-active text-app-primary"
-              : "border-transparent bg-app-tint text-app-primary"
+              ? "border-app-border-active bg-app-active text-app-primary-ink"
+              : "border-transparent bg-app-tint text-app-primary-ink"
             : "border-transparent text-app-nav hover:bg-app-subtle hover:text-app-text";
 
           return (

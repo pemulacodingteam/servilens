@@ -13,7 +13,7 @@ token, bukan nilai acak.
 
 | Kelompok            | Token                                                                                                                              | Catatan                                                             |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Warna teks sekunder | `ink-subtle`, `ink-faint`, `on-dark`, `on-dark-strong`                                                                             | Kontras sudah dicek terhadap latar pemakaiannya                     |
+| Warna teks sekunder | `ink-subtle`, `ink-faint`, `app-muted`, `app-primary-ink`, `on-dark`, `on-dark-strong`                                                                             | Kontras sudah dicek terhadap latar pemakaiannya                     |
 | Umpan balik         | `danger`, `danger-bg`, `danger-border`, `warn`                                                                                     | Galat dan peringatan, selalu disertai teks                          |
 | Radius landing      | `rounded-control` (4px), `rounded-card` (10px), `rounded-full` (lencana dan bilah)                                                 | Dipakai landing page dan panel admin                                |
 | Radius aplikasi     | `rounded-field` (8px, tombol, kolom isian, kotak isi), `rounded-panel` (12px, kartu dan panel), `rounded-full` (lencana dan bilah) | Dipakai `(app)`. Radius baru harus punya alasan dan didaftarkan     |

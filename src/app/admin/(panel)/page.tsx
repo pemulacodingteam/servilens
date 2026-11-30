@@ -182,7 +182,7 @@ function ReportsTable({
               aria-current={active ? "page" : undefined}
               className={`inline-flex min-h-11 items-center rounded-md border px-3 text-xs font-semibold app:min-h-9 ${
                 active
-                  ? "border-app-primary bg-app-tint text-app-primary"
+                  ? "border-app-primary bg-app-tint text-app-primary-ink"
                   : "border-app-border-control text-app-text-2 hover:bg-app-subtle"
               }`}
             >

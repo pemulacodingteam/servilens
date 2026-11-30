@@ -13,7 +13,7 @@ const ITEMS = APP_NAV.flatMap((item) =>
 const LINK =
   "group flex h-14 flex-col items-center justify-center gap-1 px-2 text-xs [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 -outline-offset-2 focus-visible:outline-app-primary";
 const LINK_IDLE = "font-medium text-app-muted";
-const LINK_ACTIVE = "font-semibold text-app-primary";
+const LINK_ACTIVE = "font-semibold text-app-primary-ink";
 
 const PILL =
   "inline-flex h-8 w-16 items-center justify-center rounded-full transition-colors duration-150";

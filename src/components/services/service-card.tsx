@@ -27,7 +27,7 @@ export function ServiceCard({ service }: { service: ServiceListItem }) {
         ) : (
           <span
             aria-hidden="true"
-            className="flex size-10 shrink-0 items-center justify-center rounded-field bg-app-tint text-base font-bold text-app-primary"
+            className="flex size-10 shrink-0 items-center justify-center rounded-field bg-app-tint text-base font-bold text-app-primary-ink"
           >
             {service.name.charAt(0)}
           </span>
@@ -74,7 +74,7 @@ export function ServiceCard({ service }: { service: ServiceListItem }) {
 
       <p
         aria-hidden="true"
-        className="mt-auto hidden items-center gap-2 text-xs font-semibold text-app-primary app:flex"
+        className="mt-auto hidden items-center gap-2 text-xs font-semibold text-app-primary-ink app:flex"
       >
         Lihat syarat dan biaya
         <ArrowRight size={12} />

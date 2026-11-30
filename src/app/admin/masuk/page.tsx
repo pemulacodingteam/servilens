@@ -34,7 +34,7 @@ export default async function AdminLoginPage() {
         <LoginForm />
         <Link
           href="/"
-          className="mt-5 inline-flex min-h-11 items-center text-body-sm font-medium text-app-primary underline-offset-2 hover:underline"
+          className="mt-5 inline-flex min-h-11 items-center text-body-sm font-medium text-app-primary-ink underline-offset-2 hover:underline"
         >
           Kembali ke beranda
         </Link>

@@ -56,7 +56,7 @@ const STEPS: readonly Step[] = [
               key={row}
               className="flex items-center gap-2 rounded-control border border-blue-tint bg-blue-wash px-2.5 py-[7px] text-xs text-ink-deep"
             >
-              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-blue-tint text-blue">
+              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-blue-tint text-blue-deep">
                 <Check size={9} strokeWidth={3} />
               </span>
               {row}
@@ -107,7 +107,7 @@ const STEPS: readonly Step[] = [
               key={rule}
               className="flex items-center gap-2 rounded-control border border-blue-tint bg-blue-wash px-2.5 py-[7px] text-xs text-ink-deep"
             >
-              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-blue-tint text-blue">
+              <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-blue-tint text-blue-deep">
                 <Check size={9} strokeWidth={3} />
               </span>
               {rule}

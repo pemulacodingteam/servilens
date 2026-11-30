@@ -12,7 +12,7 @@
 @theme {
   --color-ink: #0f0f11;
   --color-ink-soft: #5a5a62;
-  --color-ink-muted: #84848e;
+  --color-ink-muted: #5f5f68;
   --color-nav: #4b4b53;
   --color-line: #e7e7ea;
   --color-line-soft: #f0f0f2;
@@ -28,13 +28,13 @@
   /* Teks sekunder di latar terang dan gelap, serta warna umpan balik. Dipakai
      lewat nama, bukan hex di komponen (Niconsite: token, bukan nilai acak). */
   --color-ink-subtle: #52525b;
-  --color-ink-faint: #71717a;
+  --color-ink-faint: #62626b;
   --color-on-dark: #a1a1aa;
   --color-on-dark-strong: #d4d4d8;
   --color-danger: #b42318;
   --color-danger-bg: #fef3f2;
   --color-danger-border: #fda29b;
-  --color-warn: #b54708;
+  --color-warn: #a63f06;
   --color-app-primary-hover: #1a50d9;
 
   /* Netral landing page dan umpan balik tambahan. */
@@ -73,9 +73,13 @@
   --breakpoint-wide: 1121px;
 
   --color-app-primary: #1f5eff;
+  /* Teks biru di atas latar terang atau tint. app-primary (#1f5eff) hanya 4,4:1
+     di atas app-tint, di bawah batas 4,5:1. Ink ini 6:1 ke atas di semua latar
+     terang. app-primary tetap untuk latar tombol, garis, dan isian grafik. */
+  --color-app-primary-ink: #1a4bd1;
   --color-app-text: #111827;
   --color-app-text-2: #374151;
-  --color-app-muted: #6b7280;
+  --color-app-muted: #5b6270;
   --color-app-subtle: #f8f9fb;
   --color-app-input: #f5f6f8;
   --color-app-active: #f7f8fc;
@@ -84,7 +88,7 @@
   --color-app-border-subtle: #eaecf0;
   --color-app-border-control: #e2e6ed;
   --color-app-success-bg: #ecfdf3;
-  --color-app-success-text: #047857;
+  --color-app-success-text: #03684c;
   --color-app-nav: #525866;
   --color-app-border-active: #eef0f6;
   --color-app-subtle-hover: #f1f3f7;
