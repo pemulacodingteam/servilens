@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "scan:secrets": "node scripts/scan-secrets.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "verify": "node scripts/verify.mjs",
     "verify:quick": "node scripts/verify.mjs quick",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

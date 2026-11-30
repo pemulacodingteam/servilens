@@ -27,6 +27,26 @@ describe("data kanal pengaduan", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it("alamat kanal hanya ke situs pemerintah yang sudah dikenal (go.id), bukan tiruan", () => {
+    // Pencarian web memunculkan situs tiruan berlogo Polri (mis. domain
+    // .life atau .com). Daftar ini sengaja diubah manual, bukan otomatis:
+    // menambah domain berarti sudah dicek sebagai situs resmi.
+    const OFFICIAL_HOSTS = new Set([
+      "dumas.polri.go.id",
+      "kemendagri.lapor.go.id",
+      "www.lapor.go.id",
+      "ombudsman.go.id",
+    ]);
+    for (const channel of COMPLAINT_CHANNELS) {
+      const { protocol, hostname } = new URL(channel.url);
+      expect(protocol, channel.id).toBe("https:");
+      expect(hostname, channel.id).toMatch(/(^|\.)go\.id$/);
+      expect(OFFICIAL_HOSTS.has(hostname), `${channel.id} ${hostname}`).toBe(
+        true,
+      );
+    }
+  });
+
   it("setiap kanal punya sumber https yang bisa dicek beserta tanggal tinjau", () => {
     for (const channel of COMPLAINT_CHANNELS) {
       expect(channel.sources.length, channel.id).toBeGreaterThan(0);
@@ -78,8 +98,7 @@ describe("pemetaan kanal ke layanan", () => {
       const ids = SERVICE_COMPLAINT_CHANNELS[service.slug] ?? [];
       expect(ids.length, service.slug).toBeGreaterThanOrEqual(2);
       expect(new Set(ids).size, service.slug).toBe(ids.length);
-      for (const id of ids)
-        expect(known.has(id), `${service.slug} ${id}`).toBe(true);
+      for (const id of ids) expect(known.has(id), `${service.slug} ${id}`).toBe(true);
     }
   });
 

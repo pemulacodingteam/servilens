@@ -174,7 +174,10 @@ function Verdict({ result, feeLabel, serviceSlug, otherCosts }: VerdictProps) {
           </>
         )}
         <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-          <Link href={`/lapor?layanan=${serviceSlug}`} className={LINK_TEXT}>
+          <Link
+            href={`/lapor?layanan=${serviceSlug}`}
+            className={LINK_TEXT}
+          >
             Laporkan pengalamanmu
           </Link>
           <a href="#tindak-lanjut" className={LINK_TEXT}>

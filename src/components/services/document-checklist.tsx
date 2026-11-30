@@ -3,7 +3,10 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { BUTTON_SECONDARY, LINK_TEXT } from "@/components/app/styles";
 import { countChecked, toggleLabel } from "@/lib/services/checklist";
-import { loadChecklist, saveChecklist } from "@/lib/services/checklist-storage";
+import {
+  loadChecklist,
+  saveChecklist,
+} from "@/lib/services/checklist-storage";
 import type { NoteItem } from "@/lib/services/schema";
 
 type Props = {

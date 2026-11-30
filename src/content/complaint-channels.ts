@@ -10,16 +10,21 @@ export const COMPLAINT_CHANNELS: readonly ComplaintChannel[] = [
     name: "Dumas Presisi Polri",
     operator: "Kepolisian Negara Republik Indonesia",
     summary:
-      "Kanal pengaduan masyarakat atas pelayanan dan perilaku anggota Polri, lewat situs atau aplikasi. Pada Oktober 2026 Kakorlantas menegaskan bahwa biaya resmi pelayanan SIM dan SKCK harus disampaikan terbuka dan dibayar lewat mekanisme resmi dengan bukti yang sah.",
-    url: "https://dumaspresisi.polri.go.id/",
+      "Kanal pengaduan masyarakat atas pelayanan dan perilaku anggota Polri, lewat situs atau aplikasi Polisiku (Polri Super App). Melapor online perlu mendaftar akun dengan NIK e-KTP. Pada Oktober 2026 Kakorlantas menegaskan bahwa biaya resmi pelayanan SIM dan SKCK harus disampaikan terbuka dan dibayar lewat mekanisme resmi dengan bukti yang sah.",
+    // Domain lama (dumaspresisi.polri.go.id, dengan atau tanpa "www.") sudah
+    // tidak ditemukan DNS, padahal masih ditulis di banyak artikel dan situs
+    // Polres. Alamat ini dibuka dan dikonfirmasi langsung di browser pada
+    // 2026-11-30, bukan dari sumber tertulis. Sumber di bawah masih menyebut
+    // domain lama, jadi hanya dipakai untuk keberadaan kanal, aplikasi
+    // Polisiku, dan syarat NIK.
+    url: "https://dumas.polri.go.id/dumas",
     contacts: [],
     sources: [
       {
-        title:
-          "Cek cara melaporkan pelanggaran yang dilakukan oleh anggota polisi",
-        publisher: "Kompas TV",
-        kind: "sekunder",
-        url: "https://www.kompas.tv/nasional/571848/cek-cara-melaporkan-pelanggaran-yang-dilakukan-oleh-anggota-polisi",
+        title: "Mekanisme penanganan Dumas",
+        publisher: "Polres Tasikmalaya Kota (situs resmi, go.id)",
+        kind: "primer",
+        url: "https://polres.tasikmalayakota.go.id/sub-pelayanan-publik/mekanisme-penanganan-dumas",
         reviewedOn: REVIEWED_ON,
       },
       {
@@ -48,8 +53,7 @@ export const COMPLAINT_CHANNELS: readonly ComplaintChannel[] = [
     ],
     sources: [
       {
-        title:
-          "7 cara cek NIK KTP online terbaru, resmi dari Dukcapil Kemendagri",
+        title: "7 cara cek NIK KTP online terbaru, resmi dari Dukcapil Kemendagri",
         publisher: "Kompas TV, 4 Juli 2024",
         kind: "sekunder",
         url: "https://www.kompas.tv/info-publik/519829/7-cara-cek-nik-ktp-online-terbaru-resmi-dari-dukcapil-kemendagri?page=all",

@@ -66,10 +66,9 @@ describe("checkCost terhadap data layanan", () => {
     for (const service of SERVICES) {
       for (const fee of service.fees) {
         const label = `${service.slug} ${fee.label}`;
-        expect(
-          checkCost(String(fee.amountIdr), fee.amountIdr).kind,
-          label,
-        ).toBe("within");
+        expect(checkCost(String(fee.amountIdr), fee.amountIdr).kind, label).toBe(
+          "within",
+        );
         expect(
           checkCost(String(fee.amountIdr + 1000), fee.amountIdr).kind,
           label,

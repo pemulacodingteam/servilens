@@ -1,5 +1,12 @@
 # Changelog
 
+## Perbaikan tautan kanal pengaduan
+
+- Tautan Dumas Presisi Polri diganti menjadi `https://dumas.polri.go.id/dumas`. Domain lama `dumaspresisi.polri.go.id` (dengan atau tanpa `www.`) menghasilkan `DNS_PROBE_FINISHED_NXDOMAIN` di browser, padahal masih ditulis di artikel media dan situs Polres. Alamat baru ini dibuka dan dikonfirmasi langsung di browser pada 2026-11-30, bukan dari sumber tertulis, jadi sumber kanal di data masih menyebut domain lama dan hanya dipakai untuk keberadaan kanal, aplikasi Polisiku, dan syarat NIK. Ringkasan kanal menyebut aplikasi Polisiku (Polri Super App) dan bahwa melapor online perlu akun dengan NIK e-KTP.
+- Tes baru memaksa semua alamat kanal berakhiran `.go.id` dan masuk daftar host resmi yang dicek manual. Pencarian web memunculkan banyak situs tiruan berlogo Polri (domain `.life` dan `.com` dengan nomor WhatsApp contoh), jadi domain tidak boleh diganti otomatis atau berdasarkan hasil pencarian saja.
+- Alamat lain (`kemendagri.lapor.go.id`, `www.lapor.go.id`, `ombudsman.go.id`) dicocokkan lagi dengan sumber resmi atau dokumen instansi pemerintah dan tidak berubah.
+- Skrip baru `npm run check:links` (`scripts/check-links.mjs`) memeriksa semua tautan luar di `complaint-channels.ts` dan `services.ts` dari komputer Anda. Statusnya PASS, WARN (diblokir pemeriksa otomatis atau lambat, buka manual), atau FAIL (alamat tidak ditemukan atau 404). Bila alamat gagal karena DNS, skrip mencoba versi dengan atau tanpa `www.` dan menyarankannya. Sengaja tidak termasuk `verify` karena bergantung pada jaringan.
+
 ## Halaman per kantor dan tombol Bagikan (FR-036)
 
 - Rute baru `/indeks/[kantor]` (slug dari kolom `offices.slug` yang sudah ada, tanpa migrasi): judul kantor dan kota, indeks kantor itu (kartu yang sama dengan di `/indeks`), bagian "Menuju indeks" khusus kantor itu (tahap kasar, tanpa angka), tombol Laporkan, dan tautan kembali ke semua kantor. Kartu per kantor di `/indeks` kini punya tautan "Buka halaman kantor".

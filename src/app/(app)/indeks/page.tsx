@@ -70,7 +70,8 @@ async function load(): Promise<Loaded | null> {
         return null;
       }),
     ]);
-    const { names: officeNames, slugs: officeSlugs } = officeLookups(directory);
+    const { names: officeNames, slugs: officeSlugs } =
+      officeLookups(directory);
     const serviceNames = Object.fromEntries(
       getServices().map((service) => [service.slug, service.name]),
     );

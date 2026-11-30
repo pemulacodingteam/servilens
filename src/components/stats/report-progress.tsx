@@ -70,7 +70,10 @@ function ProgressCard({ item }: { item: GroupProgress }) {
         <p className="text-xs font-semibold text-app-text-2">
           {STAGE_LABEL[item.stage]}
         </p>
-        <Link href={`/lapor?layanan=${item.serviceSlug}`} className={LINK_TEXT}>
+        <Link
+          href={`/lapor?layanan=${item.serviceSlug}`}
+          className={LINK_TEXT}
+        >
           Laporkan
           <span className="sr-only">
             {" "}

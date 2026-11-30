@@ -18,8 +18,8 @@ export function ComplaintChannels({ channels }: Props) {
     <div className="flex flex-col gap-5">
       <p className="text-sm leading-relaxed text-app-text-2">
         Laporan di Servilens tidak diteruskan ke instansi mana pun. Kalau kamu
-        ingin biaya yang diminta ditindaklanjuti, sampaikan lewat kanal resmi di
-        bawah.
+        ingin biaya yang diminta ditindaklanjuti, sampaikan lewat kanal resmi
+        di bawah.
       </p>
 
       <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-app-text">

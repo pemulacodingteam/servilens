@@ -1,4 +1,8 @@
-import { checklistKey, parseChecklist, serializeChecklist } from "./checklist";
+import {
+  checklistKey,
+  parseChecklist,
+  serializeChecklist,
+} from "./checklist";
 
 // Hanya dipanggil dari browser. Penyimpanan bisa diblokir (mode privat, izin
 // situs) atau penuh, jadi setiap akses dibungkus dan hasilnya dikembalikan.

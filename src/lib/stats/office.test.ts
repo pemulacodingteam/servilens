@@ -1,25 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { getBackTarget } from "@/components/app/nav-match";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
-import { isOfficeSlug, officeLookups, progressForOffice } from "./office";
+import {
+  isOfficeSlug,
+  officeLookups,
+  progressForOffice,
+} from "./office";
 import type { OfficeInfo, ProgressRow } from "./schema";
 
 const A = "11111111-1111-4111-8111-111111111111";
 const B = "22222222-2222-4222-8222-222222222222";
 
 const directory: OfficeInfo[] = [
-  {
-    id: A,
-    slug: "satpas-kota-malang",
-    name: "Satpas Kota Malang",
-    city: "Malang",
-  },
-  {
-    id: B,
-    slug: "disdukcapil-kota-malang",
-    name: "Disdukcapil Kota Malang",
-    city: "Malang",
-  },
+  { id: A, slug: "satpas-kota-malang", name: "Satpas Kota Malang", city: "Malang" },
+  { id: B, slug: "disdukcapil-kota-malang", name: "Disdukcapil Kota Malang", city: "Malang" },
 ];
 
 function row(overrides: Partial<ProgressRow> = {}): ProgressRow {
@@ -95,21 +89,13 @@ describe("progressForOffice", () => {
       row({ fee_variant: `Jenis ${i}` }),
     );
     expect(
-      progressForOffice({
-        rows,
-        officeId: A,
-        officeNames: names,
-        serviceNames,
-      }),
+      progressForOffice({ rows, officeId: A, officeNames: names, serviceNames }),
     ).toHaveLength(12);
   });
 
   it("tetap tanpa angka dan tidak menampilkan kelompok yang sudah penuh", () => {
     const items = progressForOffice({
-      rows: [
-        row({ report_count: MIN_REPORTS_FOR_STATS }),
-        row({ report_count: 3 }),
-      ],
+      rows: [row({ report_count: MIN_REPORTS_FOR_STATS }), row({ report_count: 3 })],
       officeId: A,
       officeNames: names,
       serviceNames,

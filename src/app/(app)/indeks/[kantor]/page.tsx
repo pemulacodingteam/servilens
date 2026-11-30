@@ -66,7 +66,8 @@ const loadOffice = cache(async (slug: string): Promise<LoadResult> => {
       status: "found",
       data: {
         office,
-        stats: buildOfficeStats({ rows, officeNames, serviceNames })[0] ?? null,
+        stats:
+          buildOfficeStats({ rows, officeNames, serviceNames })[0] ?? null,
         progress:
           progressRows === null
             ? null

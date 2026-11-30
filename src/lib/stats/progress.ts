@@ -70,14 +70,16 @@ export function buildProgress({
         row.office_id in officeNames &&
         row.service_slug in serviceNames,
     )
-    .map((row): GroupProgress => ({
-      officeId: row.office_id,
-      officeName: officeNames[row.office_id] ?? row.office_id,
-      serviceSlug: row.service_slug,
-      serviceName: serviceNames[row.service_slug] ?? row.service_slug,
-      feeVariant: row.fee_variant,
-      stage: progressStage(row.report_count),
-    }))
+    .map(
+      (row): GroupProgress => ({
+        officeId: row.office_id,
+        officeName: officeNames[row.office_id] ?? row.office_id,
+        serviceSlug: row.service_slug,
+        serviceName: serviceNames[row.service_slug] ?? row.service_slug,
+        feeVariant: row.fee_variant,
+        stage: progressStage(row.report_count),
+      }),
+    )
     .sort(
       (a, b) =>
         STAGE_RANK[b.stage] - STAGE_RANK[a.stage] ||
