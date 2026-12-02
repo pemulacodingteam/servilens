@@ -2,31 +2,55 @@
 
 **Ukur seberapa jernih layanan publik di kotamu.**
 
-Servilens adalah aplikasi web yang membandingkan **aturan resmi** layanan publik (biaya, dokumen, waktu proses) dengan **pengalaman nyata warga** yang baru saja mengurusnya. Selisih antara keduanya diubah menjadi **Indeks Kejernihan**: skor tinggi berarti praktik di lapangan dekat dengan aturan, skor rendah berarti keruh.
+Servilens adalah aplikasi web yang membandingkan **aturan resmi** layanan publik (biaya, dokumen, waktu proses) dengan **pengalaman nyata warga** yang baru saja mengurusnya. Selisih keduanya diubah menjadi **Indeks Kejernihan**: skor tinggi berarti praktik di lapangan dekat dengan aturan, skor rendah berarti keruh.
 
-Karya **Tim Pemula Coding** untuk Web Application Competition **Techcomfest 2027** (Sub-Tema 1, SDG 16: Lembaga yang kuat dan transparan).
+Karya **Tim Pemula Coding** untuk Web Application Competition **Techcomfest 2027**, Sub-Tema 1 (Smart Governance and Public Service), SDG 16.
 
 > Servilens adalah karya mahasiswa. Ini **bukan** situs resmi pemerintah dan tidak mewakili instansi mana pun.
 
+## Tautan
+
+| Apa               | Alamat                                                                                   |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| Aplikasi (online) | [servilens.pemulacodingteam.workers.dev](https://servilens.pemulacodingteam.workers.dev) |
+| Kode sumber       | Repositori ini (satu repositori untuk seluruh aplikasi)                                  |
+
 ## Daftar isi
 
+- [Ringkasan untuk juri](#ringkasan-untuk-juri)
 - [Filosofi nama](#filosofi-nama)
 - [Tema dan solusi](#tema-dan-solusi)
-- [Sejauh mana berfungsi](#sejauh-mana-berfungsi)
+- [Fitur](#fitur)
+- [Cara mencoba](#cara-mencoba)
 - [Desain UI dan UX](#desain-ui-dan-ux)
 - [Teknologi](#teknologi)
-- [Masalah yang diselesaikan](#masalah-yang-diselesaikan)
-- [Cara kerja](#cara-kerja)
-- [Halaman di aplikasi](#halaman-di-aplikasi)
 - [Privasi dan prinsip data](#privasi-dan-prinsip-data)
+- [Keamanan](#keamanan)
 - [Menjalankan di komputer sendiri](#menjalankan-di-komputer-sendiri)
 - [Menyiapkan basis data](#menyiapkan-basis-data)
 - [Memeriksa kualitas kode](#memeriksa-kualitas-kode)
 - [Deploy](#deploy)
 - [Struktur folder](#struktur-folder)
-- [Keamanan](#keamanan)
 - [Dokumentasi lain](#dokumentasi-lain)
-- [Status dan batasan](#status-dan-batasan)
+- [Penggunaan AI](#penggunaan-ai)
+- [Batasan desain](#batasan-desain)
+- [Hak cipta](#hak-cipta)
+
+## Ringkasan untuk juri
+
+| Kriteria penilaian         | Jawaban Servilens                                                                                                                                      | Lihat                                    |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+| Kesesuaian tema dan solusi | Sub-Tema 1 dan SDG 16. Warga tahu biaya resmi sebelum datang, dan kantor bisa dibandingkan lewat Indeks Kejernihan.                                    | [Tema dan solusi](#tema-dan-solusi)      |
+| Fungsionalitas dan kinerja | Katalog enam layanan, form laporan tanpa akun, indeks per kantor, panel admin, dan perlindungan dari laporan palsu. Halaman publik dirender di server. | [Fitur](#fitur), [Teknologi](#teknologi) |
+| Desain UI/UX dan estetika  | Satu warna utama, token desain, navigasi berbeda untuk HP dan desktop, aksesibilitas, dan gerak yang bisa dimatikan.                                   | [Desain UI dan UX](#desain-ui-dan-ux)    |
+| Demo video                 | Dikumpulkan lewat website Techcomfest bersama tautan aplikasi dan repositori ini.                                                                      | [Cara mencoba](#cara-mencoba)            |
+
+Kesesuaian dengan ketentuan karya:
+
+- **Orisinal dan bukan template.** Seluruh tampilan, logika, dan data dibuat tim di atas Next.js. Tidak memakai website builder.
+- **Aset sendiri.** Logo, ilustrasi, dan font disediakan tim (lihat [`public/images/README.md`](public/images/README.md)).
+- **Tanpa unsur SARA, pornografi, atau promosi.** Servilens tidak menyebut merek dan tidak menjual apa pun.
+- **Satu repositori.** Aplikasi, basis data (migrasi), dan dokumentasi ada di sini.
 
 ## Filosofi nama
 
@@ -37,7 +61,7 @@ Karya **Tim Pemula Coding** untuk Web Application Competition **Techcomfest 2027
 
 Servilens bekerja seperti lensa itu. Ia tidak menghakimi siapa pun. Ia hanya menaruh dua gambar berdampingan, **aturan resmi** dan **pengalaman warga**, lalu memperlihatkan selisihnya.
 
-Karena itu skornya bernama **Indeks Kejernihan**. Seperti air, layanan bisa **jernih** (praktik di lapangan sama dengan aturan), **agak keruh**, atau **keruh**. Pilihan kata ini sejalan dengan semangat Techcomfest 2027, "Dive into the Ultimate Tech Core of Digital Innovation": menyelam sampai ke inti layanan publik, dengan lensa yang membuat dasarnya terlihat.
+Karena itu skornya bernama **Indeks Kejernihan**. Seperti air, layanan bisa **jernih** (praktik di lapangan sama dengan aturan), **agak keruh**, atau **keruh**. Pilihan kata ini sejalan dengan tema lomba, "Dive into the Ultimate Tech Core of Digital Innovation": menyelam sampai ke inti layanan publik, dengan lensa yang membuat dasarnya terlihat.
 
 ## Tema dan solusi
 
@@ -46,34 +70,55 @@ Karena itu skornya bernama **Indeks Kejernihan**. Seperti air, layanan bisa **je
 | Sub-tema             | Sub-Tema 1: Smart Governance and Public Service (Web Innovation for Efficient and Transparent Public Services)    |
 | SDG terkait          | SDG 16, Peace, Justice, and Strong Institutions (target 16.6 institusi yang transparan dan 16.10 akses informasi) |
 | Fokus yang dijawab   | Transparansi, akuntabilitas, dan efisiensi pelayanan publik                                                       |
-| Wilayah              | Malang Raya: Kota Malang, Kabupaten Malang, dan Kota Batu                                                         |
+| Wilayah              | Malang Raya: Kota Malang, Kabupaten Malang, dan Kota Batu (9 kantor)                                              |
 | Layanan yang dicakup | Perpanjangan SIM, Kartu Keluarga, SKCK, KTP Elektronik, Akta Kelahiran, Surat Keterangan Pindah                   |
 
-**Masalahnya.** Warga sering tiba di loket tanpa tahu biaya resmi, lama proses yang wajar, dan dokumen yang harus dibawa. Tanpa pembanding, selisih biaya sulit disadari dan tidak ada data antar kantor.
+**Masalahnya.** Warga sering tiba di loket tanpa tahu biaya resmi, lama proses yang wajar, dan dokumen yang harus dibawa. Tanpa pembanding, selisih biaya sulit disadari, dan tidak ada data antarkantor.
 
-**Solusinya.** Servilens menyatukan tiga hal di satu tempat: ketentuan resmi lengkap dengan sumber dan tanggal tinjau, laporan pengalaman warga tanpa akun, dan Indeks Kejernihan per kantor dan per layanan.
+**Solusinya.** Servilens menyatukan tiga hal di satu tempat:
+
+1. **Aturan resmi** lengkap dengan sumber dan tanggal tinjau.
+2. **Laporan pengalaman warga** tanpa akun dan tanpa data pribadi.
+3. **Indeks Kejernihan** per kantor, per layanan, dan per keperluan.
 
 **Dampaknya.**
 
 - Warga datang dengan informasi yang benar, sehingga lebih sulit dirugikan oleh ketidaktahuan.
-- Pengelola dan publik punya data pembanding antar kantor, bukan sekadar kesan.
+- Pengelola dan publik punya data pembanding antarkantor, bukan sekadar kesan.
 - Indeks hanya menilai kantor dan layanan, bukan individu, dan baru tampil bila ada cukup laporan, sehingga tidak menuduh berdasarkan satu cerita.
 
-## Sejauh mana berfungsi
+**Kebaruan.** Aturan resmi dan pengalaman warga biasanya berada di tempat yang berbeda. Servilens mempertemukan keduanya dan menyajikan selisihnya sebagai indeks yang mudah dibaca.
 
-Semua fitur di bawah sudah dibangun di dalam kode dan dilengkapi tes otomatis (Vitest) untuk logika intinya. Status implementasi dan verifikasi tiap fitur dicatat apa adanya di [`docs/FEATURE-CHECKLIST.md`](docs/FEATURE-CHECKLIST.md).
+## Fitur
 
-| Fitur               | Yang bisa dilakukan                                                                                                                           | Halaman       |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| Katalog layanan     | Melihat biaya resmi, dokumen, estimasi waktu, dan sumber aturan beserta tanggal tinjau untuk enam layanan                                     | `/layanan`    |
-| Laporan pengalaman  | Mengirim biaya yang dibayar, lama proses, dan kantor tanpa akun, dengan anti-spam Turnstile, validasi di server, dan batas 10 laporan per jam | `/lapor`      |
-| Indeks Kejernihan   | Skor per kantor, layanan, dan keperluan, tampil bila ada minimal 5 laporan disetujui. Sebelum itu halaman menyatakan data belum tersedia      | `/indeks`     |
-| Dashboard statistik | Kartu ringkasan, gauge skor, grafik blok interaktif (urutkan, keyboard, unduh CSV), heatmap per kantor, donat sebaran, dan kartu per kantor   | `/indeks`     |
-| Moderasi admin      | Menolak atau memulihkan laporan, mengaktifkan atau menonaktifkan kantor, dan melihat riwayat audit                                            | `/admin`      |
-| Perlindungan        | Hak basis data hanya untuk server, pembatas laju laporan dan login admin, CSP dan HSTS, cookie admin berumur satu jam                         | seluruh situs |
-| Kinerja             | Gambar WebP dengan ruang dipesan dan lazy load, satu font variabel self-host, cache aset statis, skrip pihak ketiga hanya di `/lapor`         | seluruh situs |
+Semua fitur di bawah sudah ada di dalam kode, dan logika intinya dilengkapi tes otomatis (Vitest). Daftar lengkap dengan berkas dan tesnya ada di [`docs/FEATURE-CHECKLIST.md`](docs/FEATURE-CHECKLIST.md).
 
-Soal kinerja: angka Core Web Vitals belum diukur di hosting nyata, jadi README ini tidak mencantumkan skor. Target dan anggarannya ada di [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md).
+| Fitur                      | Yang bisa dilakukan                                                                                                                         | Halaman             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| Katalog layanan            | Melihat biaya resmi, dokumen, estimasi waktu, dan sumber aturan beserta tanggal tinjau untuk enam layanan                                   | `/layanan`          |
+| Cek biaya instan           | Mengetik biaya yang diminta petugas lalu langsung melihat sesuai atau di atas tarif resmi. Dihitung di perangkat, tanpa akun                | `/layanan/[slug]`   |
+| Daftar dokumen             | Dokumen yang harus dibawa bisa dicentang (tersimpan di perangkat) dan dicetak                                                               | `/layanan/[slug]`   |
+| Jalur tindak lanjut        | Kanal pengaduan resmi (Dumas Presisi Polri, Halo Dukcapil, SP4N-LAPOR!, Ombudsman). Servilens tidak meneruskan laporan ke instansi          | `/layanan/[slug]`   |
+| Laporan pengalaman         | Mengirim biaya yang dibayar, lama proses, dan kantor tanpa akun, dengan anti-spam Turnstile, validasi di server, dan batas jumlah laporan   | `/lapor`            |
+| Draf laporan               | Isian tersimpan di perangkat dan tidak hilang saat halaman dimuat ulang atau pindah menu                                                    | `/lapor`            |
+| Indeks Kejernihan          | Skor per kantor, layanan, dan keperluan, tampil bila ada minimal 5 laporan yang disetujui. Sebelum itu hanya tahap kasar tanpa angka        | `/indeks`           |
+| Dashboard statistik        | Kartu ringkasan, gauge skor, grafik blok interaktif (urutkan, keyboard, unduh CSV), heatmap per kantor, donat sebaran, dan kartu per kantor | `/indeks`           |
+| Halaman per kantor         | Indeks satu kantor dengan alamat sendiri dan tombol Bagikan                                                                                 | `/indeks/[kantor]`  |
+| Label tingkat data         | Setiap skor diberi tingkat data awal, cukup, atau kuat sesuai jumlah laporan                                                                | `/indeks`           |
+| Perlindungan laporan palsu | Pemeriksaan kewajaran angka, penahanan lonjakan laporan, batas per jaringan, dan moderasi admin dengan jejak audit                          | server dan `/admin` |
+| Moderasi admin             | Menyetujui atau menolak laporan ditahan, mengaktifkan atau menonaktifkan kantor, dan melihat riwayat audit                                  | `/admin`            |
+
+## Cara mencoba
+
+Alur singkat dari sisi warga, sekitar lima menit:
+
+1. Buka [aplikasi](https://servilens.pemulacodingteam.workers.dev). Baca bagian **Masalah** dan **Cara kerja** di beranda.
+2. Buka **Layanan**, pilih satu layanan (misalnya KTP Elektronik). Lihat biaya resmi, sumber, dan tanggal tinjau.
+3. Di halaman layanan, coba **Cek biaya**, centang **Daftar dokumen**, dan lihat **Jalur tindak lanjut**.
+4. Buka **Lapor** untuk melihat form tiga isian tanpa akun.
+5. Buka **Indeks** untuk melihat skor per kantor, tingkat data, dan halaman per kantor.
+
+Pengelola masuk lewat `/admin/masuk` (khusus akun yang terdaftar).
 
 ## Desain UI dan UX
 
@@ -81,17 +126,18 @@ Soal kinerja: angka Core Web Vitals belum diukur di hosting nyata, jadi README i
 
 **Pengalaman penggunaan.**
 
-- **Tanpa akun untuk warga.** Dari landing page, satu tombol membawa langsung ke daftar layanan. Mengirim laporan hanya butuh tiga isian singkat.
-- **Satu section, satu tugas.** Landing page mengalir dari masalah, cara kerja, lalu FAQ, dengan satu aksi utama di tiap bagian.
-- **Dua kerangka yang sesuai perangkat.** Di desktop ada sidebar dengan tiga menu (Layanan, Lapor, Indeks). Di HP, sidebar diganti bilah navigasi tetap di bawah layar yang mudah dijangkau ibu jari.
-- **Data dibaca bertahap.** Dashboard `/indeks` dimulai dari ringkasan, lalu kejernihan layanan, perbandingan kantor, dan rincian per kantor. Grafik dekoratif tidak menggantikan teks: angka yang sama selalu ada sebagai teks.
-- **Gerak seperlunya.** Animasi grafik dan masuk halus membantu mata mengikuti data, hover hanya pada elemen yang bisa diklik, dan semuanya mati otomatis bila pengguna memilih "kurangi gerak".
+- **Tanpa akun untuk warga.** Dari beranda, satu tombol membawa langsung ke daftar layanan. Mengirim laporan hanya butuh tiga isian singkat.
+- **Satu section, satu tugas.** Beranda mengalir dari masalah, cara kerja, lalu FAQ, dengan satu aksi utama di tiap bagian.
+- **Dua kerangka sesuai perangkat.** Di desktop ada sidebar dengan tiga menu (Layanan, Lapor, Indeks). Di HP, sidebar diganti bilah navigasi tetap di bawah layar yang mudah dijangkau ibu jari.
+- **Data dibaca bertahap.** Dashboard `/indeks` dimulai dari ringkasan, lalu kejernihan layanan, perbandingan kantor, dan rincian per kantor. Angka pada grafik selalu tersedia juga sebagai teks.
+- **Gerak seperlunya.** Animasi membantu mata mengikuti data, hover hanya pada elemen yang bisa diklik, dan semuanya mati otomatis bila pengguna memilih "kurangi gerak".
 
 **Konsistensi dan aksesibilitas.**
 
-- Token desain bernama di `src/app/globals.css` untuk warna, radius, bayangan, dan ukuran teks. Aturannya di [`docs/DESIGN.md`](docs/DESIGN.md).
-- Font Plus Jakarta Sans, teks tidak lebih kecil dari 12 piksel, kolom isian 16 piksel di HP supaya tidak memperbesar halaman sendiri.
-- Target sentuh utama sedikitnya 44 piksel di HP, fokus keyboard selalu terlihat, struktur semantik dengan label dan pesan galat yang terhubung ke kolomnya.
+- Token desain bernama di `src/app/globals.css` untuk warna, radius, bayangan, dan ukuran teks. Aturannya ada di [`docs/DESIGN.md`](docs/DESIGN.md).
+- Font Plus Jakarta Sans, teks tidak lebih kecil dari 12 piksel, kolom isian 16 piksel di HP supaya halaman tidak membesar sendiri.
+- Kontras teks dihitung dengan rumus WCAG terhadap setiap latar terang, minimal 4,5 banding 1.
+- Target sentuh utama sedikitnya 44 piksel di HP, fokus keyboard selalu terlihat, label dan pesan galat terhubung ke kolomnya.
 - Tata letak responsif tanpa gulir horizontal di tingkat halaman, dari lebar 320 piksel sampai layar lebar.
 
 ## Teknologi
@@ -110,44 +156,29 @@ Soal kinerja: angka Core Web Vitals belum diukur di hosting nyata, jadi README i
 
 Grafik dibuat dari SVG dan CSS tanpa pustaka grafik, sehingga tidak ada dependensi tambahan untuk visualisasi data.
 
-## Masalah yang diselesaikan
-
-Warga sering datang ke loket tanpa tahu tiga hal: berapa biaya resminya, berapa lama prosesnya, dan apakah pengalaman yang dialami itu wajar. Akibatnya:
-
-- Biaya resmi tidak diketahui, sehingga selisih biaya sulit disadari.
-- Waktu proses sulit dibandingkan dengan standar yang berlaku.
-- Tidak ada data pembanding antar kantor.
-
-Servilens menjawabnya dengan menaruh **aturan resmi** dan **laporan warga** berdampingan di satu tempat.
-
-## Cara kerja
-
-1. **Lihat aturan sebelum datang ke kantor.** Setiap layanan menampilkan daftar dokumen, biaya resmi, dan estimasi waktu, lengkap dengan sumber peraturan dan tanggal tinjaunya supaya bisa dicek sendiri.
-2. **Laporkan pengalaman tanpa akun.** Setelah mengurus, warga mengisi tiga hal singkat: biaya yang benar-benar dibayar, lama proses, dan kantor tempat mengurus. Tidak ada nama, tidak ada nomor identitas, dan tidak ada teks bebas.
-3. **Baca selisihnya sebagai indeks.** Sistem menghitung jarak antara aturan resmi dan laporan warga, per kantor dan per layanan. Indeks hanya tampil bila laporannya sudah cukup (minimal 5 laporan yang disetujui).
-
-Layanan yang tersedia saat ini: **Perpanjangan SIM**, **Kartu Keluarga**, **SKCK**, **KTP Elektronik**, **Akta Kelahiran**, dan **Surat Keterangan Pindah**, di Kota Malang, Kabupaten Malang, dan Kota Batu.
-
-## Halaman di aplikasi
-
-| Alamat            | Isi                                         | Siapa yang boleh |
-| ----------------- | ------------------------------------------- | ---------------- |
-| `/`               | Landing page: masalah, cara kerja, FAQ      | Semua orang      |
-| `/layanan`        | Daftar layanan publik                       | Semua orang      |
-| `/layanan/[slug]` | Detail satu layanan: biaya, dokumen, sumber | Semua orang      |
-| `/lapor`          | Form laporan pengalaman                     | Semua orang      |
-| `/indeks`         | Indeks Kejernihan per kantor dan layanan    | Semua orang      |
-| `/privasi`        | Kebijakan privasi                           | Semua orang      |
-| `/admin/masuk`    | Halaman masuk pengelola                     | Admin            |
-| `/admin`          | Moderasi laporan, kantor, riwayat audit     | Admin            |
+**Teknik kinerja** (rincian di [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)): gambar WebP dengan ruang dipesan dan lazy load, satu font variabel self-host dengan fallback berukuran sama, CSS disisipkan ke HTML, cache aset statis satu tahun, animasi masuk hanya `transform`, dan skrip pihak ketiga hanya di `/lapor`.
 
 ## Privasi dan prinsip data
 
-- **Tidak ada data rekaan.** Ketentuan resmi diringkas dari sumber publik dan selalu disertai sumber, jenis sumber, dan tanggal tinjau. Angka laporan hanya berasal dari warga yang mengisi form.
+- **Tidak ada data rekaan di katalog.** Ketentuan resmi diringkas dari sumber publik dan selalu disertai sumber, jenis sumber, dan tanggal tinjau. Angka laporan hanya berasal dari warga yang mengisi form.
 - **Data contoh selalu berlabel.** Untuk penjurian lomba, indeks memuat data contoh dari `scripts/demo-data.sql` agar fitur terlihat berfungsi. Halaman `/indeks` dan halaman kantor menampilkan catatan "Data contoh" selama penanda di `src/config/demo-data.ts` aktif. Setelah lomba, data itu dihapus dengan `scripts/demo-data-cleanup.sql`.
-- **Belum cukup data, belum ada skor.** Selama laporan belum mencapai batas minimal, halaman publik menyatakan data belum tersedia dan tidak menampilkan skor.
+- **Belum cukup data, belum ada skor.** Selama laporan belum mencapai batas minimal, halaman publik hanya menampilkan tahap kasar tanpa angka.
 - **Pelapor tidak dikenali.** Tanpa akun, tanpa nama petugas, tanpa teks bebas. Alamat IP tidak disimpan mentah, hanya hash bergaram untuk membatasi jumlah laporan.
 - **Tidak menilai individu.** Indeks hanya dihitung per kantor dan per layanan.
+
+Kebijakan lengkap ada di halaman `/privasi`.
+
+## Keamanan
+
+Ringkasan, rincian lengkap di [`docs/SECURITY.md`](docs/SECURITY.md):
+
+- Kunci rahasia hanya ada di sisi server dan GitHub Secrets.
+- Browser tidak pernah berbicara langsung ke tabel. Semua akses data lewat server.
+- Semua masukan divalidasi di server, tidak hanya di browser.
+- Pembatas laju untuk laporan dan untuk masuk admin, dengan hash bergaram.
+- Cookie sesi admin HttpOnly, berumur satu jam, dan dibatasi ke `/admin`.
+- Header keamanan (CSP, HSTS, pembatas bingkai) dan `no-store` untuk halaman admin.
+- Laporan yang tidak wajar atau datang bergelombang ditahan sampai ditinjau admin.
 
 ## Menjalankan di komputer sendiri
 
@@ -182,15 +213,19 @@ Jangan pernah meng-commit nilai asli, dan jangan memberi awalan `NEXT_PUBLIC_` p
 
 ## Menyiapkan basis data
 
-Skema ada di folder `supabase/migrations/`. Jalankan **berurutan** (menurut nama berkas) di SQL editor Supabase atau lewat Supabase CLI:
+Skema ada di folder `supabase/migrations/`. Terapkan **berurutan** (menurut nama berkas) lewat Supabase CLI (`npx supabase db push`) atau SQL editor Supabase:
 
 1. `20261124120000_init_schema.sql`
 2. `20261125120000_report_official_fee_and_stats.sql`
 3. `20261126120000_hardening_and_admin.sql`
 4. `20261126130000_grant_service_role.sql`
 5. `20261127120000_login_rate_limit_and_active_office.sql`
+6. `20261128120000_malang_raya_and_civil_registry.sql`
+7. `20261129120000_report_quarantine.sql`
+8. `20261129130000_burst_quarantine.sql`
+9. `20261130120000_report_progress_view.sql`
 
-Akses data hanya lewat server (hak tabel dan fungsi hanya untuk `service_role`), alasannya ada di `docs/decisions/0001-akses-data-lewat-server.md`.
+Akses data hanya lewat server (hak tabel dan fungsi hanya untuk `service_role`). Alasannya ada di [`docs/decisions/0001-akses-data-lewat-server.md`](docs/decisions/0001-akses-data-lewat-server.md).
 
 Langkah membuat akun admin, mematikan pendaftaran publik, dan menyiapkan Turnstile ada di [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
@@ -200,6 +235,7 @@ Langkah membuat akun admin, mematikan pendaftaran publik, dan menyiapkan Turnsti
 npm run verify:quick   # format, pemindai rahasia, typecheck, lint, tes
 npm run verify         # semua di atas ditambah production build
 npm run format         # merapikan kode dengan Prettier (menulis ulang berkas)
+npm run check:links    # memeriksa tautan kanal pengaduan dan sumber (butuh internet)
 npm run audit:deps     # audit dependensi (butuh internet)
 ```
 
@@ -207,9 +243,9 @@ Perintah lain: `npm run test` (hanya tes), `npm run lint`, `npm run typecheck`, 
 
 ## Deploy
 
-Deploy utama berjalan otomatis lewat **GitHub Actions** (`.github/workflows/deploy.yml`): setiap push ke cabang `main` menjalankan pemeriksaan, lalu build dan deploy ke Cloudflare Workers. Token Cloudflare dibaca dari GitHub Secrets, tidak pernah ditulis di repositori.
+Deploy berjalan otomatis lewat **GitHub Actions** (`.github/workflows/deploy.yml`): setiap push ke cabang `main` menjalankan pemeriksaan, lalu build dan deploy ke Cloudflare Workers. Token Cloudflare dibaca dari GitHub Secrets dan tidak pernah ditulis di repositori.
 
-Langkah pertama kali (secrets, Turnstile, domain) ada di [`docs/OPERATIONS.md`](docs/OPERATIONS.md). Perintah `npm run deploy` hanya cadangan manual.
+Langkah pertama kali (secrets, Turnstile, domain) ada di [`docs/OPERATIONS.md`](docs/OPERATIONS.md). Perintah `npm run deploy` adalah jalur cadangan manual.
 
 ## Struktur folder
 
@@ -217,44 +253,40 @@ Langkah pertama kali (secrets, Turnstile, domain) ada di [`docs/OPERATIONS.md`](
 src/
   app/            Halaman dan aksi server (beranda, layanan, lapor, indeks, admin)
   components/     Komponen tampilan (home, layout, app, admin, reports, ui)
-  config/         Pengaturan situs dan navigasi
-  content/        Data layanan resmi dan isi FAQ
-  lib/            Logika: laporan, statistik, admin, keamanan, Supabase
+  config/         Pengaturan situs, navigasi, aset, dan penanda data contoh
+  content/        Data layanan resmi, kanal pengaduan, dan isi FAQ
+  lib/            Logika: laporan, statistik, layanan, admin, keamanan, Supabase
 supabase/
-  migrations/     Skema basis data (jalankan berurutan)
-docs/             PRD, checklist fitur, keamanan, operasional, performa, QA
-scripts/          Skrip verifikasi dan pemindai rahasia
+  migrations/     Skema basis data (terapkan berurutan)
+docs/             PRD, daftar fitur, keamanan, operasional, desain, performa, uji manual
+scripts/          Skrip verifikasi, pemindai rahasia, pemeriksa tautan, data contoh
+public/           Logo dan ilustrasi (WebP)
 ```
-
-## Keamanan
-
-Ringkasan, rincian lengkap di [`docs/SECURITY.md`](docs/SECURITY.md):
-
-- Kunci rahasia hanya ada di sisi server dan GitHub Secrets.
-- Semua masukan divalidasi di server, tidak hanya di browser.
-- Pembatas laju untuk laporan dan untuk masuk admin, dengan hash bergaram.
-- Cookie sesi admin HttpOnly, berumur satu jam, dan dibatasi ke `/admin`.
-- Header keamanan (CSP, HSTS, pembatas bingkai) dan `no-store` untuk halaman admin.
-- Admin masuk dengan email dan kata sandi. Verifikasi dua langkah sengaja tidak dipakai, jadi gunakan kata sandi yang panjang dan unik.
-
-Ada penemuan celah keamanan? Mohon kabari tim lewat kanal resmi tim dan jangan dipublikasikan dulu.
 
 ## Dokumentasi lain
 
-| Dokumen                                                  | Isi                                           |
-| -------------------------------------------------------- | --------------------------------------------- |
-| [`docs/PRD.md`](docs/PRD.md)                             | Tujuan, ruang lingkup, dan kebutuhan          |
-| [`docs/FEATURE-CHECKLIST.md`](docs/FEATURE-CHECKLIST.md) | Status implementasi dan verifikasi tiap fitur |
-| [`docs/CHANGELOG.md`](docs/CHANGELOG.md)                 | Riwayat perubahan                             |
-| [`docs/SECURITY.md`](docs/SECURITY.md)                   | Model akses dan batas keamanan                |
-| [`docs/OPERATIONS.md`](docs/OPERATIONS.md)               | Menyiapkan Supabase, Turnstile, dan deploy    |
-| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)             | Target dan anggaran performa                  |
-| [`docs/QA-UAT.md`](docs/QA-UAT.md)                       | Daftar uji manual                             |
+| Dokumen                                                  | Isi                                                  |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| [`docs/PRD.md`](docs/PRD.md)                             | Tujuan, ruang lingkup, kebutuhan, dan rumus indeks   |
+| [`docs/FEATURE-CHECKLIST.md`](docs/FEATURE-CHECKLIST.md) | Daftar fitur beserta berkas dan tesnya               |
+| [`docs/DESIGN.md`](docs/DESIGN.md)                       | Token desain, aturan tata letak, dan kerapian visual |
+| [`docs/SECURITY.md`](docs/SECURITY.md)                   | Model akses, perlindungan, dan batas keamanan        |
+| [`docs/OPERATIONS.md`](docs/OPERATIONS.md)               | Menyiapkan Supabase, Turnstile, admin, dan deploy    |
+| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)             | Teknik kinerja, anggaran aset, dan cara mengukur     |
+| [`docs/QA-UAT.md`](docs/QA-UAT.md)                       | Daftar uji manual di browser                         |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md)                 | Riwayat perubahan                                    |
 
-## Status dan batasan
+## Penggunaan AI
 
-- Proyek ini dalam pengembangan untuk lomba. Status tiap fitur (sudah dibuat, sudah diuji) dicatat jujur di `docs/FEATURE-CHECKLIST.md`.
-- Data ketentuan resmi perlu dicek ulang ke dokumen aslinya sebelum dipublikasikan.
-- Rumus Indeks Kejernihan masih usulan dan belum disepakati (lihat `docs/PRD.md`).
-- Laporan sengaja palsu tidak bisa dicegah sepenuhnya secara teknis. Batas minimal laporan per kelompok dan moderasi admin mengurangi dampaknya.
-- Lisensi belum ditentukan.
+Tim memakai AI sebagai alat bantu menulis dan meninjau kode, sesuai ketentuan lomba. Tim bertanggung jawab atas keamanan data pengguna, memahami bagian karya yang dibantu AI, dan dapat menunjukkan serta menjelaskan kode sumber saat verifikasi. Ilustrasi dibuat dengan prompt Gemini (lihat [`public/images/README.md`](public/images/README.md)).
+
+## Batasan desain
+
+- Laporan warga adalah **pengalaman**, bukan hasil pemeriksaan resmi. Indeks tidak menuduh individu dan tidak menggantikan proses pengaduan ke instansi.
+- Laporan yang sengaja palsu tidak bisa dicegah sepenuhnya secara teknis karena laporan bersifat anonim. Dampaknya dikecilkan lewat batas minimal laporan, nilai tengah, pembatas per jaringan, Turnstile, penahanan angka tidak wajar, dan moderasi admin.
+- Ketentuan layanan diringkas dari sumber publik pada tanggal tinjau yang tertera di tiap halaman. Untuk keputusan penting, warga diarahkan memeriksa ke instansi terkait.
+- Servilens tidak meneruskan laporan ke instansi. Aplikasi hanya menunjukkan kanal pengaduan resmi.
+
+## Hak cipta
+
+Hak cipta 2026 Tim Pemula Coding. Seluruh hak dilindungi. Kode sumber dibuka untuk keperluan penjurian Techcomfest 2027.

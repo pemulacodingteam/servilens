@@ -29,7 +29,7 @@ Deploy berjalan lewat GitHub Actions (`.github/workflows/deploy.yml`): setiap pu
 5. **Turnstile**: dashboard Cloudflare, Turnstile, Add widget. Isi hostname alamat dari langkah 4, mode Managed. Salin site key dan secret key.
 6. **Secrets di Worker**: Workers & Pages, servilens, Settings, Variables and Secrets, tambah dengan tipe **Secret** (bukan Variable; Variable yang tidak ada di `wrangler.jsonc` bisa hilang saat deploy dan nilainya terlihat jelas di dashboard): `SUPABASE_SECRET_KEY`, `TURNSTILE_SECRET_KEY`, `RATE_LIMIT_SALT` (garam baru, jangan pakai yang lokal).
 7. **Variabel publik**: (a) tambahkan di blok `vars` pada `wrangler.jsonc`: `NEXT_PUBLIC_SITE_URL` (alamat dari langkah 4) dan `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Variabel yang diisi lewat dashboard akan ditimpa oleh `wrangler.jsonc` saat deploy, jadi nilai publik cukup ditulis di file. (b) Tambahkan juga `NEXT_PUBLIC_SITE_URL` sebagai **Variable** (bukan Secret) di GitHub: repo, Settings, Secrets and variables, Actions, tab Variables, supaya halaman statis memakai alamat yang benar saat build. Lalu push lagi.
-8. **Uji produksi**: ikuti bagian "Uji produksi" di `docs/QA-UAT.md`. Hapus laporan percobaan yang tidak diperlukan (Tolak di panel admin) sebelum tautan dikumpulkan. Data contoh untuk penjurian boleh tetap ada selama berlabel (lihat "Data contoh untuk penjurian" di bawah).
+8. **Uji produksi**: ikuti bagian "Uji produksi" di `docs/QA-UAT.md`. Tolak laporan percobaan di panel admin supaya tidak masuk hitungan. Data contoh untuk penjurian boleh tetap ada selama berlabel (lihat "Data contoh untuk penjurian" di bawah).
 
 Tanpa Turnstile (langkah 5 sampai 7), form laporan di produksi sengaja menolak semua kiriman.
 
@@ -59,7 +59,7 @@ Daftar yang tidak bisa dikerjakan dari kode (rinciannya di `docs/SECURITY.md`):
 
 1. Cloudflare: aktifkan WAF, Bot Fight Mode, dan aturan rate limiting untuk `/admin/masuk` dan `/lapor`. Pasang notifikasi (error Worker, sertifikat) ke email yang dipantau.
 2. GitHub: aktifkan Dependabot alerts dan security updates, dan pastikan PR Dependabot dibaca tiap minggu. Akun GitHub, Cloudflare, dan Supabase memakai MFA.
-3. Backup: jalankan `npx supabase db dump -f cadangan.sql` berkala dan simpan di tempat terpisah. Uji pulihkan ke proyek Supabase kosong sebelum final, karena cadangan yang belum pernah dipulihkan belum terbukti.
+3. Backup: jalankan `npx supabase db dump -f cadangan.sql` berkala dan simpan di tempat terpisah. Uji pulihkan ke proyek Supabase kosong secara berkala, karena cadangan yang belum pernah dipulihkan belum terbukti.
 4. Rotasi rahasia: buat kunci baru di Supabase atau Turnstile, ubah Secret di Worker, lalu cabut yang lama. Mengganti `RATE_LIMIT_SALT` mereset semua kuota.
 5. Saat ada insiden: matikan akses lebih dulu (cabut baris `admin_users` atau putar kunci), simpan log Workers Logs, perbaiki, lalu catat di `docs/CHANGELOG.md`.
 

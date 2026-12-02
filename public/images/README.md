@@ -15,7 +15,7 @@ Dibuat dengan prompt Gemini. Stiker dan ikon layanan awalnya berlatar hijau `#00
 | `service-surat-pindah.webp`     | 512 x 512, transparan | Kartu dan header layanan |
 | `sticker-01-lens.webp`          | 512 x 512, transparan | FAQ                      |
 | `sticker-02-droplet.webp`       | 512 x 512, transparan | "Cara kerja" langkah 3   |
-| `sticker-03-grid-symbol.webp`   | 512 x 512, transparan | Belum dipasang           |
+| `sticker-03-grid-symbol.webp`   | 512 x 512, transparan | Cadangan, tidak dipasang |
 | `sticker-04-document.webp`      | 512 x 512, transparan | "Cara kerja" langkah 1   |
 | `sticker-05-coin.webp`          | 512 x 512, transparan | "Cara kerja" langkah 2   |
 | `sticker-06-scale.webp`         | 512 x 512, transparan | Footer                   |

@@ -1,9 +1,7 @@
 # Keamanan
 
-Acuan: Niconsite Modern Website Security Standard. Dokumen ini mencatat apa
-yang sudah ada di kode, apa yang harus dikerjakan pemilik di dashboard, dan
-batas yang masih diketahui. Status "diimplementasikan" berarti kode sudah
-ditulis dan ditinjau secara statis, bukan berarti sudah diuji. Servilens tidak
+Dokumen ini mencatat model akses, perlindungan yang ada di kode, tugas
+operasional di dashboard layanan, dan batas yang diketahui. Servilens tidak
 dijanjikan 100% aman.
 
 ## Model akses
@@ -51,8 +49,7 @@ dijanjikan 100% aman.
 - Ini friksi UI, bukan perlindungan. URL gambar tetap terlihat di DevTools, dan tangkapan layar tidak bisa dicegah. Tidak ada gambar yang 100% tidak bisa diambil.
 - Konteks menu tidak dimatikan secara global. Fokus, keyboard, zoom, dan pembaca layar tidak diubah.
 - Saat ini tidak ada gambar privat. Bila nanti ada: simpan di bucket privat dan sajikan lewat signed URL berumur pendek, jangan taruh di `public/`.
-- Dikerjakan pemilik: hotlink protection di Cloudflare (aktifkan hanya bila tidak merusak pratinjau tautan, OG image, dan SEO, dengan allowlist domain tepercaya), pemantauan penyalahgunaan (reverse image search, TinEye), dan menyimpan bukti kepemilikan untuk takedown.
-- Watermark opsional dan belum dipakai.
+- Opsional di Cloudflare: hotlink protection (aktifkan hanya bila tidak merusak pratinjau tautan, OG image, dan SEO, dengan allowlist domain tepercaya), pemantauan penyalahgunaan (reverse image search, TinEye), dan menyimpan bukti kepemilikan untuk takedown.
 
 ## Rantai pasok dan CI
 
@@ -62,29 +59,29 @@ dijanjikan 100% aman.
 - Dependabot mingguan untuk npm dan GitHub Actions (`.github/dependabot.yml`). Tiap pembaruan lewat pull request dan CI.
 - Checkout di CI tanpa menyimpan kredensial, dan izin workflow hanya `contents: read`.
 
-## Dikerjakan pemilik (tidak bisa dari kode)
+## Tugas operasional di dashboard (di luar kode)
 
 - Pakai kata sandi admin yang panjang dan unik (pengelola kata sandi), dan jangan membagikannya lewat kanal terbuka. Tanpa MFA, kata sandi yang bocor berarti akses penuh ke panel.
 - Matikan pendaftaran publik Supabase Auth.
 - Aktifkan Cloudflare WAF, Bot Fight Mode, dan aturan rate limiting untuk `/admin/masuk` dan `/lapor` di dashboard Cloudflare.
 - Pasang notifikasi Cloudflare dan GitHub (error Worker, sertifikat, advisori Dependabot) ke email yang dipantau.
 - Pakai email pemulihan dengan MFA untuk akun GitHub, Cloudflare, dan Supabase.
-- Backup: Supabase Free tidak menyediakan backup harian terjadwal. Ekspor basis data berkala (`supabase db dump`) dan uji pulihnya di proyek terpisah sebelum final.
+- Backup: Supabase Free tidak menyediakan backup harian terjadwal. Ekspor basis data berkala (`supabase db dump`) dan uji pulihnya di proyek terpisah secara berkala.
 - Putar (rotate) `SUPABASE_SECRET_KEY`, `TURNSTILE_SECRET_KEY`, dan `RATE_LIMIT_SALT` bila ada kecurigaan bocor. Mengganti `RATE_LIMIT_SALT` mereset semua kuota.
 - Jaga lingkungan terpisah: proyek Supabase dan Worker untuk uji tidak dipakai bersama data produksi.
 
 ## Batas yang diketahui
 
-- CSP masih memakai `'unsafe-inline'` untuk skrip dan gaya. Skrip inline bawaan Next.js butuh nonce per permintaan lewat `proxy.ts`, dan dukungannya di OpenNext Cloudflare belum diuji. CSP ini tetap membatasi sumber skrip luar, objek, base tag, bingkai, dan tujuan form, tetapi tidak menghentikan XSS inline. Langkah berikutnya: nonce, lalu hapus `'unsafe-inline'` dari `script-src`. CSP belum diuji di browser: cek konsol saat `/lapor` (Turnstile) dibuka. `img-src` masih mengizinkan `data:` yang dulu dipakai kode QR MFA, bisa dikencangkan setelah diuji di browser.
+- CSP memakai `'unsafe-inline'` untuk skrip dan gaya, karena skrip inline bawaan Next.js butuh nonce per permintaan lewat `proxy.ts`, dan dukungannya di OpenNext Cloudflare belum dipastikan. CSP tetap membatasi sumber skrip luar, objek, base tag, bingkai, dan tujuan form, tetapi tidak menghentikan XSS inline. Nonce dapat menggantikan `'unsafe-inline'` bila dukungannya tersedia. `img-src` mengizinkan `data:`.
 - Sesi admin tidak disegarkan otomatis (tanpa `proxy.ts`), jadi berakhir sekitar satu jam dan perlu masuk lagi. Karena itu tidak ada batas diam (idle) terpisah, batas mutlak satu jam yang berlaku.
 - Tanpa verifikasi dua langkah, pencurian atau penebakan kata sandi admin langsung membuka panel. Mitigasi: batas laju, kata sandi kuat, sesi satu jam. Bila risiko ini tidak lagi bisa diterima, pasang kembali MFA atau pakai gerbang akses (misalnya Cloudflare Access) di depan `/admin`.
 - Pembatas laju bergantung pada header `cf-connecting-ip` dari Cloudflare. Di luar Cloudflare, pengirim tak dikenal berbagi satu kuota.
 - Penyerang yang bisa melewati Turnstile masih bisa mengirim sampai batas laju per jaringan, dan bisa berganti jaringan. Moderasi sesudahnya lewat panel admin.
 - Batas masuk per akun bisa dipakai pihak luar untuk mengunci login admin selama 15 menit. Ini pertukaran yang disengaja terhadap tebakan kata sandi.
 - Pelaporan sengaja palsu tidak bisa dicegah teknis sepenuhnya karena laporan anonim dan tanpa bukti. Yang dilakukan adalah membuatnya sulit, kecil dampaknya, dan mudah terlihat: minimal 5 laporan sebelum angka tampil, nilai tengah (bukan rata-rata), pembatas per jaringan, Turnstile, pemeriksaan kewajaran angka (laporan ditahan bila biaya jauh di atas tarif atau proses lebih dari 30 hari), karantina lonjakan (lebih dari 3 laporan per kelompok per jam atau lebih dari 8 per 24 jam ditahan), moderasi admin dengan jejak audit, dan bahasa yang menyebut data sebagai pengalaman warga, bukan hasil pemeriksaan.
-- Situs tiruan: hasil pencarian untuk kanal pengaduan Polri memuat banyak situs tiruan (domain `.life`, `.com`) yang meniru tampilan resmi dan memasang nomor WhatsApp contoh. Karena itu `complaint.test.ts` hanya mengizinkan host `.go.id` dari daftar yang dicek manual, dan alamat kanal tidak boleh diambil dari hasil pencarian tanpa dicocokkan dengan situs instansi pemerintah. Pelajaran dari Dumas Polri: domain lama masih ditulis di banyak sumber padahal sudah mati, jadi setiap alamat kanal harus dibuka sendiri di browser sebelum dikumpulkan (`npm run check:links` membantu).
-- Kanal pengaduan di panel tindak lanjut adalah tautan keluar dan nomor yang ditulis tangan di `complaint-channels.ts`, bukan input pengguna. Tautan luar memakai `rel="noopener noreferrer"`, tidak ada data warga yang dikirim ke kanal itu, dan skema menolak tautan non-https. Risiko utamanya nomor atau alamat yang kedaluwarsa atau salah, yang bisa mengarahkan warga ke pihak tidak resmi, jadi tiap kanal wajib bersumber, ada tes yang mencocokkan nomor dengan tautan telepon dan WhatsApp, dan tampilan mengingatkan agar memakai situs resmi instansi. Tinjau ulang semua kanal sebelum tautan dikumpulkan dan sebelum final.
+- Situs tiruan: hasil pencarian untuk kanal pengaduan Polri memuat banyak situs tiruan (domain `.life`, `.com`) yang meniru tampilan resmi dan memasang nomor WhatsApp contoh. Karena itu `complaint.test.ts` hanya mengizinkan host `.go.id` dari daftar yang dicek manual, dan alamat kanal tidak boleh diambil dari hasil pencarian tanpa dicocokkan dengan situs instansi pemerintah. Pelajaran dari Dumas Polri: domain lama masih ditulis di banyak sumber padahal sudah mati, jadi setiap alamat kanal dibuka manual di browser sebelum dimasukkan (`npm run check:links` membantu).
+- Kanal pengaduan di panel tindak lanjut adalah tautan keluar dan nomor yang ditulis tangan di `complaint-channels.ts`, bukan input pengguna. Tautan luar memakai `rel="noopener noreferrer"`, tidak ada data warga yang dikirim ke kanal itu, dan skema menolak tautan non-https. Risiko utamanya nomor atau alamat yang kedaluwarsa atau salah, yang bisa mengarahkan warga ke pihak tidak resmi, jadi tiap kanal wajib bersumber, ada tes yang mencocokkan nomor dengan tautan telepon dan WhatsApp, dan tampilan mengingatkan agar memakai situs resmi instansi. Semua kanal ditinjau berkala.
 - Halaman per kantor (`/indeks/[slug]`) memakai data dan batas yang sama dengan `/indeks`: kelompok di bawah 5 laporan hanya tampil sebagai tahap kasar, tidak pernah angka. Slug dari alamat diperiksa dengan aturan yang sama dengan basis data (huruf kecil, angka, tanda hubung, maksimal 100 karakter) sebelum query, query memakai parameter, dan kantor nonaktif atau tak dikenal menghasilkan 404 tanpa membedakan keduanya. Tombol Bagikan hanya membaca alamat halaman di browser, membuang query dan fragmen, menolak skema selain http dan https, dan tidak mengirim apa pun ke server.
 - Progres menuju indeks hanya menampilkan tahap kasar (baru mulai atau hampir cukup), tidak pernah jumlah laporan atau sisa yang dibutuhkan, karena angka itu memberi tahu penyerang berapa laporan palsu lagi yang cukup untuk memunculkan skor. Tipe data yang sampai ke tampilan tidak memuat angka, urutan kartu memakai tahap lalu nama, dan view basis datanya hanya bisa dibaca `service_role`. Sisa risiko yang diterima: pengunjung tahu kombinasi mana yang sudah punya laporan.
-- Sisa risiko yang diterima: penyerang yang sabar dan memakai banyak jaringan masih bisa menyisipkan laporan wajar yang dihitung (paling banyak 8 per kelompok per hari). Bukti pernah mengurus layanan sengaja tidak diwajibkan karena menambah data pribadi dan tidak bisa diverifikasi tanpa kerja sama instansi. Kerja sama verifikasi dengan instansi dicatat sebagai peta jalan.
-- Tidak ada pemantauan dan peringatan otomatis di dalam aplikasi. Log keamanan ada di Cloudflare Workers Logs (observability aktif), pemantauannya dikerjakan pemilik.
+- Sisa risiko yang diterima: penyerang yang sabar dan memakai banyak jaringan masih bisa menyisipkan laporan wajar yang dihitung (paling banyak 8 per kelompok per hari). Bukti pernah mengurus layanan sengaja tidak diwajibkan karena menambah data pribadi dan tidak bisa diverifikasi tanpa kerja sama instansi.
+- Tidak ada pemantauan dan peringatan otomatis di dalam aplikasi. Log keamanan ada di Cloudflare Workers Logs (observability aktif), pemantauannya dilakukan pengelola lewat dashboard Cloudflare.

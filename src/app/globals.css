@@ -26,7 +26,7 @@
   --color-ice: #f3f9fe;
 
   /* Teks sekunder di latar terang dan gelap, serta warna umpan balik. Dipakai
-     lewat nama, bukan hex di komponen (Niconsite: token, bukan nilai acak). */
+     lewat nama, bukan hex di komponen (token, bukan nilai acak). */
   --color-ink-subtle: #52525b;
   --color-ink-faint: #62626b;
   --color-on-dark: #a1a1aa;
@@ -57,7 +57,7 @@
   --radius-control: 0.25rem;
   --radius-card: 0.625rem;
 
-  /* Radius area aplikasi (Niconsite: 8px untuk kontrol, 12px untuk kartu).
+  /* Radius area aplikasi (8px untuk kontrol, 12px untuk kartu).
      Landing page tetap memakai radius-control dan radius-card di atas. */
   --radius-field: 0.5rem;
   --radius-panel: 0.75rem;
@@ -253,15 +253,16 @@
   }
 }
 
-/* Gerak masuk. Hanya transform dan opacity. Preferensi "kurangi gerak" ditangani
-   aturan global di @layer base (durasi dibuat hampir nol, hasil akhir tetap). */
+/* Gerak masuk halaman aplikasi. Hanya transform, tanpa opacity awal 0: judul
+   (kandidat LCP) dan teks halaman terlihat sejak cat pertama, jadi FCP dan LCP
+   tidak bergantung pada animasi yang bisa tertahan di tab latar belakang atau
+   perangkat yang dibatasi. Preferensi "kurangi gerak" ditangani aturan global
+   di @layer base (durasi dibuat hampir nol, hasil akhir tetap). */
 @keyframes rise {
   from {
-    opacity: 0;
     transform: translate3d(0, 16px, 0);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

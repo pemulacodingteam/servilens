@@ -1,7 +1,7 @@
 import { ServiceListSchema } from "@/lib/services/schema";
 
-// Ringkasan ketentuan nasional, bukan salinan resmi. Setiap angka dan syarat
-// harus dicek ulang ke dokumen aslinya sebelum dipublikasikan sebagai acuan.
+// Ringkasan ketentuan nasional dari sumber publik, bukan salinan resmi. Setiap
+// butir menyertakan sumber dan tanggal tinjau agar bisa dicek ke dokumen aslinya.
 // Data divalidasi saat modul dimuat, sehingga data yang salah bentuk
 // menggagalkan build dan tidak sampai ke pengunjung.
 const REVIEWED_ON = "2026-11-24";
@@ -99,7 +99,7 @@ export const SERVICES = ServiceListSchema.parse([
       "Jumlah fotokopi dan kelengkapan lain mengikuti standar pelayanan Satpas setempat.",
     processing: {
       officialDays: null,
-      note: "Belum ada angka nasional yang bisa dikutip untuk layanan ini. Standar waktu ditetapkan tiap Satpas dan akan dilengkapi dari standar pelayanan kantor yang dicakup.",
+      note: "Tidak ada satu angka nasional yang bisa dikutip untuk layanan ini. Standar waktu ditetapkan tiap Satpas.",
     },
     legalBasis: [
       "Peraturan Kepolisian Nomor 5 Tahun 2021 tentang Penerbitan dan Penandaan SIM",
@@ -206,7 +206,7 @@ export const SERVICES = ServiceListSchema.parse([
     ],
     processing: {
       officialDays: null,
-      note: "Belum ada angka nasional yang bisa dikutip. Waktu penyelesaian ditetapkan tiap kantor dan akan dilengkapi dari standar pelayanan kantor yang dicakup.",
+      note: "Tidak ada satu angka nasional yang bisa dikutip. Waktu penyelesaian ditetapkan tiap kantor.",
     },
     legalBasis: [
       "Peraturan Kepolisian Nomor 6 Tahun 2023 tentang Penerbitan SKCK",

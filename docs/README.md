@@ -1,16 +1,17 @@
 # Dokumentasi Servilens
 
-Urutan baca: `PRD.md`, lalu `FEATURE-CHECKLIST.md`, lalu `CHANGELOG.md`.
+Urutan baca: `PRD.md`, lalu `FEATURE-CHECKLIST.md`, lalu `SECURITY.md`.
 
-| Dokumen                | Isi                                                           |
-| ---------------------- | ------------------------------------------------------------- |
-| `PRD.md`               | Tujuan, ruang lingkup, kebutuhan, dan peta langkah pengerjaan |
-| `FEATURE-CHECKLIST.md` | Status implementasi dan verifikasi tiap fitur                 |
-| `CHANGELOG.md`         | Perubahan yang bermakna per langkah                           |
-| `SECURITY.md`          | Model akses dan batas keamanan                                |
-| `OPERATIONS.md`        | Menyiapkan Supabase dan Turnstile                             |
-| `DESIGN.md`            | Token desain, aturan tata letak, dan batas kerapian visual    |
-| `PERFORMANCE.md`       | Target Core Web Vitals, anggaran, dan cara mengukur           |
+| Dokumen                | Isi                                                  |
+| ---------------------- | ---------------------------------------------------- |
+| `PRD.md`               | Tujuan, ruang lingkup, kebutuhan, dan rumus indeks   |
+| `FEATURE-CHECKLIST.md` | Daftar fitur beserta letak kode dan tesnya           |
+| `SECURITY.md`          | Model akses, perlindungan, dan batas keamanan        |
+| `OPERATIONS.md`        | Menyiapkan Supabase, Turnstile, admin, dan deploy    |
+| `DESIGN.md`            | Token desain, aturan tata letak, dan kerapian visual |
+| `PERFORMANCE.md`       | Teknik kinerja, anggaran aset, dan cara mengukur     |
+| `QA-UAT.md`            | Daftar uji manual di browser                         |
+| `CHANGELOG.md`         | Riwayat perubahan per tahap                          |
+| `decisions/`           | Catatan keputusan arsitektur                         |
 
-Aturan pembaruan: dokumen diperbarui bersama kodenya. Status verifikasi baru
-berubah setelah pemilik proyek menjalankan pemeriksaan dan melaporkan hasilnya.
+Aturan pembaruan: dokumen diperbarui bersama kodenya.

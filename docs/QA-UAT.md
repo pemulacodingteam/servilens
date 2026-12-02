@@ -1,6 +1,6 @@
 # Daftar uji manual UI/UX
 
-Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
+Daftar uji manual yang dijalankan di browser sungguhan. Tiap baris berisi aksi dan hasil yang diharapkan.
 
 | Aksi                                               | Hasil yang diharapkan                                                           |
 | -------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -43,83 +43,83 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 
 ## Cek biaya instan
 
-| Aksi                                                                         | Hasil yang diharapkan                                                                             |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Buka `/layanan/perpanjangan-sim`, pilih SIM A, ketik `150000`                | Kotak kuning: lebih tinggi Rp70.000, daftar biaya di luar tarif muncul, ada tautan ke `/lapor`      |
-| Ubah angka jadi `80.000`                                                     | Kotak hijau: tidak lebih dari tarif resmi. Hasil berubah tanpa menekan tombol                     |
-| Ketik angka tanpa memilih keperluan                                          | Muncul petunjuk pilih keperluan dulu, belum ada hasil                                             |
-| Ketik `abc` atau `80,000`                                                    | Pesan galat merah kecil, kolom bertanda tidak valid                                               |
-| Kosongkan kolom                                                              | Hasil hilang, tidak ada loncatan tata letak yang mengganggu                                       |
-| Buka `/layanan/ktp-el`, ketik `5000`                                         | Teks menyebut layanan ini tidak dipungut biaya menurut sumber di halaman                          |
-| Buka di 320 px dan 1280 px                                                   | Tidak ada geser samping. Dua kolom di desktop, satu kolom di HP                                   |
-| Ketuk kolom dari iPhone                                                      | Halaman tidak membesar sendiri                                                                    |
-| Tab dengan keyboard lalu nyalakan pembaca layar                              | Fokus terlihat, hasil dibacakan saat berubah                                                      |
-| Buka DevTools, tab Network, ketik angka                                      | Tidak ada permintaan jaringan baru saat mengetik                                                  |
+| Aksi                                                          | Hasil yang diharapkan                                                                          |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Buka `/layanan/perpanjangan-sim`, pilih SIM A, ketik `150000` | Kotak kuning: lebih tinggi Rp70.000, daftar biaya di luar tarif muncul, ada tautan ke `/lapor` |
+| Ubah angka jadi `80.000`                                      | Kotak hijau: tidak lebih dari tarif resmi. Hasil berubah tanpa menekan tombol                  |
+| Ketik angka tanpa memilih keperluan                           | Muncul petunjuk pilih keperluan dulu, belum ada hasil                                          |
+| Ketik `abc` atau `80,000`                                     | Pesan galat merah kecil, kolom bertanda tidak valid                                            |
+| Kosongkan kolom                                               | Hasil hilang, tidak ada loncatan tata letak yang mengganggu                                    |
+| Buka `/layanan/ktp-el`, ketik `5000`                          | Teks menyebut layanan ini tidak dipungut biaya menurut sumber di halaman                       |
+| Buka di 320 px dan 1280 px                                    | Tidak ada geser samping. Dua kolom di desktop, satu kolom di HP                                |
+| Ketuk kolom dari iPhone                                       | Halaman tidak membesar sendiri                                                                 |
+| Tab dengan keyboard lalu nyalakan pembaca layar               | Fokus terlihat, hasil dibacakan saat berubah                                                   |
+| Buka DevTools, tab Network, ketik angka                       | Tidak ada permintaan jaringan baru saat mengetik                                               |
 
 ## Progres menuju indeks
 
-| Aksi                                                                    | Hasil yang diharapkan                                                                        |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Jalankan `db push --remote`, buka `/indeks` saat belum ada laporan      | Halaman kosong yang jujur, tanpa bagian Menuju indeks, tanpa galat                            |
-| Kirim 1 laporan wajar ke satu kantor, layanan, dan keperluan, muat ulang | Bagian Menuju indeks memuat kartu itu dengan label "Baru mulai"                             |
-| Tambah laporan sampai 3 (batas laju dan Turnstile tetap berlaku)         | Label kartu menjadi "Hampir cukup", urutan kartu berdasarkan tahap lalu nama                |
-| Lihat sumber halaman (Ctrl+U) dan cari angka jumlah laporan             | Tidak ada angka jumlah atau sisa laporan di mana pun di HTML                                  |
-| Klik Laporkan pada kartu                                                | Terbuka `/lapor` dengan layanannya sudah terpilih                                            |
-| Tambah laporan sampai 5                                                 | Kartu hilang dari Menuju indeks dan kelompok itu masuk indeks dengan label Data awal         |
-| Kirim laporan yang ditahan (biaya sangat tinggi)                        | Tahap kartu tidak berubah sebelum admin menyetujui                                           |
-| Buat lebih dari 6 kelompok yang sedang terisi                           | Hanya 6 kartu, ada kalimat "Masih ada N layanan lain yang sudah mulai terisi"               |
-| Buka di 320 px dan 1280 px                                              | Satu kolom di HP, dua kolom di layar lebar, nama panjang tidak menabrak, tanpa geser samping |
-| Tab dengan keyboard dan nyalakan pembaca layar                          | Tautan terbaca "Laporkan SKCK di (nama kantor)", segmen bilah dilewati karena dekoratif     |
-| Buka `/indeks` sebelum migrasi diterapkan (lingkungan uji)              | Indeks tetap tampil, bagian progres tidak ada, log memuat `stats.progress_failed`            |
+| Aksi                                                                     | Hasil yang diharapkan                                                                        |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Jalankan `db push --remote`, buka `/indeks` saat belum ada laporan       | Halaman kosong yang jujur, tanpa bagian Menuju indeks, tanpa galat                           |
+| Kirim 1 laporan wajar ke satu kantor, layanan, dan keperluan, muat ulang | Bagian Menuju indeks memuat kartu itu dengan label "Baru mulai"                              |
+| Tambah laporan sampai 3 (batas laju dan Turnstile tetap berlaku)         | Label kartu menjadi "Hampir cukup", urutan kartu berdasarkan tahap lalu nama                 |
+| Lihat sumber halaman (Ctrl+U) dan cari angka jumlah laporan              | Tidak ada angka jumlah atau sisa laporan di mana pun di HTML                                 |
+| Klik Laporkan pada kartu                                                 | Terbuka `/lapor` dengan layanannya sudah terpilih                                            |
+| Tambah laporan sampai 5                                                  | Kartu hilang dari Menuju indeks dan kelompok itu masuk indeks dengan label Data awal         |
+| Kirim laporan yang ditahan (biaya sangat tinggi)                         | Tahap kartu tidak berubah sebelum admin menyetujui                                           |
+| Buat lebih dari 6 kelompok yang sedang terisi                            | Hanya 6 kartu, ada kalimat "Masih ada N layanan lain yang sudah mulai terisi"                |
+| Buka di 320 px dan 1280 px                                               | Satu kolom di HP, dua kolom di layar lebar, nama panjang tidak menabrak, tanpa geser samping |
+| Tab dengan keyboard dan nyalakan pembaca layar                           | Tautan terbaca "Laporkan SKCK di (nama kantor)", segmen bilah dilewati karena dekoratif      |
+| Buka `/indeks` sebelum migrasi diterapkan (lingkungan uji)               | Indeks tetap tampil, bagian progres tidak ada, log memuat `stats.progress_failed`            |
 
 ## Daftar dokumen bisa dicentang dan dicetak
 
-| Aksi                                                                    | Hasil yang diharapkan                                                                         |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Buka `/layanan/perpanjangan-sim`, centang dua dokumen                    | Hitungan berubah "2 dari N dokumen siap", teks dokumen tercentang menjadi lebih pudar         |
-| Muat ulang halaman                                                      | Centang bertahan, tidak ada peringatan hidrasi di konsol                                      |
-| Buka layanan lain                                                       | Daftar layanan itu tidak ikut tercentang                                                      |
-| Klik Kosongkan centang                                                  | Semua centang hilang dan tombolnya ikut hilang                                                |
-| Centang semuanya                                                        | Pesan "Semua dokumen sudah siap" berwarna hijau                                              |
-| Klik Cetak daftar, lihat pratinjau cetak                                | Hanya judul layanan, catatan sumber, dan daftar dokumen (centang ikut tercetak). Tanpa sidebar, bilah atas, panel lain, dan tombol |
-| Pratinjau cetak di HP (ukuran kertas A4)                                | Tidak ada bilah bawah, teks tidak terpotong, tidak ada halaman kosong                         |
-| Nonaktifkan penyimpanan situs di browser lalu centang                    | Centang tetap bekerja selama halaman terbuka, tanpa galat                                     |
-| Tab dengan keyboard lalu tekan Spasi pada kotak                          | Fokus terlihat, spasi mencentang, label bisa diklik di seluruh barisnya (tinggi minimal 44 px) |
-| Pembaca layar                                                           | Kotak dibacakan dengan nama dokumen dan statusnya, hitungan diumumkan saat berubah            |
+| Aksi                                                  | Hasil yang diharapkan                                                                                                              |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Buka `/layanan/perpanjangan-sim`, centang dua dokumen | Hitungan berubah "2 dari N dokumen siap", teks dokumen tercentang menjadi lebih pudar                                              |
+| Muat ulang halaman                                    | Centang bertahan, tidak ada peringatan hidrasi di konsol                                                                           |
+| Buka layanan lain                                     | Daftar layanan itu tidak ikut tercentang                                                                                           |
+| Klik Kosongkan centang                                | Semua centang hilang dan tombolnya ikut hilang                                                                                     |
+| Centang semuanya                                      | Pesan "Semua dokumen sudah siap" berwarna hijau                                                                                    |
+| Klik Cetak daftar, lihat pratinjau cetak              | Hanya judul layanan, catatan sumber, dan daftar dokumen (centang ikut tercetak). Tanpa sidebar, bilah atas, panel lain, dan tombol |
+| Pratinjau cetak di HP (ukuran kertas A4)              | Tidak ada bilah bawah, teks tidak terpotong, tidak ada halaman kosong                                                              |
+| Nonaktifkan penyimpanan situs di browser lalu centang | Centang tetap bekerja selama halaman terbuka, tanpa galat                                                                          |
+| Tab dengan keyboard lalu tekan Spasi pada kotak       | Fokus terlihat, spasi mencentang, label bisa diklik di seluruh barisnya (tinggi minimal 44 px)                                     |
+| Pembaca layar                                         | Kotak dibacakan dengan nama dokumen dan statusnya, hitungan diumumkan saat berubah                                                 |
 
 ## Jalur tindak lanjut resmi
 
-| Aksi                                                                      | Hasil yang diharapkan                                                                           |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Buka `/layanan/perpanjangan-sim`, lihat panel "Kalau diminta lebih dari tarif resmi" | Ada tiga langkah, kartu Dumas Presisi Polri, SP4N-LAPOR!, dan Ombudsman, plus daftar sumber |
-| Buka `/layanan/ktp-el`                                                    | Kartu pertama Halo Dukcapil dan Lapor Kemendagri, bukan Polri                                    |
-| Jalankan `npm run check:links` dari komputer di Indonesia | Tidak ada FAIL. Setiap WARN dibuka manual di browser dan dicatat hasilnya |
-| Klik "Buka situs resmi" pada setiap kartu di setiap layanan               | Situs terbuka di tab baru dan benar milik instansinya (catat bila ada yang mati atau berpindah)  |
-| Klik Telepon dan WhatsApp pada kartu Dukcapil dan Ombudsman               | Aplikasi telepon dan WhatsApp terbuka dengan nomor yang sama dengan yang tertulis                |
-| Cocokkan nomor dengan situs resmi masing-masing lembaga                   | Nomor sama. Bila berbeda, perbarui `complaint-channels.ts` sebelum dikumpulkan                   |
-| Di cek biaya, isi angka di atas tarif resmi lalu klik "Lihat ke mana bisa mengadu" | Halaman menggulir ke panel dan judulnya tidak tertutup bilah atas                       |
-| Buka di 320 px dan 1280 px                                                | Tidak ada geser samping, nama kanal panjang tidak menabrak, tautan bisa diketuk (44 px)          |
-| Pembaca layar                                                             | Tautan luar dibacakan dengan "buka di tab baru", langkah terbaca sebagai daftar bernomor         |
-| Cetak halaman layanan                                                     | Panel tindak lanjut tidak ikut tercetak                                                          |
+| Aksi                                                                                 | Hasil yang diharapkan                                                                           |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Buka `/layanan/perpanjangan-sim`, lihat panel "Kalau diminta lebih dari tarif resmi" | Ada tiga langkah, kartu Dumas Presisi Polri, SP4N-LAPOR!, dan Ombudsman, plus daftar sumber     |
+| Buka `/layanan/ktp-el`                                                               | Kartu pertama Halo Dukcapil dan Lapor Kemendagri, bukan Polri                                   |
+| Jalankan `npm run check:links` dari komputer di Indonesia                            | Tidak ada FAIL. Setiap WARN dibuka manual di browser dan dicatat hasilnya                       |
+| Klik "Buka situs resmi" pada setiap kartu di setiap layanan                          | Situs terbuka di tab baru dan benar milik instansinya (catat bila ada yang mati atau berpindah) |
+| Klik Telepon dan WhatsApp pada kartu Dukcapil dan Ombudsman                          | Aplikasi telepon dan WhatsApp terbuka dengan nomor yang sama dengan yang tertulis               |
+| Cocokkan nomor dengan situs resmi masing-masing lembaga                              | Nomor sama. Bila berbeda, perbarui `complaint-channels.ts`                                      |
+| Di cek biaya, isi angka di atas tarif resmi lalu klik "Lihat ke mana bisa mengadu"   | Halaman menggulir ke panel dan judulnya tidak tertutup bilah atas                               |
+| Buka di 320 px dan 1280 px                                                           | Tidak ada geser samping, nama kanal panjang tidak menabrak, tautan bisa diketuk (44 px)         |
+| Pembaca layar                                                                        | Tautan luar dibacakan dengan "buka di tab baru", langkah terbaca sebagai daftar bernomor        |
+| Cetak halaman layanan                                                                | Panel tindak lanjut tidak ikut tercetak                                                         |
 
 ## Halaman per kantor dan tombol Bagikan
 
-| Aksi                                                                      | Hasil yang diharapkan                                                                         |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Buka `/indeks` saat ada kantor dengan indeks, klik "Buka halaman kantor"  | Terbuka `/indeks/<slug>` dengan judul kantor, kota, dan kartu indeks yang sama                |
-| Buka `/indeks/<slug>` kantor yang belum punya indeks                      | Panel "Belum ada indeks untuk kantor ini", tanpa angka, dan tahap Menuju indeks bila ada      |
-| Buka `/indeks/slug-ngawur`, `/indeks/ABC`, dan `/indeks/a%2Fb`           | Halaman 404, tidak ada galat server                                                           |
-| Nonaktifkan satu kantor di basis data lalu buka slug-nya (lingkungan uji) | 404, dan kantor itu tidak muncul di `/indeks`                                                 |
-| Klik Bagikan di HP (Chrome Android atau Safari iOS)                       | Menu bagikan bawaan terbuka dengan judul, teks, dan tautan bersih (tanpa query atau fragmen)  |
-| Batalkan menu bagikan                                                     | Tidak ada pesan galat                                                                         |
-| Klik Bagikan di desktop tanpa menu bagikan                                | Muncul "Tautan disalin", tempel di kolom lain menghasilkan alamat halaman itu                 |
-| Buka lewat `http` biasa non-localhost dan klik Bagikan                    | Pesan "Tidak bisa menyalin otomatis" bila papan klip diblokir, tombol tetap berfungsi         |
-| Tombol kembali di bilah atas dari halaman kantor                          | Kembali ke `/indeks`                                                                          |
-| Lihat sumber halaman kantor (Ctrl+U), cari angka jumlah laporan kelompok di bawah batas | Tidak ada angka jumlah atau sisa laporan untuk kelompok yang belum penuh           |
-| Buka di 320 px dan 1280 px                                                | Tidak ada geser samping, nama kantor panjang tidak menabrak                                   |
-| Pembaca layar pada kartu di `/indeks`                                     | Tautan terbaca "Buka halaman kantor (nama kantor)"                                            |
+| Aksi                                                                                    | Hasil yang diharapkan                                                                        |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Buka `/indeks` saat ada kantor dengan indeks, klik "Buka halaman kantor"                | Terbuka `/indeks/<slug>` dengan judul kantor, kota, dan kartu indeks yang sama               |
+| Buka `/indeks/<slug>` kantor yang belum punya indeks                                    | Panel "Belum ada indeks untuk kantor ini", tanpa angka, dan tahap Menuju indeks bila ada     |
+| Buka `/indeks/slug-ngawur`, `/indeks/ABC`, dan `/indeks/a%2Fb`                          | Halaman 404, tidak ada galat server                                                          |
+| Nonaktifkan satu kantor di basis data lalu buka slug-nya (lingkungan uji)               | 404, dan kantor itu tidak muncul di `/indeks`                                                |
+| Klik Bagikan di HP (Chrome Android atau Safari iOS)                                     | Menu bagikan bawaan terbuka dengan judul, teks, dan tautan bersih (tanpa query atau fragmen) |
+| Batalkan menu bagikan                                                                   | Tidak ada pesan galat                                                                        |
+| Klik Bagikan di desktop tanpa menu bagikan                                              | Muncul "Tautan disalin", tempel di kolom lain menghasilkan alamat halaman itu                |
+| Buka lewat `http` biasa non-localhost dan klik Bagikan                                  | Pesan "Tidak bisa menyalin otomatis" bila papan klip diblokir, tombol tetap berfungsi        |
+| Tombol kembali di bilah atas dari halaman kantor                                        | Kembali ke `/indeks`                                                                         |
+| Lihat sumber halaman kantor (Ctrl+U), cari angka jumlah laporan kelompok di bawah batas | Tidak ada angka jumlah atau sisa laporan untuk kelompok yang belum penuh                     |
+| Buka di 320 px dan 1280 px                                                              | Tidak ada geser samping, nama kantor panjang tidak menabrak                                  |
+| Pembaca layar pada kartu di `/indeks`                                                   | Tautan terbaca "Buka halaman kantor (nama kantor)"                                           |
 
-## Dashboard HP (standar Niconsite)
+## Dashboard HP
 
 | Aksi                                                                                | Hasil yang diharapkan                                                                                             |
 | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -223,7 +223,7 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 | Kirim 11 laporan dari satu jaringan dalam satu jam                    | Laporan ke-11 ditolak dengan pesan "Terlalu banyak laporan"                                                                                                                                                        |
 | Buka `/robots.txt`                                                    | Memuat `Disallow: /admin`                                                                                                                                                                                          |
 
-## Keamanan (setelah keenam migrasi dijalankan)
+## Keamanan (setelah semua migrasi diterapkan)
 
 | Aksi                                                                       | Hasil yang diharapkan                                                                   |
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -286,17 +286,17 @@ Dijalankan pemilik proyek di browser sungguhan. Status awal: NOT RUN.
 
 ## Uji produksi (setelah deploy)
 
-| Aksi                                                                                        | Hasil yang diharapkan                                                                                                                 |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Buka alamat workers.dev di jendela penyamaran                                               | Beranda tampil, font dan logo benar, tidak ada galat di konsol                                                                        |
-| Buka `/layanan`, `/layanan/skck`, `/indeks`                                                 | Semua terbuka. `/indeks` menampilkan keadaan kosong yang jujur                                                                        |
-| Buka `/lapor`, selesaikan Turnstile, kirim satu laporan                                     | Muncul konfirmasi, laporan terlihat di `/admin`                                                                                       |
-| Kirim laporan lagi tanpa menyelesaikan Turnstile                                            | Ditolak dengan pesan verifikasi                                                                                                       |
-| Buka `/admin` tanpa masuk                                                                   | Diarahkan ke `/admin/masuk`                                                                                                           |
-| Masuk admin, Tolak lalu Pulihkan                                                            | Status berubah, `/admin/riwayat` bertambah                                                                                            |
-| Buka `/robots.txt` dan `/sitemap.xml`                                                       | Ada, memuat alamat produksi (bukan localhost)                                                                                         |
-| Lihat header respons (DevTools, Network)                                                    | Ada `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`. `/admin` ber-`Cache-Control: no-store` |
-| Buka dari HP lebar 375px                                                                    | Tidak ada geser samping, tombol mudah ditekan                                                                                         |
-| Bila data contoh terpasang, buka `/indeks` dan `/indeks/<slug>` (juga di 375px) | Catatan "Data contoh" tampil di bawah judul, terbaca, tanpa geser samping |
-| Hapus laporan percobaan lewat panel admin (Tolak), jangan hapus data contoh | Angka di `/indeks` sama dengan angka di video demo, data contoh tetap berlabel |
-| Setelah lomba: `scripts/demo-data-cleanup.sql`, lalu `enabled: false` di `src/config/demo-data.ts` dan deploy | Catatan hilang, `/indeks` hanya memuat laporan asli |
+| Aksi                                                                                                          | Hasil yang diharapkan                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Buka alamat workers.dev di jendela penyamaran                                                                 | Beranda tampil, font dan logo benar, tidak ada galat di konsol                                                                        |
+| Buka `/layanan`, `/layanan/skck`, `/indeks`                                                                   | Semua terbuka. `/indeks` menampilkan keadaan kosong yang jujur                                                                        |
+| Buka `/lapor`, selesaikan Turnstile, kirim satu laporan                                                       | Muncul konfirmasi, laporan terlihat di `/admin`                                                                                       |
+| Kirim laporan lagi tanpa menyelesaikan Turnstile                                                              | Ditolak dengan pesan verifikasi                                                                                                       |
+| Buka `/admin` tanpa masuk                                                                                     | Diarahkan ke `/admin/masuk`                                                                                                           |
+| Masuk admin, Tolak lalu Pulihkan                                                                              | Status berubah, `/admin/riwayat` bertambah                                                                                            |
+| Buka `/robots.txt` dan `/sitemap.xml`                                                                         | Ada, memuat alamat produksi (bukan localhost)                                                                                         |
+| Lihat header respons (DevTools, Network)                                                                      | Ada `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy`. `/admin` ber-`Cache-Control: no-store` |
+| Buka dari HP lebar 375px                                                                                      | Tidak ada geser samping, tombol mudah ditekan                                                                                         |
+| Bila data contoh terpasang, buka `/indeks` dan `/indeks/<slug>` (juga di 375px)                               | Catatan "Data contoh" tampil di bawah judul, terbaca, tanpa geser samping                                                             |
+| Hapus laporan percobaan lewat panel admin (Tolak), jangan hapus data contoh                                   | Angka di `/indeks` sama dengan angka di video demo, data contoh tetap berlabel                                                        |
+| Setelah lomba: `scripts/demo-data-cleanup.sql`, lalu `enabled: false` di `src/config/demo-data.ts` dan deploy | Catatan hilang, `/indeks` hanya memuat laporan asli                                                                                   |

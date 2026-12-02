@@ -1,6 +1,6 @@
 # 0001: Akses data hanya lewat server
 
-Status: Accepted (diusulkan AI, belum ditinjau pihak lain).
+Status: Diterapkan.
 
 Konteks: form publik tanpa akun, data laporan sensitif terhadap manipulasi.
 

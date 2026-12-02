@@ -1,10 +1,8 @@
 # Desain visual
 
-Aturan kerapian Servilens mengikuti prinsip "Niconsite Visual Precision and
-Consistency Standard", disesuaikan dengan identitas Servilens (Plus Jakarta
-Sans, biru `#2563eb`, tanpa Inter). Nilai contoh pada standar itu (warna teal,
-font Inter dan Sora, skala 12 kolom) tidak dipakai mentah. Yang dipakai adalah
-prinsipnya: token, konsistensi, dan setiap elemen punya alasan.
+Aturan kerapian Servilens berpegang pada tiga prinsip: token, konsistensi, dan
+setiap elemen punya alasan. Identitasnya memakai font Plus Jakarta Sans dan
+satu warna utama biru.
 
 ## Token
 
@@ -13,7 +11,7 @@ token, bukan nilai acak.
 
 | Kelompok            | Token                                                                                                                              | Catatan                                                             |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Warna teks sekunder | `ink-subtle`, `ink-faint`, `app-muted`, `app-primary-ink`, `on-dark`, `on-dark-strong`                                                                             | Kontras sudah dicek terhadap latar pemakaiannya                     |
+| Warna teks sekunder | `ink-subtle`, `ink-faint`, `app-muted`, `app-primary-ink`, `on-dark`, `on-dark-strong`                                             | Kontras sudah dicek terhadap latar pemakaiannya                     |
 | Umpan balik         | `danger`, `danger-bg`, `danger-border`, `warn`                                                                                     | Galat dan peringatan, selalu disertai teks                          |
 | Radius landing      | `rounded-control` (4px), `rounded-card` (10px), `rounded-full` (lencana dan bilah)                                                 | Dipakai landing page dan panel admin                                |
 | Radius aplikasi     | `rounded-field` (8px, tombol, kolom isian, kotak isi), `rounded-panel` (12px, kartu dan panel), `rounded-full` (lencana dan bilah) | Dipakai `(app)`. Radius baru harus punya alasan dan didaftarkan     |
@@ -67,7 +65,7 @@ token, bukan nilai acak.
   ditekan (`active:`), dan nonaktif (`aria-disabled`). Tab bawah menambah
   keadaan aktif lewat `aria-current`.
 
-## Anti-AI-slop
+## Tanpa konten rekaan
 
 Tidak ada testimoni, rating, logo klien, atau statistik rekaan. Ikon, bayangan,
 gradien, dan animasi dipasang bila membantu memahami, bukan sebagai hiasan.
@@ -75,5 +73,5 @@ Data pada kartu selalu dari sumber yang sama dengan halaman layanan.
 
 ## Daftar periksa sebelum rilis
 
-Lihat bagian "Kerapian visual" di `QA-UAT.md`. Pemeriksaannya dijalankan
-pemilik proyek di browser, bukan oleh AI.
+Lihat bagian "Kerapian visual" di `QA-UAT.md`. Pemeriksaannya dilakukan di
+browser.

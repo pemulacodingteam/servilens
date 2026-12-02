@@ -7,9 +7,9 @@ const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 describe("gerak landing page", () => {
   const css = read("src/app/globals.css");
 
-  it("keyframes masuk hanya memakai opacity dan transform", () => {
+  it("keyframes masuk hanya transform, tanpa opacity awal 0", () => {
     const block = /@keyframes rise\s*\{[\s\S]*?\n\}\n/.exec(css)?.[0] ?? "";
-    expect(block).toContain("opacity");
+    expect(block).not.toContain("opacity");
     expect(block).toContain("transform");
     expect(block).not.toMatch(/\b(top|left|width|height|margin|padding)\s*:/);
   });
