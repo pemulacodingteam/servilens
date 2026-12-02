@@ -15,8 +15,17 @@ Karya **Tim Pemula Coding** untuk Web Application Competition **Techcomfest 2027
 | Aplikasi (online) | [servilens.pemulacodingteam.workers.dev](https://servilens.pemulacodingteam.workers.dev) |
 | Kode sumber       | Repositori ini (satu repositori untuk seluruh aplikasi)                                  |
 
+## Tim
+
+**Tim Pemula Coding**, peserta Web Application Competition Techcomfest 2027:
+
+- Muhammad Alden Prabaswara
+- Muhammad Rifki Akbar
+- Arif Bintang Haditama
+
 ## Daftar isi
 
+- [Tim](#tim)
 - [Ringkasan untuk juri](#ringkasan-untuk-juri)
 - [Filosofi nama](#filosofi-nama)
 - [Tema dan solusi](#tema-dan-solusi)
