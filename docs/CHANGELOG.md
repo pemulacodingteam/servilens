@@ -10,6 +10,7 @@ Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 - Animasi berpatokan pada tepi kanan daftar dan dipangkas oleh induknya, jadi tidak bergantung pada lebar kartu. Sorotan baris sengaja dilebarkan melewati kedua tepi tanpa garis tepi, supaya pas selebar baris berapa pun dan tidak ada sisi yang terpotong. Geometri ada di `src/config/hero-scan.ts` dan dijaga tes.
 - Bila tinggi daftar meleset dari yang digambar animasi (nama membungkus di layar sangat sempit, teks diperbesar), lapisan menyembunyikan diri dan kartu tampil statis, bukan sorotan yang meleset dari barisnya.
 - Karena hero ada di layar pertama, unduhan animasi ditunda sampai halaman selesai dimuat dan peramban senggang, supaya tidak bersaing dengan LCP.
+- `ASSET_VERSION` dinaikkan ke `20261204`. Nama berkas `pemindai-biaya.json` dipakai ulang dengan isi baru, dan `/lottie/*` di-cache setahun `immutable`, jadi tanpa kenaikan ini peramban tetap memakai animasi versi lama.
 - Siklus unduh dan putar dipindah dari `LottieStage` ke hook `useLottiePlayer` agar dipakai bersama `LottieOverlay` (lapisan hero). Perilaku "Cara kerja" tidak berubah.
 
 ## Animasi Lottie di "Cara kerja"

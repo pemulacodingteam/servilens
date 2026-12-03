@@ -1124,3 +1124,6 @@ for (const [file, build] of SCENES) {
   writeFileSync(join(OUT_DIR, file), `${json}\n`);
   console.log(`${file}: ${(json.length / 1024).toFixed(1)} KB`);
 }
+console.log(
+  "Isi berkas berubah? Naikkan ASSET_VERSION di src/config/assets.ts, kalau tidak peramban masih memakai berkas lama dari cache setahun.",
+);
