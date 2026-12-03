@@ -2,6 +2,14 @@
 
 Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 
+## Animasi Lottie di "Cara kerja"
+
+- Tiga kartu contoh di bagian Cara kerja diganti animasi Lottie yang berputar mulus. Tiap animasi menggambarkan kegiatannya: halaman layanan menampilkan dokumen, biaya, waktu, dan sumber satu per satu; form laporan terisi lalu dikirim tanpa akun; laporan terkumpul, syarat terpenuhi, indeks tampil. Teks memakai font situs dan tidak memuat angka contoh (satu-satunya angka adalah syarat minimal laporan, dijaga tes).
+- Berkas ada di `public/lottie/*.json` dan dibuat dari `scripts/build-lottie.mjs`, dengan warna dan ukuran mengikuti token situs. Mengubah tampilan cukup di skrip lalu `node scripts/build-lottie.mjs`.
+- Pemutarnya buatan sendiri (`src/components/ui/lottie/`), bukan `lottie-web`, karena anggaran kinerja beranda melarang pustaka tambahan. Tidak ada dependensi baru dan `package-lock.json` tidak berubah.
+- Kartu statis lama tetap ada di HTML sebagai cadangan: tampil sebelum animasi siap, bila JavaScript mati, atau bila berkas gagal dimuat. Ruang animasi dipesan lewat `aspect-ratio`, jadi tidak ada pergeseran tata letak.
+- Animasi hanya diunduh saat mendekati layar, hanya berjalan saat terlihat dan tab aktif, dan menjadi satu bingkai diam bila pengunjung memilih "kurangi gerak".
+
 ## Data contoh untuk penjurian
 
 - Halaman `/indeks` dan `/indeks/[kantor]` menampilkan catatan "Data contoh" selama penanda `DEMO_DATA_NOTICE.enabled` di `src/config/demo-data.ts` bernilai `true`. Penandanya statis, bukan deteksi dari basis data, sehingga tidak ada query atau migrasi tambahan dan label tetap tampil bila ada kegagalan.

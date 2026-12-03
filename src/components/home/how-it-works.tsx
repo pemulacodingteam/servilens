@@ -4,8 +4,10 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { ArrowRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/reveal";
 import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
+import { LottieStage } from "@/components/ui/lottie/lottie-stage";
 import { MockCard } from "@/components/ui/mock-card";
 import { ART } from "@/config/art";
+import { LOTTIE } from "@/config/lottie";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
 
 // Stiker kecil di sudut kanvas biru. Disembunyikan di HP supaya tidak menutupi
@@ -17,6 +19,8 @@ type Step = {
   title: string;
   body: string;
   sticker: Sticker;
+  // Berkas animasi Lottie, dan kartu statis yang tampil sebelum animasi siap.
+  lottie: string;
   mock: ReactNode;
 };
 
@@ -46,6 +50,7 @@ const STEPS: readonly Step[] = [
   {
     eyebrow: "Ketentuan resmi",
     sticker: { src: ART.stickerDocument, className: "right-5 top-4 rotate-6" },
+    lottie: LOTTIE.servicePage,
     title: "Lihat aturan sebelum datang ke kantor",
     body: "Setiap layanan menampilkan dokumen, biaya, dan waktu menurut peraturan, lengkap dengan sumber dan tanggal tinjau.",
     mock: (
@@ -69,6 +74,7 @@ const STEPS: readonly Step[] = [
   {
     eyebrow: "Pengalaman warga",
     sticker: { src: ART.stickerCoin, className: "bottom-4 left-5 -rotate-6" },
+    lottie: LOTTIE.reportForm,
     title: "Laporkan pengalaman tanpa akun",
     body: "Setelah mengurus, warga mengisi tiga hal singkat tanpa membuat akun. Tidak ada data pribadi pelapor dan tidak ada nama petugas.",
     mock: (
@@ -93,6 +99,7 @@ const STEPS: readonly Step[] = [
       src: ART.stickerDroplet,
       className: "bottom-5 right-6 rotate-3",
     },
+    lottie: LOTTIE.indexRules,
     title: "Baca selisihnya sebagai indeks",
     body: "Skor adalah persen pelapor yang membayar sesuai tarif resmi atau lebih murah. Makin tinggi skornya, makin jernih layanannya.",
     mock: (
@@ -154,7 +161,7 @@ export function HowItWorks() {
               <div className={index % 2 === 1 ? "desk:order-1" : ""}>
                 <Reveal delay={120}>
                   <div className="blue-canvas isolate min-h-[300px] p-8 max-md:p-4 desk:min-h-[340px]">
-                    {step.mock}
+                    <LottieStage src={step.lottie} fallback={step.mock} />
                     <LazyProtectedImage
                       src={step.sticker.src}
                       width={104}

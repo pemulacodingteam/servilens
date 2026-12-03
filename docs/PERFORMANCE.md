@@ -20,12 +20,14 @@ Skor Lighthouse bukan satu-satunya ukuran. Ukur sebelum dan sesudah tiap perubah
 | Font                                                    | satu keluarga variabel (Plus Jakarta Sans)                    |
 | Skrip pihak ketiga                                      | hanya Turnstile, hanya di `/lapor`                            |
 | Halaman beranda                                         | tanpa pustaka tambahan di luar dependensi saat ini            |
+| Animasi Lottie ("Cara kerja")                           | JSON maksimal 60 KB per file, dimuat lazy, tanpa `lottie-web` |
 
 ## Teknik yang diterapkan
 
 - **Gambar.** Memakai `aspect-ratio` sehingga ruangnya dipesan, dan gambar di bawah layar dimuat lazy (`LazyProtectedImage`). Format WebP.
 - **Gerak.** Animasi masuk (`rise`, `rise-soft`, `Reveal`) hanya `transform`, tanpa opacity awal 0, sehingga judul dan teks terlihat sejak lukisan pertama. `prefers-reduced-motion: reduce` mematikan transisi dan animasi.
 - **Pengecualian gerak.** Buka tutup FAQ memakai `grid-template-rows` karena tinggi auto tidak bisa ditransisikan (satu panel, 300 ms). Cincin skor (`ScoreRing`) menganimasikan `stroke-dashoffset` pada satu lingkaran SVG kecil per kartu kantor, dan irisan donat (`DonutChart`) menganimasikan `stroke-dasharray`. Keduanya hanya repaint, tanpa efek ke tata letak. Batang mini (`bar-rise`) hanya `transform`, dan fade baris tabel admin (`row-in`) serta blok grafik (`block-in`) hanya `opacity`.
+- **Animasi Lottie.** Tiga animasi "Cara kerja" (`public/lottie`) diputar oleh pemutar SVG kecil buatan sendiri (`src/components/ui/lottie`), yang hanya dipahami format yang dipakai skrip pembuatnya. Pemutar dan JSON diunduh lewat `import()` dan `fetch` saat panggung mendekati layar (200 px), bukan di muatan awal. Animasi dijeda saat di luar layar atau tab tersembunyi, dan menjadi satu bingkai diam bila `prefers-reduced-motion`. Ruangnya dipesan dengan `aspect-ratio`, dan kartu statis tetap di HTML sebagai cadangan, jadi LCP dan CLS tidak terpengaruh. Lompatan bingkai setelah tab kembali dibatasi enam bingkai.
 - **Grafik.** Dibuat dari SVG dan CSS tanpa pustaka. Grafik blok dibatasi 10 baris per kolom, sehingga jumlah elemen tidak ikut membengkak saat laporan bertambah.
 - **Turnstile.** Dimuat `afterInteractive`, hanya di `/lapor`, dengan `preconnect` ke originnya dan ruang `min-h-[65px]` agar tidak menggeser tata letak.
 - **Cache aset.** `public/_headers` memberi cache satu tahun `immutable` untuk `/brand/*` dan `/images/*`. Aman karena semua rujukan aset lewat `assetUrl()` (`src/config/assets.ts`) yang menambah `?v=ASSET_VERSION`. Mengganti isi berkas cukup dengan menaikkan `ASSET_VERSION`. Sebuah tes menolak rujukan yang tidak lewat `assetUrl()`.
