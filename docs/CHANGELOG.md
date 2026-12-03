@@ -4,11 +4,12 @@ Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 
 ## Animasi pemindai biaya di hero
 
-- Kartu "Biaya resmi menurut peraturan" di hero kini punya lapisan animasi Lottie: lensa turun melewati tiap baris layanan, baris yang diperiksa disorot, panah hitamnya berganti centang biru, lalu putaran mulai lagi tanpa lompatan (6 detik, 30 fps). Animasi hanya hiasan: daftar dan harga tetap HTML asli dari data layanan, jadi tidak ada angka atau data contoh baru.
-- Berkas `public/lottie/pemindai-biaya.json` (sekitar 24 KB) dibuat dari `scripts/build-lottie.mjs`. Digambar 1:1 piksel CSS untuk daftar selebar tepat 478 px (kartu 520 px dikurangi garis tepi dan padding), dan garis sorotan diletakkan di tengah garis tepi baris, sehingga sisi kiri dan kanan sama-sama utuh. Baris dikunci setinggi 60 px dan berjarak 8 px; geometri ada di `src/config/hero-scan.ts` dan dijaga tes.
-- Kartu hero kini murni peraga: barisnya bukan lagi tautan ke halaman layanan (tanpa hover, tanpa fokus keyboard), dan panah hitam diganti kotak periksa kosong yang ditimpa centang oleh animasi. Ajakan di hero hanya dua tombol di atasnya.
-- Animasi hanya tampil bila kartu selebar penuh (container query `@min-[478px]`), yaitu viewport sekitar 600 px ke atas. Di bawah itu (HP) lapisan disembunyikan dan baris tetap mengikuti isi seperti sebelumnya. Padding kartu dikunci 20 px mulai viewport 600 px (di bawahnya tetap 16 px) supaya daftar tepat 478 px.
-- Karena hero ada di layar pertama, unduhan animasi ditunda sampai halaman selesai dimuat dan peramban senggang, supaya tidak bersaing dengan LCP. Pemutar dan JSON tidak masuk muatan awal.
+- Kartu "Biaya resmi menurut peraturan" di hero kini punya lapisan animasi Lottie: lensa turun melewati tiap baris layanan, baris yang diperiksa disorot, kotak periksa kosong di kanannya berganti centang biru, lalu putaran mulai lagi tanpa lompatan (6 detik, 30 fps). Animasi hanya hiasan: daftar dan harga tetap HTML asli dari data layanan, jadi tidak ada angka atau data contoh baru.
+- Kartu hero murni peraga: barisnya bukan tautan ke halaman layanan (tanpa hover, tanpa fokus keyboard). Ajakan di hero hanya dua tombol di atasnya.
+- Dua varian animasi mengikuti tata letak baris: `pemindai-biaya.json` (nama dan harga sejajar, kartu selebar `@sm` ke atas, baris 60 px) dan `pemindai-biaya-hp.json` (bertumpuk di HP, baris 72 px). Keduanya dibuat dari `scripts/build-lottie.mjs`, sekitar 24 KB per berkas. Varian yang tidak dipakai disembunyikan CSS sehingga tidak diunduh.
+- Animasi berpatokan pada tepi kanan daftar dan dipangkas oleh induknya, jadi tidak bergantung pada lebar kartu. Sorotan baris sengaja dilebarkan melewati kedua tepi tanpa garis tepi, supaya pas selebar baris berapa pun dan tidak ada sisi yang terpotong. Geometri ada di `src/config/hero-scan.ts` dan dijaga tes.
+- Bila tinggi daftar meleset dari yang digambar animasi (nama membungkus di layar sangat sempit, teks diperbesar), lapisan menyembunyikan diri dan kartu tampil statis, bukan sorotan yang meleset dari barisnya.
+- Karena hero ada di layar pertama, unduhan animasi ditunda sampai halaman selesai dimuat dan peramban senggang, supaya tidak bersaing dengan LCP.
 - Siklus unduh dan putar dipindah dari `LottieStage` ke hook `useLottiePlayer` agar dipakai bersama `LottieOverlay` (lapisan hero). Perilaku "Cara kerja" tidak berubah.
 
 ## Animasi Lottie di "Cara kerja"

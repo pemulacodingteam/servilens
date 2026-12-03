@@ -2,11 +2,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Membuat animasi Lottie beranda: tiga untuk bagian "Cara kerja" dan satu
-// pemindai biaya untuk kartu di hero.
+// Membuat animasi Lottie beranda: tiga untuk bagian "Cara kerja" dan dua
+// varian pemindai biaya untuk kartu di hero (baris sejajar dan baris bertumpuk).
 //
 // Jalankan manual: node scripts/build-lottie.mjs
-// Efek samping: menulis ulang empat berkas di public/lottie. Tidak memakai
+// Efek samping: menulis ulang lima berkas di public/lottie. Tidak memakai
 // jaringan dan tidak mengubah berkas lain.
 //
 // Mengapa dibuat dari skrip, bukan digambar di editor: warna, ukuran, dan
@@ -23,11 +23,15 @@ const FRAMES = 180;
 const WIDTH = 340;
 const HEIGHT = 260;
 
-// Pemindai biaya di hero berukuran 1:1 piksel CSS terhadap daftar biaya, jadi
-// angka di sini harus sama dengan src/config/hero-scan.ts (dijaga tes). Lebar
-// 478 = kartu 520 - garis tepi 2 x 1 - padding 2 x 20.
-const HERO = { width: 478, rows: 6, rowHeight: 60, rowGap: 8 };
-HERO.height = HERO.rows * HERO.rowHeight + (HERO.rows - 1) * HERO.rowGap;
+// Pemindai biaya di hero. Digambar 1:1 piksel CSS dan berpatokan pada tepi
+// kanan daftar: lebar 480 sama dengan atau lebih besar dari daftar mana pun
+// (maksimal 478), sisa di kiri dipangkas oleh induknya. Sorotan baris
+// sengaja dilebihkan jauh ke kiri dan kanan tanpa garis tepi, sehingga
+// pas selebar baris berapa pun. Angka di sini harus sama dengan
+// src/config/hero-scan.ts (dijaga tes).
+const HERO = { width: 480, rows: 6, rowGap: 8 };
+const heroHeight = (rowHeight) =>
+  HERO.rows * rowHeight + (HERO.rows - 1) * HERO.rowGap;
 const OUT_DIR = join(
   dirname(fileURLToPath(import.meta.url)),
   "..",
@@ -948,13 +952,15 @@ function buildIndexScene() {
 }
 
 // Pemindai biaya: lensa turun melewati tiap baris kartu hero. Baris yang
-// diperiksa disorot, lalu kotak periksa kosongnya berganti centang biru. Semua
-// posisi mengikuti baris asli (tinggi tetap, jarak tetap, lebar persis 478 px).
-// Garis sorotan berada di tengah garis tepi baris (0,5 px dari sisi), jadi
-// sisi kiri dan kanan sama-sama utuh.
-function buildHeroScanScene() {
-  const { width, rows, rowHeight, rowGap, height } = HERO;
-  const scene = createScene("Pemindai biaya", 4, { w: width, h: height });
+// diperiksa disorot, lalu kotak periksa kosongnya berganti centang biru. Posisi
+// vertikal mengikuti baris asli (tinggi dan jarak tetap, tergantung varian).
+// Secara mendatar hanya tepi kanan yang dipakai (kotak periksa dan lensa), dan
+// sorotan baris melebar melewati kedua tepi lalu dipangkas induknya.
+function buildHeroScanScene(name, rowHeight) {
+  const { width, rows, rowGap } = HERO;
+  const height = heroHeight(rowHeight);
+  const scene = createScene(name, 4, { w: width, h: height });
+  const BAND_WIDTH = 2400;
   const pitch = rowHeight + rowGap;
   const rowY = (index) => index * pitch + rowHeight / 2;
 
@@ -995,8 +1001,8 @@ function buildHeroScanScene() {
     nm: "Jejak sorotan",
     ks: bandTransform(5),
     shapes: [
-      leaf([rect(width - 1, rowHeight - 1, 4, [0, 0])], {
-        fill: fillItem(COLOR.blue, 5),
+      leaf([rect(BAND_WIDTH, rowHeight)], {
+        fill: fillItem(COLOR.blue, 6),
       }),
     ],
   });
@@ -1005,15 +1011,14 @@ function buildHeroScanScene() {
     nm: "Sorotan baris",
     ks: bandTransform(0),
     shapes: [
-      leaf([rect(width - 1, rowHeight - 1, 4, [0, 0])], {
-        fill: fillItem(COLOR.blue, 7),
-        stroke: strokeItem(COLOR.blue, 1.2, 60),
+      leaf([rect(BAND_WIDTH, rowHeight)], {
+        fill: fillItem(COLOR.blue, 11),
       }),
     ],
   });
 
   // Kotak periksa (24 px, rata kanan di dalam baris) berganti centang biru.
-  const arrowX = width - 1 - 12 - 12;
+  const arrowX = width - 1 - 12 - 12; // garis tepi, padding, setengah kotak
   for (let index = 0; index < rows; index += 1) {
     const start = arrive(index) + 3;
     const scale = [
@@ -1051,7 +1056,7 @@ function buildHeroScanScene() {
   }
 
   // Lensa: cincin dan gagang, miring sedikit tiap kali berhenti di satu baris.
-  const lensX = width - 90;
+  const lensX = width - 70;
   const lensPosition = anim(
     sweep(0).map(([t, y, e]) => [t, vec3([lensX, y - 4]), e]),
   );
@@ -1103,7 +1108,11 @@ const SCENES = [
   ["halaman-layanan.json", buildServiceScene],
   ["form-laporan.json", buildReportScene],
   ["indeks-kejernihan.json", buildIndexScene],
-  ["pemindai-biaya.json", buildHeroScanScene],
+  ["pemindai-biaya.json", () => buildHeroScanScene("Pemindai biaya", 60)],
+  [
+    "pemindai-biaya-hp.json",
+    () => buildHeroScanScene("Pemindai biaya bertumpuk", 72),
+  ],
 ];
 
 const round = (_key, value) =>

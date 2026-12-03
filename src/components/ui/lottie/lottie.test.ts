@@ -2,7 +2,7 @@ import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ASSET_VERSION } from "@/config/assets";
-import { HERO_SCAN, HERO_SCAN_HEIGHT_PX } from "@/config/hero-scan";
+import { HERO_SCAN, heroScanHeightPx } from "@/config/hero-scan";
 import { LOTTIE } from "@/config/lottie";
 import { getServices } from "@/lib/services/queries";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
@@ -160,7 +160,7 @@ describe("berkas animasi", () => {
   const entries = Object.entries(LOTTIE);
 
   it("setiap berkas ada, berformat benar, dan dalam anggaran ukuran", () => {
-    expect(entries).toHaveLength(4);
+    expect(entries).toHaveLength(5);
     for (const [name, src] of entries) {
       expect(src.startsWith("/lottie/"), name).toBe(true);
       expect(src, name).toContain(`?v=${ASSET_VERSION}`);
@@ -221,57 +221,70 @@ describe("berkas animasi", () => {
 });
 
 describe("pemindai biaya di hero", () => {
-  const data = () => load(LOTTIE.heroScan) as LottieData;
-  const badges = () =>
-    data().layers.filter(
-      (layer) => "nm" in layer && String(layer.nm).startsWith("Lencana baris"),
-    );
+  const variants = [
+    { name: "sejajar", src: LOTTIE.heroScan, rowPx: HERO_SCAN.inlineRowPx },
+    {
+      name: "bertumpuk",
+      src: LOTTIE.heroScanStacked,
+      rowPx: HERO_SCAN.stackedRowPx,
+    },
+  ] as const;
+  const heroSource = readFileSync(
+    join(process.cwd(), "src/components/home/hero.tsx"),
+    "utf8",
+  );
+  const card = heroSource.slice(
+    heroSource.indexOf("function OfficialFeesCard"),
+    heroSource.indexOf("export function Hero"),
+  );
 
-  it("ukuran animasi sama dengan daftar biaya (digambar 1:1 piksel)", () => {
-    expect(data().w).toBe(HERO_SCAN.widthPx);
-    expect(data().h).toBe(HERO_SCAN_HEIGHT_PX);
-    expect(HERO_SCAN_HEIGHT_PX).toBe(
-      HERO_SCAN.rows * HERO_SCAN.rowHeightPx +
-        (HERO_SCAN.rows - 1) * HERO_SCAN.rowGapPx,
-    );
+  it("ukuran tiap varian sama dengan daftar biaya (digambar 1:1 piksel)", () => {
+    for (const { name, src, rowPx } of variants) {
+      const data = load(src) as LottieData;
+      expect(data.w, name).toBe(HERO_SCAN.widthPx);
+      expect(data.h, name).toBe(heroScanHeightPx(rowPx));
+    }
+    // Kartu 520px dikurangi garis tepi dan padding tidak pernah melebihi lebar animasi.
+    expect(520 - 2 - 40).toBeLessThanOrEqual(HERO_SCAN.widthPx);
   });
 
   it("jumlah baris animasi sama dengan jumlah layanan di kartu hero", () => {
     expect(getServices()).toHaveLength(HERO_SCAN.rows);
-    expect(badges()).toHaveLength(HERO_SCAN.rows);
+    for (const { name, src } of variants) {
+      const badges = (load(src) as LottieData).layers.filter(
+        (layer) =>
+          "nm" in layer && String(layer.nm).startsWith("Lencana baris"),
+      );
+      expect(badges, name).toHaveLength(HERO_SCAN.rows);
+    }
   });
 
   it("kelas baris di hero mengunci tinggi dan jarak yang dipakai animasi", () => {
-    const source = readFileSync(
-      join(process.cwd(), "src/components/home/hero.tsx"),
-      "utf8",
-    );
-    const wide = `@min-[${HERO_SCAN.widthPx}px]`;
-    expect(source).toContain(`${wide}:h-[${HERO_SCAN.rowHeightPx}px]`);
-    expect(source).toContain(`className="hidden ${wide}:block"`);
-    // Kartu 520px, garis tepi 2 x 1px, padding 2 x 20px.
-    expect(HERO_SCAN.widthPx).toBe(520 - 2 - 40);
-    expect(source).toContain("max-[600px]:p-4");
+    expect(card).toContain(`min-h-[${HERO_SCAN.stackedRowPx}px]`);
+    expect(card).toContain(`@sm:min-h-[${HERO_SCAN.inlineRowPx}px]`);
     // gap-2 = 0,5rem = 8px pada ukuran dasar 16px.
     expect(HERO_SCAN.rowGapPx).toBe(8);
-    expect(source).toContain('<ul className="flex flex-col gap-2">');
+    expect(card).toContain('<ul className="flex flex-col gap-2">');
+  });
+
+  it("varian yang tidak dipakai disembunyikan CSS supaya tidak diunduh", () => {
+    expect(card).toContain('className="@sm:hidden"');
+    expect(card).toContain('className="hidden @sm:block"');
   });
 
   it("kartu hero hanya peraga: baris bukan tautan dan tanpa efek hover", () => {
-    const source = readFileSync(
-      join(process.cwd(), "src/components/home/hero.tsx"),
-      "utf8",
-    );
-    const card = source.slice(
-      source.indexOf("function OfficialFeesCard"),
-      source.indexOf("export function Hero"),
-    );
     expect(card).not.toContain("<Link");
     expect(card).not.toContain("href=");
     expect(card).not.toMatch(/hover:|group-hover:/);
   });
 
   it("hanya bentuk, tanpa teks, sehingga tidak ada angka contoh", () => {
-    expect(data().layers.some((layer) => layer.ty === 5)).toBe(false);
+    for (const { name, src } of variants) {
+      const data = load(src) as LottieData;
+      expect(
+        data.layers.some((layer) => layer.ty === 5),
+        name,
+      ).toBe(false);
+    }
   });
 });

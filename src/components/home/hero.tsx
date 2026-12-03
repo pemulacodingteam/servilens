@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { ArrowRight } from "@/components/ui/icons";
 import { LottieOverlay } from "@/components/ui/lottie/lottie-overlay";
-import { HERO_SCAN, HERO_SCAN_HEIGHT_PX } from "@/config/hero-scan";
+import { HERO_SCAN, heroScanHeightPx } from "@/config/hero-scan";
 import { LOTTIE } from "@/config/lottie";
 import { formatDateId, formatFeeRange } from "@/lib/format";
 import { getLatestReviewDate, getServices } from "@/lib/services/queries";
@@ -11,11 +11,11 @@ import { getLatestReviewDate, getServices } from "@/lib/services/queries";
 // tautan, supaya satu-satunya ajakan di hero adalah dua tombol di atasnya.
 // Isinya tetap data layanan asli (tanpa angka tulisan tangan), dan animasi
 // pemindai (lensa melewati tiap baris, kotak kosong di kanan berganti centang)
-// hanya lapisan hias di atasnya. Animasi digambar 1:1 untuk daftar selebar
-// 478px, jadi tinggi baris dikunci 60px dan animasi tampil hanya saat kartu
-// selebar itu (`@min-[478px]:`); di kartu lebih sempit kartu tampil statis. Padding
-// kartu 20px mulai viewport 600px menjaga lebar itu. Lihat
-// src/config/hero-scan.ts.
+// hanya lapisan hias di atasnya. Animasi digambar 1:1 untuk tinggi baris yang
+// tetap: 60px saat nama dan harga sejajar (`@sm`), 72px saat bertumpuk (HP).
+// Varian yang tidak dipakai disembunyikan CSS dan tidak diunduh; bila tinggi
+// meleset (teks diperbesar, nama membungkus) lapisan menyembunyikan diri.
+// Lihat src/config/hero-scan.ts.
 function OfficialFeesCard() {
   const services = getServices();
   const reviewedOn = getLatestReviewDate();
@@ -23,7 +23,7 @@ function OfficialFeesCard() {
   return (
     <section
       aria-labelledby="biaya-resmi-title"
-      className="@container relative z-[1] w-full max-w-[520px] rounded-md border border-white/70 bg-white/95 p-5 text-left shadow-float max-[600px]:p-4"
+      className="@container relative z-[1] w-full max-w-[520px] rounded-md border border-white/70 bg-white/95 p-5 text-left shadow-float max-md:p-4"
     >
       <h2
         id="biaya-resmi-title"
@@ -36,7 +36,7 @@ function OfficialFeesCard() {
           {services.map((service) => (
             <li
               key={service.slug}
-              className="flex min-h-14 items-center gap-3 rounded-control border border-line-mid bg-paper px-3 py-2.5 text-ink-body @min-[478px]:h-[60px] @min-[478px]:py-0"
+              className="flex min-h-[72px] items-center gap-3 rounded-control border border-line-mid bg-paper px-3 py-2.5 text-ink-body @sm:min-h-[60px]"
             >
               {/* Di kartu sempit (HP) nama dan harga ditumpuk, di kartu lebar
                   sejajar. Diukur dari lebar kartu, bukan layar, supaya baris
@@ -59,10 +59,16 @@ function OfficialFeesCard() {
           ))}
         </ul>
         <LottieOverlay
+          src={LOTTIE.heroScanStacked}
+          width={HERO_SCAN.widthPx}
+          height={heroScanHeightPx(HERO_SCAN.stackedRowPx)}
+          className="@sm:hidden"
+        />
+        <LottieOverlay
           src={LOTTIE.heroScan}
           width={HERO_SCAN.widthPx}
-          height={HERO_SCAN_HEIGHT_PX}
-          className="hidden @min-[478px]:block"
+          height={heroScanHeightPx(HERO_SCAN.inlineRowPx)}
+          className="hidden @sm:block"
         />
       </div>
       <p className="mt-3 text-xs leading-[1.5] text-ink-subtle">

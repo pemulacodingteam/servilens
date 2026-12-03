@@ -1,22 +1,21 @@
 // Geometri daftar biaya di hero yang dipakai animasi pemindai
-// (public/lottie/pemindai-biaya.json). Animasi digambar 1:1 piksel CSS
-// terhadap daftar, jadi angka ini harus sama dengan HERO di
-// scripts/build-lottie.mjs dan dengan kelas di components/home/hero.tsx
-// (`@min-[478px]:h-[60px]`, `@min-[478px]:block`, `gap-2`). Tes menjaga semuanya
-// tetap sama.
+// (public/lottie/pemindai-biaya*.json). Animasi digambar 1:1 piksel CSS
+// terhadap daftar, jadi angka ini harus sama dengan scripts/build-lottie.mjs
+// dan dengan kelas baris di components/home/hero.tsx. Tes menjaganya.
 //
-// Lebar daftar 478px = kartu maksimal 520px dikurangi garis tepi 2 x 1px dan
-// padding 2 x 20px. Animasi hanya tampil saat kartu selebar itu, supaya
-// geometrinya pasti tepat dan tidak ada sisi yang terpotong. Padding kartu
-// dikunci 20px mulai viewport 600px (di bawahnya 16px) agar daftar tepat 478px
-// di semua lebar tempat animasi tampil.
+// Dua varian, mengikuti tata letak baris: sejajar (nama dan harga satu garis,
+// kartu selebar `@sm` ke atas) dan bertumpuk (HP). Animasi berpatokan pada
+// tepi kanan daftar dan dipangkas induknya, jadi lebar daftar bebas asal tidak
+// melebihi `widthPx`. Tinggi harus persis: bila meleset (nama membungkus di
+// layar sangat sempit, teks diperbesar) lapisan menyembunyikan diri.
 export const HERO_SCAN = {
   rows: 6,
-  rowHeightPx: 60,
   rowGapPx: 8,
-  widthPx: 478,
+  widthPx: 480,
+  inlineRowPx: 60,
+  stackedRowPx: 72,
 } as const;
 
-export const HERO_SCAN_HEIGHT_PX =
-  HERO_SCAN.rows * HERO_SCAN.rowHeightPx +
-  (HERO_SCAN.rows - 1) * HERO_SCAN.rowGapPx;
+export function heroScanHeightPx(rowPx: number): number {
+  return HERO_SCAN.rows * rowPx + (HERO_SCAN.rows - 1) * HERO_SCAN.rowGapPx;
+}

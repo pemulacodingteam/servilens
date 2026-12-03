@@ -29,9 +29,9 @@ token, bukan nilai acak.
 - Nama dan angka dalam satu baris tidak boleh saling menimpa. Bila lebar tidak
   cukup, angka pindah ke bawah nama. Kartu biaya hero memakai container query
   (`@container` dan `@sm:`) karena yang menentukan adalah lebar kartu, bukan
-  lebar layar. Baris kartu hero bukan tautan (peraga saja). Saat kartu selebar penuh
-  (`@min-[478px]`, daftar tepat 478px) tinggi baris dikunci 60px agar sama dengan
-  animasi pemindai; di kartu lebih sempit animasi disembunyikan.
+  lebar layar. Baris kartu hero bukan tautan (peraga saja). Tinggi minimum baris dikunci
+  60px (nama dan harga sejajar) atau 72px (bertumpuk di HP) agar sama dengan
+  animasi pemindai; bila tinggi meleset, animasi menyembunyikan diri.
 - Elemen flex yang berisi teks bebas memakai `min-w-0`. Jaring pengaman
   `overflow-wrap: break-word` ada di `globals.css` untuk judul, paragraf, daftar,
   dan label.

@@ -9,4 +9,5 @@ export const LOTTIE = {
   reportForm: assetUrl("/lottie/form-laporan.json"),
   indexRules: assetUrl("/lottie/indeks-kejernihan.json"),
   heroScan: assetUrl("/lottie/pemindai-biaya.json"),
+  heroScanStacked: assetUrl("/lottie/pemindai-biaya-hp.json"),
 } as const;
