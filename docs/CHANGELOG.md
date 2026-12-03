@@ -2,6 +2,14 @@
 
 Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 
+## Animasi pemindai biaya di hero
+
+- Kartu "Biaya resmi menurut peraturan" di hero kini punya lapisan animasi Lottie: lensa turun melewati tiap baris layanan, baris yang diperiksa disorot, panah hitamnya berganti centang biru, lalu putaran mulai lagi tanpa lompatan (6 detik, 30 fps). Animasi hanya hiasan: daftar, harga, dan tautan tetap HTML asli dari data layanan, jadi tidak ada angka atau data contoh baru.
+- Berkas `public/lottie/pemindai-biaya.json` (sekitar 24 KB) dibuat dari `scripts/build-lottie.mjs`. Digambar 1:1 piksel CSS terhadap daftar dan berpatokan pada tepi kanan, sehingga tetap pas pada kartu yang lebih sempit dari 480 px. Untuk itu baris dikunci setinggi 60 px dan berjarak 8 px mulai lebar kartu `@sm`; geometri ada di `src/config/hero-scan.ts` dan dijaga tes.
+- Di bawah lebar `@sm` (HP) lapisan disembunyikan dan baris tetap mengikuti isi seperti sebelumnya.
+- Karena hero ada di layar pertama, unduhan animasi ditunda sampai halaman selesai dimuat dan peramban senggang, supaya tidak bersaing dengan LCP. Pemutar dan JSON tidak masuk muatan awal.
+- Siklus unduh dan putar dipindah dari `LottieStage` ke hook `useLottiePlayer` agar dipakai bersama `LottieOverlay` (lapisan hero). Perilaku "Cara kerja" tidak berubah.
+
 ## Animasi Lottie di "Cara kerja"
 
 - Tiga kartu contoh di bagian Cara kerja diganti animasi Lottie yang berputar mulus. Tiap animasi menggambarkan kegiatannya: halaman layanan menampilkan dokumen, biaya, waktu, dan sumber satu per satu; form laporan terisi lalu dikirim tanpa akun; laporan terkumpul, syarat terpenuhi, indeks tampil. Teks memakai font situs dan tidak memuat angka contoh (satu-satunya angka adalah syarat minimal laporan, dijaga tes).

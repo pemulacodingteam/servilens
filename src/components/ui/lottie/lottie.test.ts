@@ -2,7 +2,9 @@ import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ASSET_VERSION } from "@/config/assets";
+import { HERO_SCAN, HERO_SCAN_HEIGHT_PX } from "@/config/hero-scan";
 import { LOTTIE } from "@/config/lottie";
+import { getServices } from "@/lib/services/queries";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/reports/constants";
 import {
   compileProp,
@@ -158,7 +160,7 @@ describe("berkas animasi", () => {
   const entries = Object.entries(LOTTIE);
 
   it("setiap berkas ada, berformat benar, dan dalam anggaran ukuran", () => {
-    expect(entries).toHaveLength(3);
+    expect(entries).toHaveLength(4);
     for (const [name, src] of entries) {
       expect(src.startsWith("/lottie/"), name).toBe(true);
       expect(src, name).toContain(`?v=${ASSET_VERSION}`);
@@ -215,5 +217,42 @@ describe("berkas animasi", () => {
       "nm" in layer && String(layer.nm).startsWith("Titik terisi"),
     );
     expect(dots).toHaveLength(MIN_REPORTS_FOR_STATS);
+  });
+});
+
+describe("pemindai biaya di hero", () => {
+  const data = () => load(LOTTIE.heroScan) as LottieData;
+  const badges = () =>
+    data().layers.filter(
+      (layer) => "nm" in layer && String(layer.nm).startsWith("Lencana baris"),
+    );
+
+  it("ukuran animasi sama dengan daftar biaya (digambar 1:1 piksel)", () => {
+    expect(data().w).toBe(HERO_SCAN.widthPx);
+    expect(data().h).toBe(HERO_SCAN_HEIGHT_PX);
+    expect(HERO_SCAN_HEIGHT_PX).toBe(
+      HERO_SCAN.rows * HERO_SCAN.rowHeightPx +
+        (HERO_SCAN.rows - 1) * HERO_SCAN.rowGapPx,
+    );
+  });
+
+  it("jumlah baris animasi sama dengan jumlah layanan di kartu hero", () => {
+    expect(getServices()).toHaveLength(HERO_SCAN.rows);
+    expect(badges()).toHaveLength(HERO_SCAN.rows);
+  });
+
+  it("kelas baris di hero mengunci tinggi dan jarak yang dipakai animasi", () => {
+    const source = readFileSync(
+      join(process.cwd(), "src/components/home/hero.tsx"),
+      "utf8",
+    );
+    expect(source).toContain(`@sm:h-[${HERO_SCAN.rowHeightPx}px]`);
+    // gap-2 = 0,5rem = 8px pada ukuran dasar 16px.
+    expect(HERO_SCAN.rowGapPx).toBe(8);
+    expect(source).toContain('<ul className="flex flex-col gap-2">');
+  });
+
+  it("hanya bentuk, tanpa teks, sehingga tidak ada angka contoh", () => {
+    expect(data().layers.some((layer) => layer.ty === 5)).toBe(false);
   });
 });

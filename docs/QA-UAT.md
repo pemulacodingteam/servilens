@@ -249,6 +249,13 @@ Daftar uji manual yang dijalankan di browser sungguhan. Tiap baris berisi aksi d
 | FAQ dengan keyboard (Tab, Enter, Space)                                    | Tombol bisa difokus dan dioperasikan, isi panel tertutup tidak bisa difokus             |
 | Aktifkan "Reduce motion" di OS lalu muat ulang                             | Semua elemen langsung tampil tanpa gerak, FAQ tetap bisa dibuka                         |
 | Hover kartu layanan di hero                                                | Panah bergeser sedikit dan berubah biru                                                 |
+| Buka beranda di desktop dan tunggu sekitar 2 detik                         | Lensa turun melewati tiap baris, panah berganti centang biru, lalu mengulang mulus      |
+| Perhatikan satu putaran penuh (sekitar 6 detik) berulang beberapa kali     | Tidak ada lompatan atau kedipan saat kembali ke baris pertama                           |
+| Klik dan hover baris layanan saat lensa lewat                              | Tetap bisa diklik dan di-hover, tautan ke halaman layanan terbuka                       |
+| Perbesar halaman 200% atau sempitkan jendela sampai kartu menyempit        | Lensa dan centang tetap tepat di baris dan panahnya, tidak bergeser                     |
+| Buka beranda di HP lebar 375px                                             | Tidak ada lensa, kartu dan baris tampil seperti biasa tanpa menabrak                    |
+| Aktifkan "Reduce motion" di OS lalu muat ulang beranda                     | Kartu hero tanpa lensa dan tanpa sorotan yang diam di satu baris                        |
+| DevTools Network saat beranda dimuat                                       | `pemindai-biaya.json` baru diminta setelah halaman selesai dimuat                       |
 | Buka `/privasi` dari footer                                                | Halaman terbuka dan isinya sesuai perilaku aplikasi                                     |
 
 ## Tampilan aplikasi warga dan dashboard admin

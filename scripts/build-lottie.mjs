@@ -2,10 +2,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Membuat tiga animasi Lottie untuk bagian "Cara kerja" di beranda.
+// Membuat animasi Lottie beranda: tiga untuk bagian "Cara kerja" dan satu
+// pemindai biaya untuk kartu di hero.
 //
 // Jalankan manual: node scripts/build-lottie.mjs
-// Efek samping: menulis ulang tiga berkas di public/lottie. Tidak memakai
+// Efek samping: menulis ulang empat berkas di public/lottie. Tidak memakai
 // jaringan dan tidak mengubah berkas lain.
 //
 // Mengapa dibuat dari skrip, bukan digambar di editor: warna, ukuran, dan
@@ -21,6 +22,11 @@ const FPS = 30;
 const FRAMES = 180;
 const WIDTH = 340;
 const HEIGHT = 260;
+
+// Pemindai biaya di hero berukuran 1:1 piksel CSS terhadap daftar biaya, jadi
+// angka di sini harus sama dengan src/config/hero-scan.ts (dijaga tes).
+const HERO = { width: 480, rows: 6, rowHeight: 60, rowGap: 8 };
+HERO.height = HERO.rows * HERO.rowHeight + (HERO.rows - 1) * HERO.rowGap;
 const OUT_DIR = join(
   dirname(fileURLToPath(import.meta.url)),
   "..",
@@ -186,7 +192,7 @@ function leaf(geometry, { fill, stroke, trim } = {}) {
   return { ty: "gr", nm: "Grup", it: items };
 }
 
-function createScene(name, posterFrame) {
+function createScene(name, posterFrame, size = { w: WIDTH, h: HEIGHT }) {
   const layers = [];
   const weights = new Set();
 
@@ -211,8 +217,8 @@ function createScene(name, posterFrame) {
     fr: FPS,
     ip: 0,
     op: FRAMES,
-    w: WIDTH,
-    h: HEIGHT,
+    w: size.w,
+    h: size.h,
     nm: name,
     ddd: 0,
     assets: [],
@@ -940,10 +946,162 @@ function buildIndexScene() {
   return scene.build();
 }
 
+// Pemindai biaya: lensa turun melewati tiap baris kartu hero. Baris yang
+// diperiksa disorot, lalu panah hitamnya berganti centang biru. Semua posisi
+// mengikuti baris asli (tinggi tetap, jarak tetap) dan berpatokan pada tepi
+// kanan, jadi tetap pas walau kartu lebih sempit dari 480 px.
+function buildHeroScanScene() {
+  const { width, rows, rowHeight, rowGap, height } = HERO;
+  const scene = createScene("Pemindai biaya", 4, { w: width, h: height });
+  const pitch = rowHeight + rowGap;
+  const rowY = (index) => index * pitch + rowHeight / 2;
+
+  // Jadwal per baris (30 fps): tiba, bertahan 12 bingkai, lalu pindah 9 bingkai.
+  const FIRST = 20;
+  const STEP = 21;
+  const MOVE = 9;
+  const FADE_IN = [8, 18];
+  const FADE_OUT = [146, 158];
+  const arrive = (index) => FIRST + index * STEP;
+
+  const sweep = (lag = 0) => {
+    const points = [[0, rowY(0), "inOut"]];
+    for (let index = 1; index < rows; index += 1) {
+      points.push([arrive(index) - MOVE + lag, rowY(index - 1), "inOut"]);
+      points.push([arrive(index) + lag, rowY(index), "inOut"]);
+    }
+    // Kembali ke baris pertama saat sudah tak terlihat.
+    points.push([FADE_OUT[1] + lag, rowY(rows - 1), "linear"]);
+    points.push([FADE_OUT[1] + 1 + lag, rowY(0)]);
+    return points;
+  };
+  const fadeWindow = (lag = 0) => [
+    [FADE_IN[0] + lag, 0],
+    [FADE_IN[1] + lag, 100],
+    [FADE_OUT[0] + lag, 100],
+    [FADE_OUT[1] + lag, 0],
+  ];
+  const bandTransform = (lag) =>
+    transform({
+      p: anim(sweep(lag).map(([t, y, e]) => [t, vec3([width / 2, y]), e])),
+      o: anim(fadeWindow(lag)),
+    });
+
+  // Jejak samar di belakang sorotan, supaya geraknya mengalir.
+  scene.add({
+    ty: 4,
+    nm: "Jejak sorotan",
+    ks: bandTransform(5),
+    shapes: [
+      leaf([rect(width - 2, rowHeight - 1, 4, [0, 0])], {
+        fill: fillItem(COLOR.blue, 5),
+      }),
+    ],
+  });
+  scene.add({
+    ty: 4,
+    nm: "Sorotan baris",
+    ks: bandTransform(0),
+    shapes: [
+      leaf([rect(width - 2, rowHeight - 1, 4, [0, 0])], {
+        fill: fillItem(COLOR.blue, 7),
+        stroke: strokeItem(COLOR.blue, 1.2, 60),
+      }),
+    ],
+  });
+
+  // Panah hitam (24 px, rata kanan di dalam baris) berganti centang biru.
+  const arrowX = width - 1 - 12 - 12;
+  for (let index = 0; index < rows; index += 1) {
+    const start = arrive(index) + 3;
+    const scale = [
+      [start, [0, 0], "pop"],
+      [start + 11, [100, 100], "inOut"],
+      [148, [100, 100], "inOut"],
+      [157, [0, 0]],
+    ];
+    shapeLayer(
+      scene,
+      undefined,
+      `Lencana baris ${index + 1}`,
+      [leaf([rect(24, 24, 4)], { fill: fillItem(COLOR.blue) })],
+      { at: [arrowX, rowY(index)], scale },
+    );
+    shapeLayer(
+      scene,
+      undefined,
+      `Centang baris ${index + 1}`,
+      [
+        leaf([poly(CHECK.map(([x, y]) => [x * 1.35, y * 1.35]))], {
+          stroke: strokeItem(COLOR.white, 2.2),
+          trim: trimItem(
+            anim([
+              [start + 5, 0],
+              [start + 14, 100],
+              [157, 100],
+              [158, 0],
+            ]),
+          ),
+        }),
+      ],
+      { at: [arrowX, rowY(index)], scale },
+    );
+  }
+
+  // Lensa: cincin dan gagang, miring sedikit tiap kali berhenti di satu baris.
+  const lensX = width - 90;
+  const lensPosition = anim(
+    sweep(0).map(([t, y, e]) => [t, vec3([lensX, y - 4]), e]),
+  );
+  const wiggle = [[0, 0, "inOut"]];
+  for (let index = 0; index < rows; index += 1) {
+    wiggle.push([arrive(index), 0, "inOut"]);
+    wiggle.push([arrive(index) + 6, -9, "inOut"]);
+    wiggle.push([arrive(index) + 12, 0, "inOut"]);
+  }
+  wiggle.push([FADE_OUT[1], 0, "linear"]);
+  scene.add({
+    ty: 4,
+    nm: "Lensa",
+    ks: transform({
+      p: lensPosition,
+      r: anim(wiggle),
+      o: anim(fadeWindow()),
+    }),
+    shapes: [
+      leaf(
+        [
+          poly([
+            [9.6, 9.6],
+            [18.5, 18.5],
+          ]),
+        ],
+        { stroke: strokeItem(COLOR.inkDeep, 3.4) },
+      ),
+      leaf(
+        [
+          poly([
+            [-7, -1.5],
+            [-5.4, -4.8],
+            [-2.6, -6.9],
+          ]),
+        ],
+        { stroke: strokeItem(COLOR.white, 1.6, 85) },
+      ),
+      leaf([ellipse(26, 26)], {
+        stroke: strokeItem(COLOR.blueDeep, 2.4),
+        fill: fillItem(COLOR.blueBright, 14),
+      }),
+    ],
+  });
+  return scene.build();
+}
+
 const SCENES = [
   ["halaman-layanan.json", buildServiceScene],
   ["form-laporan.json", buildReportScene],
   ["indeks-kejernihan.json", buildIndexScene],
+  ["pemindai-biaya.json", buildHeroScanScene],
 ];
 
 const round = (_key, value) =>
