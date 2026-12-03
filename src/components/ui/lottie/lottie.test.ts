@@ -252,6 +252,20 @@ describe("pemindai biaya di hero", () => {
     expect(source).toContain('<ul className="flex flex-col gap-2">');
   });
 
+  it("kartu hero hanya peraga: baris bukan tautan dan tanpa efek hover", () => {
+    const source = readFileSync(
+      join(process.cwd(), "src/components/home/hero.tsx"),
+      "utf8",
+    );
+    const card = source.slice(
+      source.indexOf("function OfficialFeesCard"),
+      source.indexOf("export function Hero"),
+    );
+    expect(card).not.toContain("<Link");
+    expect(card).not.toContain("href=");
+    expect(card).not.toMatch(/hover:|group-hover:/);
+  });
+
   it("hanya bentuk, tanpa teks, sehingga tidak ada angka contoh", () => {
     expect(data().layers.some((layer) => layer.ty === 5)).toBe(false);
   });

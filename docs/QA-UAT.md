@@ -248,10 +248,10 @@ Daftar uji manual yang dijalankan di browser sungguhan. Tiap baris berisi aksi d
 | Klik pertanyaan FAQ yang lain                                              | Yang lama menutup, yang baru membuka halus, ikon plus berputar jadi minus               |
 | FAQ dengan keyboard (Tab, Enter, Space)                                    | Tombol bisa difokus dan dioperasikan, isi panel tertutup tidak bisa difokus             |
 | Aktifkan "Reduce motion" di OS lalu muat ulang                             | Semua elemen langsung tampil tanpa gerak, FAQ tetap bisa dibuka                         |
-| Hover kartu layanan di hero                                                | Panah bergeser sedikit dan berubah biru                                                 |
+| Hover dan klik baris pada kartu biaya di hero                              | Tidak ada perubahan tampilan dan tidak berpindah halaman, kursor biasa                  |
 | Buka beranda di desktop dan tunggu sekitar 2 detik                         | Lensa turun melewati tiap baris, panah berganti centang biru, lalu mengulang mulus      |
 | Perhatikan satu putaran penuh (sekitar 6 detik) berulang beberapa kali     | Tidak ada lompatan atau kedipan saat kembali ke baris pertama                           |
-| Klik dan hover baris layanan saat lensa lewat                              | Tetap bisa diklik dan di-hover, tautan ke halaman layanan terbuka                       |
+| Tekan Tab berulang kali dari tombol di hero                                | Fokus hanya ke tombol dan menu, tidak masuk ke baris kartu biaya                        |
 | Perbesar halaman 200% atau sempitkan jendela sampai kartu menyempit        | Lensa dan centang tetap tepat di baris dan panahnya, tidak bergeser                     |
 | Buka beranda di HP lebar 375px                                             | Tidak ada lensa, kartu dan baris tampil seperti biasa tanpa menabrak                    |
 | Aktifkan "Reduce motion" di OS lalu muat ulang beranda                     | Kartu hero tanpa lensa dan tanpa sorotan yang diam di satu baris                        |

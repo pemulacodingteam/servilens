@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { ArrowRight } from "@/components/ui/icons";
@@ -8,12 +7,13 @@ import { LOTTIE } from "@/config/lottie";
 import { formatDateId, formatFeeRange } from "@/lib/format";
 import { getLatestReviewDate, getServices } from "@/lib/services/queries";
 
-// Satu kartu untuk dua kebutuhan: biaya resmi dan jalan masuk ke tiap layanan.
-// Memakai data yang sama dengan halaman /layanan, jadi tidak ada angka yang
-// ditulis tangan di sini. Animasi pemindai (lensa melewati tiap baris) hanya
-// lapisan hias di atas daftar ini: daftar tetap lengkap tanpa animasi. Tinggi
-// baris dikunci 60px (`@sm:h-[60px]`) dan jarak antarbaris `gap-2` agar sama
-// dengan geometri animasi, lihat src/config/hero-scan.ts.
+// Kartu ini hanya peraga cara kerja Servilens, bukan menu: barisnya bukan
+// tautan, supaya satu-satunya ajakan di hero adalah dua tombol di atasnya.
+// Isinya tetap data layanan asli (tanpa angka tulisan tangan), dan animasi
+// pemindai (lensa melewati tiap baris, kotak kosong di kanan berganti centang)
+// hanya lapisan hias di atasnya. Tinggi baris dikunci 60px (`@sm:h-[60px]`)
+// dan jarak antarbaris `gap-2` agar sama dengan geometri animasi, lihat
+// src/config/hero-scan.ts.
 function OfficialFeesCard() {
   const services = getServices();
   const reviewedOn = getLatestReviewDate();
@@ -32,29 +32,27 @@ function OfficialFeesCard() {
       <div className="relative mt-3">
         <ul className="flex flex-col gap-2">
           {services.map((service) => (
-            <li key={service.slug}>
-              <Link
-                href={`/layanan/${service.slug}`}
-                className="group flex min-h-14 items-center gap-3 rounded-control @sm:h-[60px] @sm:py-0 border border-line-mid bg-paper px-3 py-2.5 text-ink-body transition-colors duration-150 hover:border-blue hover:bg-white"
-              >
-                {/* Di kartu sempit (HP) nama dan harga ditumpuk, di kartu lebar
-                    sejajar. Diukur dari lebar kartu, bukan layar, supaya baris
-                    tidak pernah menabrak berapa pun lebar kolomnya. */}
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-3">
-                  <span className="min-w-0 break-words text-body-md font-semibold">
-                    {service.name}
-                  </span>
-                  <span className="whitespace-nowrap text-body-md font-medium tabular-nums text-ink-subtle @sm:text-inherit">
-                    {formatFeeRange(service.fees.map((fee) => fee.amountIdr))}
-                  </span>
+            <li
+              key={service.slug}
+              className="flex min-h-14 items-center gap-3 rounded-control border border-line-mid bg-paper px-3 py-2.5 text-ink-body @sm:h-[60px] @sm:py-0"
+            >
+              {/* Di kartu sempit (HP) nama dan harga ditumpuk, di kartu lebar
+                  sejajar. Diukur dari lebar kartu, bukan layar, supaya baris
+                  tidak pernah menabrak berapa pun lebar kolomnya. */}
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-3">
+                <span className="min-w-0 break-words text-body-md font-semibold">
+                  {service.name}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-control bg-ink-black text-white transition-colors duration-150 group-hover:bg-blue"
-                >
-                  <ArrowRight size={11} strokeWidth={2.5} />
+                <span className="whitespace-nowrap text-body-md font-medium tabular-nums text-ink-subtle @sm:text-inherit">
+                  {formatFeeRange(service.fees.map((fee) => fee.amountIdr))}
                 </span>
-              </Link>
+              </span>
+              {/* Kotak periksa kosong, 24px. Animasi menimpanya dengan centang
+                  biru saat baris selesai diperiksa. */}
+              <span
+                aria-hidden="true"
+                className="size-6 shrink-0 rounded-control border border-line-mid bg-white"
+              />
             </li>
           ))}
         </ul>
