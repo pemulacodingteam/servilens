@@ -5,9 +5,9 @@ Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 ## Animasi pemindai biaya di hero
 
 - Kartu "Biaya resmi menurut peraturan" di hero kini punya lapisan animasi Lottie: lensa turun melewati tiap baris layanan, baris yang diperiksa disorot, panah hitamnya berganti centang biru, lalu putaran mulai lagi tanpa lompatan (6 detik, 30 fps). Animasi hanya hiasan: daftar dan harga tetap HTML asli dari data layanan, jadi tidak ada angka atau data contoh baru.
-- Berkas `public/lottie/pemindai-biaya.json` (sekitar 24 KB) dibuat dari `scripts/build-lottie.mjs`. Digambar 1:1 piksel CSS terhadap daftar dan berpatokan pada tepi kanan, sehingga tetap pas pada kartu yang lebih sempit dari 480 px. Untuk itu baris dikunci setinggi 60 px dan berjarak 8 px mulai lebar kartu `@sm`; geometri ada di `src/config/hero-scan.ts` dan dijaga tes.
+- Berkas `public/lottie/pemindai-biaya.json` (sekitar 24 KB) dibuat dari `scripts/build-lottie.mjs`. Digambar 1:1 piksel CSS untuk daftar selebar tepat 478 px (kartu 520 px dikurangi garis tepi dan padding), dan garis sorotan diletakkan di tengah garis tepi baris, sehingga sisi kiri dan kanan sama-sama utuh. Baris dikunci setinggi 60 px dan berjarak 8 px; geometri ada di `src/config/hero-scan.ts` dan dijaga tes.
 - Kartu hero kini murni peraga: barisnya bukan lagi tautan ke halaman layanan (tanpa hover, tanpa fokus keyboard), dan panah hitam diganti kotak periksa kosong yang ditimpa centang oleh animasi. Ajakan di hero hanya dua tombol di atasnya.
-- Di bawah lebar `@sm` (HP) lapisan disembunyikan dan baris tetap mengikuti isi seperti sebelumnya.
+- Animasi hanya tampil bila kartu selebar penuh (container query `@min-[478px]`), yaitu viewport sekitar 600 px ke atas. Di bawah itu (HP) lapisan disembunyikan dan baris tetap mengikuti isi seperti sebelumnya. Padding kartu dikunci 20 px mulai viewport 600 px (di bawahnya tetap 16 px) supaya daftar tepat 478 px.
 - Karena hero ada di layar pertama, unduhan animasi ditunda sampai halaman selesai dimuat dan peramban senggang, supaya tidak bersaing dengan LCP. Pemutar dan JSON tidak masuk muatan awal.
 - Siklus unduh dan putar dipindah dari `LottieStage` ke hook `useLottiePlayer` agar dipakai bersama `LottieOverlay` (lapisan hero). Perilaku "Cara kerja" tidak berubah.
 

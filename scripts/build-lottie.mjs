@@ -24,8 +24,9 @@ const WIDTH = 340;
 const HEIGHT = 260;
 
 // Pemindai biaya di hero berukuran 1:1 piksel CSS terhadap daftar biaya, jadi
-// angka di sini harus sama dengan src/config/hero-scan.ts (dijaga tes).
-const HERO = { width: 480, rows: 6, rowHeight: 60, rowGap: 8 };
+// angka di sini harus sama dengan src/config/hero-scan.ts (dijaga tes). Lebar
+// 478 = kartu 520 - garis tepi 2 x 1 - padding 2 x 20.
+const HERO = { width: 478, rows: 6, rowHeight: 60, rowGap: 8 };
 HERO.height = HERO.rows * HERO.rowHeight + (HERO.rows - 1) * HERO.rowGap;
 const OUT_DIR = join(
   dirname(fileURLToPath(import.meta.url)),
@@ -947,9 +948,10 @@ function buildIndexScene() {
 }
 
 // Pemindai biaya: lensa turun melewati tiap baris kartu hero. Baris yang
-// diperiksa disorot, lalu panah hitamnya berganti centang biru. Semua posisi
-// mengikuti baris asli (tinggi tetap, jarak tetap) dan berpatokan pada tepi
-// kanan, jadi tetap pas walau kartu lebih sempit dari 480 px.
+// diperiksa disorot, lalu kotak periksa kosongnya berganti centang biru. Semua
+// posisi mengikuti baris asli (tinggi tetap, jarak tetap, lebar persis 478 px).
+// Garis sorotan berada di tengah garis tepi baris (0,5 px dari sisi), jadi
+// sisi kiri dan kanan sama-sama utuh.
 function buildHeroScanScene() {
   const { width, rows, rowHeight, rowGap, height } = HERO;
   const scene = createScene("Pemindai biaya", 4, { w: width, h: height });
@@ -993,7 +995,7 @@ function buildHeroScanScene() {
     nm: "Jejak sorotan",
     ks: bandTransform(5),
     shapes: [
-      leaf([rect(width - 2, rowHeight - 1, 4, [0, 0])], {
+      leaf([rect(width - 1, rowHeight - 1, 4, [0, 0])], {
         fill: fillItem(COLOR.blue, 5),
       }),
     ],
@@ -1003,14 +1005,14 @@ function buildHeroScanScene() {
     nm: "Sorotan baris",
     ks: bandTransform(0),
     shapes: [
-      leaf([rect(width - 2, rowHeight - 1, 4, [0, 0])], {
+      leaf([rect(width - 1, rowHeight - 1, 4, [0, 0])], {
         fill: fillItem(COLOR.blue, 7),
         stroke: strokeItem(COLOR.blue, 1.2, 60),
       }),
     ],
   });
 
-  // Panah hitam (24 px, rata kanan di dalam baris) berganti centang biru.
+  // Kotak periksa (24 px, rata kanan di dalam baris) berganti centang biru.
   const arrowX = width - 1 - 12 - 12;
   for (let index = 0; index < rows; index += 1) {
     const start = arrive(index) + 3;

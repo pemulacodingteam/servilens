@@ -246,7 +246,12 @@ describe("pemindai biaya di hero", () => {
       join(process.cwd(), "src/components/home/hero.tsx"),
       "utf8",
     );
-    expect(source).toContain(`@sm:h-[${HERO_SCAN.rowHeightPx}px]`);
+    const wide = `@min-[${HERO_SCAN.widthPx}px]`;
+    expect(source).toContain(`${wide}:h-[${HERO_SCAN.rowHeightPx}px]`);
+    expect(source).toContain(`className="hidden ${wide}:block"`);
+    // Kartu 520px, garis tepi 2 x 1px, padding 2 x 20px.
+    expect(HERO_SCAN.widthPx).toBe(520 - 2 - 40);
+    expect(source).toContain("max-[600px]:p-4");
     // gap-2 = 0,5rem = 8px pada ukuran dasar 16px.
     expect(HERO_SCAN.rowGapPx).toBe(8);
     expect(source).toContain('<ul className="flex flex-col gap-2">');

@@ -252,8 +252,8 @@ Daftar uji manual yang dijalankan di browser sungguhan. Tiap baris berisi aksi d
 | Buka beranda di desktop dan tunggu sekitar 2 detik                         | Lensa turun melewati tiap baris, panah berganti centang biru, lalu mengulang mulus      |
 | Perhatikan satu putaran penuh (sekitar 6 detik) berulang beberapa kali     | Tidak ada lompatan atau kedipan saat kembali ke baris pertama                           |
 | Tekan Tab berulang kali dari tombol di hero                                | Fokus hanya ke tombol dan menu, tidak masuk ke baris kartu biaya                        |
-| Perbesar halaman 200% atau sempitkan jendela sampai kartu menyempit        | Lensa dan centang tetap tepat di baris dan panahnya, tidak bergeser                     |
-| Buka beranda di HP lebar 375px                                             | Tidak ada lensa, kartu dan baris tampil seperti biasa tanpa menabrak                    |
+| Pada lebar 1280px, 768px, dan 600px, lihat sorotan baris                   | Garis tepi sorotan utuh di kiri dan kanan, sejajar dengan tepi baris                    |
+| Sempitkan jendela di bawah 600px atau buka di HP 375px                     | Lensa hilang, kartu statis rapi tanpa menabrak atau geser samping                       |
 | Aktifkan "Reduce motion" di OS lalu muat ulang beranda                     | Kartu hero tanpa lensa dan tanpa sorotan yang diam di satu baris                        |
 | DevTools Network saat beranda dimuat                                       | `pemindai-biaya.json` baru diminta setelah halaman selesai dimuat                       |
 | Buka `/privasi` dari footer                                                | Halaman terbuka dan isinya sesuai perilaku aplikasi                                     |
