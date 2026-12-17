@@ -184,7 +184,10 @@ const ellipse = (w, h) => ({
 
 function poly(points, closed = false) {
   const zeros = points.map(() => [0, 0]);
-  return { ty: "sh", ks: staticProp({ c: closed, v: points, i: zeros, o: zeros }) };
+  return {
+    ty: "sh",
+    ks: staticProp({ c: closed, v: points, i: zeros, o: zeros }),
+  };
 }
 
 // Urutan di dalam grup: bentuk, pemangkas, garis, isian, transformasi.
@@ -357,9 +360,12 @@ function addCard(scene, parent, { title, badge, badgeColor = COLOR.inkFaint }) {
   const shadow = [];
   for (let step = 1; step <= 6; step += 1) {
     shadow.push(
-      leaf([rect(300 + step * 5, 232 + step * 5, 6 + step * 2, [0, 8 + step * 3])], {
-        fill: fillItem(COLOR.shadow, 3.4),
-      }),
+      leaf(
+        [rect(300 + step * 5, 232 + step * 5, 6 + step * 2, [0, 8 + step * 3])],
+        {
+          fill: fillItem(COLOR.shadow, 3.4),
+        },
+      ),
     );
   }
   shapeLayer(scene, parent, "Bayangan kartu", shadow, { at: [170, 130] });

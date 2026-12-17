@@ -101,7 +101,10 @@ export function compileProp(prop: Prop | undefined, fallback: Vec): Sampler {
       if (frame >= last.t) return last.s;
 
       let index = 0;
-      while (index < frames.length - 2 && frame >= (frames[index + 1]?.t ?? 0)) {
+      while (
+        index < frames.length - 2 &&
+        frame >= (frames[index + 1]?.t ?? 0)
+      ) {
         index += 1;
       }
       const from = frames[index];
@@ -179,7 +182,8 @@ export function compileTransform(ks: Transform): CompiledTransform {
         scale.at(frame),
         rotation.at(frame)[0] ?? 0,
       ),
-    opacityAt: (frame) => Math.min(1, Math.max(0, (opacity.at(frame)[0] ?? 100) / 100)),
+    opacityAt: (frame) =>
+      Math.min(1, Math.max(0, (opacity.at(frame)[0] ?? 100) / 100)),
   };
 }
 

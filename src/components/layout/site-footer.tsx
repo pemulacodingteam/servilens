@@ -60,6 +60,14 @@ export function SiteFooter() {
                 </span>
               </p>
             </div>
+            {SITE.contactEmail ? (
+              <a
+                href={`mailto:${SITE.contactEmail}`}
+                className="mt-4 inline-flex min-h-11 items-center text-sm text-on-dark-strong transition-colors duration-150 hover:text-white md:min-h-0 md:py-1"
+              >
+                {SITE.contactEmail}
+              </a>
+            ) : null}
           </div>
           <div>
             <div className={COLUMN_TITLE}>Halaman</div>

@@ -72,4 +72,18 @@ describe("konfigurasi deploy", () => {
     const config = read("next.config.ts");
     expect(config).toContain("max-age=31536000; includeSubDomains");
   });
+
+  it("aset hasil build ber-hash di-cache setahun immutable", () => {
+    const headers = read("public/_headers");
+    expect(headers).toMatch(
+      /\/_next\/static\/\*\s*\n\s*Cache-Control:\s*public, max-age=31536000, immutable/,
+    );
+  });
+
+  it("header X-Powered-By dimatikan dan http dialihkan ke https", () => {
+    const config = read("next.config.ts");
+    expect(config).toContain("poweredByHeader: false");
+    expect(config).toContain("x-forwarded-proto");
+    expect(config).toMatch(/permanent:\s*true/);
+  });
 });

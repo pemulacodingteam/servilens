@@ -79,7 +79,10 @@ async function checkOne(url) {
       };
     }
     if (response.status === 404 || response.status === 410) {
-      return { status: "FAIL", detail: `${response.status}, halaman tidak ada` };
+      return {
+        status: "FAIL",
+        detail: `${response.status}, halaman tidak ada`,
+      };
     }
     return { status: "WARN", detail: `${response.status}, cek manual` };
   } catch (error) {
@@ -119,7 +122,9 @@ async function checkOne(url) {
 
 async function main() {
   const urls = collectUrls();
-  console.log(`Memeriksa ${urls.length} tautan luar (maks ${CONCURRENCY} sekaligus)...\n`);
+  console.log(
+    `Memeriksa ${urls.length} tautan luar (maks ${CONCURRENCY} sekaligus)...\n`,
+  );
 
   const results = [];
   let next = 0;

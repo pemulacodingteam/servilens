@@ -5,3 +5,6 @@ node_modules
 package-lock.json
 cloudflare-env.d.ts
 next-env.d.ts
+# Dibuat oleh scripts/build-lottie.mjs dalam bentuk ringkas. Diformat ulang,
+# ukurannya melewati anggaran di lottie.test.ts.
+public/lottie

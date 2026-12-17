@@ -11,6 +11,5 @@ type DemoDataNotice = {
 export const DEMO_DATA_NOTICE: DemoDataNotice = {
   enabled: true,
   label: "Data contoh",
-  body:
-    "Angka di halaman ini memuat data contoh untuk peragaan lomba Techcomfest 2027, bukan laporan warga sebenarnya. Skor dan biaya yang tampil belum menggambarkan kondisi kantor yang sesungguhnya.",
+  body: "Angka di halaman ini memuat data contoh untuk peragaan lomba Techcomfest 2027, bukan laporan warga sebenarnya. Skor dan biaya yang tampil belum menggambarkan kondisi kantor yang sesungguhnya.",
 };

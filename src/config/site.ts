@@ -5,7 +5,10 @@ export const SITE = {
     "Bandingkan ketentuan resmi layanan publik dengan pengalaman warga yang baru saja mengurus, lalu lihat selisihnya sebagai Indeks Kejernihan.",
   event: "Techcomfest 2027",
   team: "Tim Pemula Coding",
-} as const;
+  // Surel kontak publik. Kosong berarti belum ada: footer, data terstruktur,
+  // dan llms.txt tidak menampilkan kontak apa pun sampai ini diisi.
+  contactEmail: "",
+} as const satisfies Record<string, string>;
 
 // Navigasi beranda hanya memuat bagian di halaman ini, sesuai urutan di layar.
 // Jalan masuk ke layanan, lapor, dan indeks hanya lewat tombol APP_ENTRY supaya

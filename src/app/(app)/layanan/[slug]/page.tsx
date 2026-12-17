@@ -94,7 +94,11 @@ export default async function ServiceDetailPage({ params }: Props) {
             ) : null}
           </Panel>
 
-          <Panel id="cek-biaya" title="Cek biaya yang diminta" className="print:hidden">
+          <Panel
+            id="cek-biaya"
+            title="Cek biaya yang diminta"
+            className="print:hidden"
+          >
             <CostChecker
               serviceSlug={service.slug}
               fees={service.fees.map(({ label, amountIdr }) => ({
@@ -162,7 +166,11 @@ export default async function ServiceDetailPage({ params }: Props) {
             </ul>
           </Panel>
 
-          <Panel id="sumber" title="Sumber yang ditinjau" className="print:hidden">
+          <Panel
+            id="sumber"
+            title="Sumber yang ditinjau"
+            className="print:hidden"
+          >
             <SourceList sources={service.sources} />
           </Panel>
         </div>

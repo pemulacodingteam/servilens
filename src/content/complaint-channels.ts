@@ -53,7 +53,8 @@ export const COMPLAINT_CHANNELS: readonly ComplaintChannel[] = [
     ],
     sources: [
       {
-        title: "7 cara cek NIK KTP online terbaru, resmi dari Dukcapil Kemendagri",
+        title:
+          "7 cara cek NIK KTP online terbaru, resmi dari Dukcapil Kemendagri",
         publisher: "Kompas TV, 4 Juli 2024",
         kind: "sekunder",
         url: "https://www.kompas.tv/info-publik/519829/7-cara-cek-nik-ktp-online-terbaru-resmi-dari-dukcapil-kemendagri?page=all",

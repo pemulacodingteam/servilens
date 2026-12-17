@@ -98,7 +98,8 @@ describe("pemetaan kanal ke layanan", () => {
       const ids = SERVICE_COMPLAINT_CHANNELS[service.slug] ?? [];
       expect(ids.length, service.slug).toBeGreaterThanOrEqual(2);
       expect(new Set(ids).size, service.slug).toBe(ids.length);
-      for (const id of ids) expect(known.has(id), `${service.slug} ${id}`).toBe(true);
+      for (const id of ids)
+        expect(known.has(id), `${service.slug} ${id}`).toBe(true);
     }
   });
 

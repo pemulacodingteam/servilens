@@ -130,7 +130,9 @@ describe("matriks transformasi", () => {
   it("perkalian dengan identitas tidak mengubah matriks", () => {
     const m = localMatrix([0, 0], [5, 6], [100, 100], 30);
     const product = multiply([1, 0, 0, 1, 0, 0], m);
-    product.forEach((value, index) => expect(value).toBeCloseTo(m[index] ?? Number.NaN, 8));
+    product.forEach((value, index) =>
+      expect(value).toBeCloseTo(m[index] ?? Number.NaN, 8),
+    );
   });
 
   it("geseran induk ikut menggeser anak", () => {
@@ -205,7 +207,11 @@ describe("berkas animasi", () => {
   it("tidak ada angka contoh: satu-satunya angka adalah syarat minimal laporan", () => {
     const texts: string[] = [];
     for (const [, src] of entries) {
-      walk(load(src), () => undefined, (text) => texts.push(text));
+      walk(
+        load(src),
+        () => undefined,
+        (text) => texts.push(text),
+      );
     }
     const withDigits = texts.filter((text) => /\d/.test(text));
     expect(withDigits).toEqual([`MINIMAL ${MIN_REPORTS_FOR_STATS} LAPORAN`]);
@@ -213,8 +219,8 @@ describe("berkas animasi", () => {
 
   it("jumlah titik laporan sama dengan syarat minimal laporan", () => {
     const data = load(LOTTIE.indexRules) as LottieData;
-    const dots = data.layers.filter((layer) =>
-      "nm" in layer && String(layer.nm).startsWith("Titik terisi"),
+    const dots = data.layers.filter(
+      (layer) => "nm" in layer && String(layer.nm).startsWith("Titik terisi"),
     );
     expect(dots).toHaveLength(MIN_REPORTS_FOR_STATS);
   });

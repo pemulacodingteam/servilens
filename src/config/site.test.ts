@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { APP_ENTRY, FOOTER_ITEMS, NAV_ITEMS } from "./site";
+import { APP_ENTRY, FOOTER_ITEMS, NAV_ITEMS, SITE } from "./site";
 
 describe("navigasi situs", () => {
   it("memakai alamat absolut agar bekerja dari halaman mana pun", () => {
@@ -32,5 +32,12 @@ describe("navigasi situs", () => {
   it("tidak punya alamat ganda", () => {
     const hrefs = NAV_ITEMS.map((item) => item.href);
     expect(new Set(hrefs).size).toBe(hrefs.length);
+  });
+});
+
+describe("kontak situs", () => {
+  it("surel kontak kosong atau berbentuk alamat surel", () => {
+    const email: string = SITE.contactEmail;
+    expect(email === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)).toBe(true);
   });
 });

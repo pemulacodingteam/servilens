@@ -1,7 +1,9 @@
 # Aset statis tanpa hash di nama file (termasuk animasi Lottie di /lottie/*). Semua rujukan lewat assetUrl()
 # (src/config/assets.ts) yang menambah ?v=, jadi mengganti isi berkas cukup
 # dengan menaikkan ASSET_VERSION. Karena itu cache setahun aman dipakai.
-# Aset /_next/static/ sudah ber-hash dan dikelola oleh build.
+# Aset /_next/static/ ber-hash di nama berkas (isi baru berarti nama baru),
+# jadi aman di-cache setahun. Tanpa aturan ini Cloudflare tidak mengirim
+# Cache-Control untuk skrip dan font hasil build (temuan audit TrueSpec).
 /brand/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -9,4 +11,7 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /lottie/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_next/static/*
   Cache-Control: public, max-age=31536000, immutable

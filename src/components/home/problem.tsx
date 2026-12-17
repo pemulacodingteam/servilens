@@ -46,7 +46,7 @@ export function Problem() {
                 >
                   <span
                     aria-hidden="true"
-                    className="text-sm font-medium tabular-nums text-ink-faint"
+                    className="text-sm font-medium tabular-nums text-on-dark-faint"
                   >
                     0{index + 1}
                   </span>

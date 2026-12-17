@@ -30,6 +30,8 @@
   --color-ink-subtle: #52525b;
   --color-ink-faint: #62626b;
   --color-on-dark: #a1a1aa;
+  /* Teks paling redup di atas hitam: 6,2:1, lolos 4,5:1 (ink-faint hanya 3,5:1). */
+  --color-on-dark-faint: #8a8a94;
   --color-on-dark-strong: #d4d4d8;
   --color-danger: #b42318;
   --color-danger-bg: #fef3f2;
@@ -139,19 +141,6 @@
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
-    }
-  }
-
-  /* Pengguna yang meminta gerak dikurangi tidak diberi transisi atau animasi. */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    ::before,
-    ::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      animation-delay: 0ms !important;
-      transition-duration: 0.01ms !important;
-      transition-delay: 0ms !important;
     }
   }
 
@@ -379,6 +368,22 @@
 [data-reveal="hidden"] {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
+}
+
+/* Pengguna yang meminta gerak dikurangi tidak diberi transisi atau animasi.
+   Ditulis di luar @layer agar terbaca sebagai aturan tingkat atas oleh alat
+   pemeriksa. Durasi dibuat hampir nol, hasil akhir animasi tetap tampil. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Cetak: sidebar, bilah atas, dan navigasi bawah (data-print-hide) tidak ikut

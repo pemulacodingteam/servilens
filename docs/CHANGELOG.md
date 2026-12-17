@@ -2,6 +2,17 @@
 
 Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 
+## Perbaikan temuan audit TrueSpec (17 Desember 2026)
+
+- **Cache aset build.** `public/_headers` kini memberi `Cache-Control: public, max-age=31536000, immutable` untuk `/_next/static/*` (skrip dan font ber-hash). Sebelumnya hanya 8 dari 21 aset statis (desktop) dan 3 dari 16 (HP) yang punya header cache.
+- **Header.** `poweredByHeader: false` menghapus `X-Powered-By: Next.js`. Permintaan http (header `X-Forwarded-Proto: http`) dialihkan permanen ke alamat https situs.
+- **Canonical.** `alternates.canonical = "./"` di layout akar, sehingga setiap halaman (termasuk `/layanan/[slug]`) menunjuk ke dirinya sendiri. Alamat dasar kini lewat `getSiteUrl()` (`src/lib/site-url.ts`) yang punya cadangan produksi, bukan localhost.
+- **Data terstruktur.** JSON-LD `Organization` dan `WebSite` di beranda (`src/lib/seo/structured-data.ts`), hanya berisi fakta yang sudah tampil di situs.
+- **llms.txt.** Rute `/llms.txt` (`src/app/llms.txt/route.ts`) berisi ringkasan situs dan tautan halaman serta layanan, dibangun dari data situs sendiri.
+- **Aksesibilitas.** Tautan "Lewati ke konten" juga ada di beranda (`SkipLink`, dipakai bersama kerangka aplikasi). Angka 01 sampai 03 di bagian Masalah memakai token baru `on-dark-faint` (#8a8a94, 6,2:1 di atas hitam) menggantikan `ink-faint` (3,5:1). Aturan `prefers-reduced-motion: reduce` dipindah ke tingkat atas CSS (di luar `@layer`) dan ikut mematikan `scroll-behavior`. Perilaku animasi dan tampilan lain tidak berubah.
+- **Kontak.** `SITE.contactEmail` (kosong sampai diisi) memunculkan tautan surel di footer, `contactPoint` di JSON-LD, dan baris kontak di llms.txt.
+- **Belum diubah.** CSP masih memakai `'unsafe-inline'` untuk skrip (lihat `docs/SECURITY.md`): menghapusnya butuh nonce lewat `proxy.ts` di OpenNext Cloudflare dan perlu keputusan pemilik.
+
 ## Animasi pemindai biaya di hero
 
 - Kartu "Biaya resmi menurut peraturan" di hero kini punya lapisan animasi Lottie: lensa turun melewati tiap baris layanan, baris yang diperiksa disorot, kotak periksa kosong di kanannya berganti centang biru, lalu putaran mulai lagi tanpa lompatan (6 detik, 30 fps). Animasi hanya hiasan: daftar dan harga tetap HTML asli dari data layanan, jadi tidak ada angka atau data contoh baru.

@@ -80,7 +80,9 @@ function bezierPath(shape: {
   };
   const first = v[0];
   if (first === undefined) return "";
-  const segments = [`M${formatNumber(first[0] ?? 0)} ${formatNumber(first[1] ?? 0)}`];
+  const segments = [
+    `M${formatNumber(first[0] ?? 0)} ${formatNumber(first[1] ?? 0)}`,
+  ];
   const curve = (from: number, to: number) => {
     const start = v[from];
     const end = v[to];
@@ -142,8 +144,14 @@ function bindPaint(
   const setDashOffset = attributeSetter(element, "stroke-dashoffset");
 
   if (stroke !== undefined) {
-    element.setAttribute("stroke-linecap", LINE_CAPS[stroke.lc ?? 2] ?? "round");
-    element.setAttribute("stroke-linejoin", LINE_JOINS[stroke.lj ?? 2] ?? "round");
+    element.setAttribute(
+      "stroke-linecap",
+      LINE_CAPS[stroke.lc ?? 2] ?? "round",
+    );
+    element.setAttribute(
+      "stroke-linejoin",
+      LINE_JOINS[stroke.lj ?? 2] ?? "round",
+    );
   }
   if (trim !== undefined) element.setAttribute("pathLength", "1");
 
@@ -287,11 +295,7 @@ function buildGroup(
   buildItems(element, group.it, register);
 }
 
-function buildText(
-  parent: SVGElement,
-  doc: TextDocument,
-  register: Register,
-) {
+function buildText(parent: SVGElement, doc: TextDocument, register: Register) {
   const element = createSvg("text");
   const weight = FONT_WEIGHTS[doc.f.split("-").pop() ?? ""] ?? 400;
   element.setAttribute("font-size", formatNumber(doc.s));
@@ -393,7 +397,10 @@ export function createPlayer(host: HTMLElement, data: LottieData): Player {
 
   const tick = (time: number) => {
     if (lastTime !== null) {
-      const step = Math.min(((time - lastTime) / 1000) * data.fr, MAX_FRAME_STEP);
+      const step = Math.min(
+        ((time - lastTime) / 1000) * data.fr,
+        MAX_FRAME_STEP,
+      );
       frame = data.ip + ((frame - data.ip + step) % span);
       render(frame);
     }

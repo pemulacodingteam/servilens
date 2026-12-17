@@ -102,10 +102,13 @@ describe("aturan gambar di kode sumber", () => {
     );
     expect(headers).toContain("/brand/*");
     expect(headers).toContain("/images/*");
+    expect(headers).toContain("/lottie/*");
+    expect(headers).toContain("/_next/static/*");
+    // Hanya baris aturan, bukan komentar yang menyebut nama header.
     const rules = headers
       .split("\n")
-      .filter((line) => line.includes("Cache-Control"));
-    expect(rules.length).toBe(2);
+      .filter((line) => line.trim().startsWith("Cache-Control:"));
+    expect(rules.length).toBe(4);
     for (const rule of rules) {
       expect(rule).toContain("max-age=31536000");
       expect(rule).toContain("immutable");

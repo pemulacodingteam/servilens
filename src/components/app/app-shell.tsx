@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SkipLink } from "@/components/layout/skip-link";
 import { AppBottomNav } from "./app-bottom-nav";
 import { AppSidebar } from "./app-sidebar";
 import { AppTopbar } from "./app-topbar";
@@ -12,12 +13,7 @@ type Props = { children: ReactNode };
 export function AppShell({ children }: Props) {
   return (
     <div data-app-shell className="flex min-h-screen w-full flex-1 bg-white">
-      <a
-        href="#konten-utama"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-field focus:bg-black focus:px-4 focus:py-2 focus:text-sm focus:text-white"
-      >
-        Lewati ke konten
-      </a>
+      <SkipLink />
 
       <AppSidebar />
 
