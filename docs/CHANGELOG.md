@@ -2,6 +2,10 @@
 
 Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 
+## Lebar kanvas Cara kerja disamakan (21 Desember 2026)
+
+- Kanvas biru langkah 2 sebelumnya lebih sempit karena menempati kolom teks setelah urutannya dibalik. Lebar kolom baris itu kini ikut dibalik. Pemeriksaan executable belum dijalankan.
+
 ## Latar section Masalah hitam polos (21 Desember 2026)
 
 - Gambar latar bernuansa biru di bagian Masalah diganti warna hitam polos agar tampilan lebih bersih. `pattern-section-dark.webp` dan entri `ART.patternDark` dihapus. Ditambahkan motif titik tipis (CSS) di sudut kanan atas, hanya di ruang padding sehingga tidak berada di belakang teks. Pemeriksaan executable belum dijalankan.

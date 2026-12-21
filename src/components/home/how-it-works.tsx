@@ -143,7 +143,8 @@ export function HowItWorks() {
           {STEPS.map((step, index) => (
             <div
               key={step.eyebrow}
-              className="grid items-center gap-16 max-desk:gap-8 desk:grid-cols-[1fr_1.08fr]"
+              // Baris genap dibalik, jadi lebar kolomnya ikut dibalik agar kanvas sama lebar.
+              className={`grid items-center gap-16 max-desk:gap-8 ${index % 2 === 1 ? "desk:grid-cols-[1.08fr_1fr]" : "desk:grid-cols-[1fr_1.08fr]"}`}
             >
               <div
                 className={`max-w-[430px] max-desk:max-w-none ${index % 2 === 1 ? "desk:order-2" : ""}`}
