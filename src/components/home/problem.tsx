@@ -1,8 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { LazyProtectedImage } from "@/components/ui/lazy-protected-image";
 import { Reveal } from "@/components/ui/reveal";
-import { ART } from "@/config/art";
 
 // Section ini hanya memegang masalahnya. Jawabannya ada di "Cara kerja", jadi
 // tidak diulang di sini.
@@ -16,13 +14,12 @@ export function Problem() {
   return (
     <section
       id="masalah"
-      className="relative isolate overflow-hidden scroll-mt-[calc(var(--anchor-gap)_-_6rem)] bg-black py-20 text-white max-md:py-16"
+      className="relative scroll-mt-[calc(var(--anchor-gap)_-_6rem)] bg-black py-20 text-white max-md:py-16"
     >
-      <LazyProtectedImage
-        src={ART.patternDark}
-        fill
-        fit="cover"
-        className="-z-10 bg-right-bottom"
+      {/* Motif hanya di ruang padding atas, jadi tidak pernah berada di belakang teks. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 h-16 w-1/2 bg-[radial-gradient(rgb(255_255_255/0.12)_1px,transparent_1.5px)] bg-size-[16px_16px] mask-l-from-20% max-md:h-12"
       />
       <Container>
         <div className="grid items-center gap-10 desk:grid-cols-[1fr_1.15fr] desk:gap-20">

@@ -4,7 +4,6 @@ import { assetUrl } from "./assets";
 // komponen tidak menyalin path sendiri-sendiri. Semua WebP; stiker dan
 // ilustrasi layanan sudah transparan (latar hijau dari pembuatnya sudah dibuang).
 export const ART = {
-  patternDark: assetUrl("/images/pattern-section-dark.webp"),
   stickerLens: assetUrl("/images/sticker-01-lens.webp"),
   stickerDroplet: assetUrl("/images/sticker-02-droplet.webp"),
   stickerGridSymbol: assetUrl("/images/sticker-03-grid-symbol.webp"),

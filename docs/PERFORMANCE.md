@@ -12,15 +12,15 @@ Skor Lighthouse bukan satu-satunya ukuran. Ukur sebelum dan sesudah tiap perubah
 
 ## Anggaran aset
 
-| Sumber                                                  | Anggaran                                                      |
-| ------------------------------------------------------- | ------------------------------------------------------------- |
-| Foto "Cara kerja"                                       | WebP, maksimal 120 KB per file                                |
-| Aset hias (pola latar, stiker, ilustrasi layanan, hero) | WebP, maksimal 60 KB per file. Stiker 512 px, bertransparansi |
-| Logo dan ikon                                           | WebP atau SVG, maksimal 70 KB per file                        |
-| Font                                                    | satu keluarga variabel (Plus Jakarta Sans)                    |
-| Skrip pihak ketiga                                      | hanya Turnstile, hanya di `/lapor`                            |
-| Halaman beranda                                         | tanpa pustaka tambahan di luar dependensi saat ini            |
-| Animasi Lottie ("Cara kerja")                           | JSON maksimal 60 KB per file, dimuat lazy, tanpa `lottie-web` |
+| Sumber                                      | Anggaran                                                      |
+| ------------------------------------------- | ------------------------------------------------------------- |
+| Foto "Cara kerja"                           | WebP, maksimal 120 KB per file                                |
+| Aset hias (stiker, ilustrasi layanan, hero) | WebP, maksimal 60 KB per file. Stiker 512 px, bertransparansi |
+| Logo dan ikon                               | WebP atau SVG, maksimal 70 KB per file                        |
+| Font                                        | satu keluarga variabel (Plus Jakarta Sans)                    |
+| Skrip pihak ketiga                          | hanya Turnstile, hanya di `/lapor`                            |
+| Halaman beranda                             | tanpa pustaka tambahan di luar dependensi saat ini            |
+| Animasi Lottie ("Cara kerja")               | JSON maksimal 60 KB per file, dimuat lazy, tanpa `lottie-web` |
 
 ## Teknik yang diterapkan
 

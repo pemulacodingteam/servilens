@@ -2,6 +2,10 @@
 
 Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 
+## Latar section Masalah hitam polos (21 Desember 2026)
+
+- Gambar latar bernuansa biru di bagian Masalah diganti warna hitam polos agar tampilan lebih bersih. `pattern-section-dark.webp` dan entri `ART.patternDark` dihapus. Ditambahkan motif titik tipis (CSS) di sudut kanan atas, hanya di ruang padding sehingga tidak berada di belakang teks. Pemeriksaan executable belum dijalankan.
+
 ## Perbaikan temuan audit TrueSpec (17 Desember 2026)
 
 - **Cache aset build.** `public/_headers` kini memberi `Cache-Control: public, max-age=31536000, immutable` untuk `/_next/static/*` (skrip dan font ber-hash). Sebelumnya hanya 8 dari 21 aset statis (desktop) dan 3 dari 16 (HP) yang punya header cache.

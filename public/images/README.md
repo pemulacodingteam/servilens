@@ -6,7 +6,6 @@ Dibuat dengan prompt Gemini. Stiker dan ikon layanan awalnya berlatar hijau `#00
 
 | Berkas                          | Ukuran                | Dipakai di               |
 | ------------------------------- | --------------------- | ------------------------ |
-| `pattern-section-dark.webp`     | 1376 x 768            | Latar section "Masalah"  |
 | `service-perpanjangan-sim.webp` | 512 x 512, transparan | Kartu dan header layanan |
 | `service-kartu-keluarga.webp`   | 512 x 512, transparan | Kartu dan header layanan |
 | `service-skck.webp`             | 512 x 512, transparan | Kartu dan header layanan |
