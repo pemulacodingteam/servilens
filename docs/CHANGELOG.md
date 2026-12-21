@@ -2,6 +2,10 @@
 
 Riwayat perubahan Servilens, dikelompokkan per tahap pengerjaan.
 
+## Kontras motif dan garis section Masalah (21 Desember 2026)
+
+- Titik diperbesar dan diperterang, garis pemisah daftar memakai putih 25% agar terlihat di atas hitam. Pemeriksaan executable belum dijalankan.
+
 ## Lebar kanvas Cara kerja disamakan (21 Desember 2026)
 
 - Kanvas biru langkah 2 sebelumnya lebih sempit karena menempati kolom teks setelah urutannya dibalik. Lebar kolom baris itu kini ikut dibalik. Pemeriksaan executable belum dijalankan.

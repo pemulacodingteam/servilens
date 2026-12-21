@@ -19,7 +19,7 @@ export function Problem() {
       {/* Motif hanya di ruang padding atas, jadi tidak pernah berada di belakang teks. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-16 w-1/2 bg-[radial-gradient(rgb(255_255_255/0.12)_1px,transparent_1.5px)] bg-size-[16px_16px] mask-l-from-20% max-md:h-12"
+        className="pointer-events-none absolute top-0 right-0 h-20 w-1/2 bg-[radial-gradient(rgb(255_255_255/0.32)_1.5px,transparent_2px)] bg-size-[16px_16px] mask-l-from-20% max-md:h-14"
       />
       <Container>
         <div className="grid items-center gap-10 desk:grid-cols-[1fr_1.15fr] desk:gap-20">
@@ -31,11 +31,11 @@ export function Problem() {
               Warga datang ke loket tanpa pegangan.
             </h2>
           </Reveal>
-          <ol className="border-t border-line-dark">
+          <ol className="border-t border-white/25">
             {PROBLEMS.map((problem, index) => (
               <li
                 key={problem}
-                className="flex items-baseline gap-5 border-b border-line-dark py-6"
+                className="flex items-baseline gap-5 border-b border-white/25 py-6"
               >
                 <Reveal
                   delay={index * 90}
